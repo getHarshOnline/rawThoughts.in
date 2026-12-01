@@ -58,4 +58,4 @@ RawThoughts is RTEPL’s consulting and publishing brand. [Harsh Joshi](https://
 
 Notes on building useful AI and what people and agents need when work changes hands.
 
-[Sign up for RawThoughts newsletter](https://newsletter.rawthoughts.in/subscribe)
+[Sign up for RawThoughts newsletter](https://newsletter.rawthoughts.in/subscribe?utm_source=rawthoughts.in&utm_medium=referral&utm_campaign=rawthoughts-newsletter&utm_content=newsletter-about)
