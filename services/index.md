@@ -8,11 +8,11 @@ Title: Make work flow across teams and systems
 
 Your AI pilot gives good answers, and nobody on the team can say what it actually did or what happens when it's wrong. Most of the time that's not the model being stupid. It's the process around it.
 
-We take on one expensive workflow at a time, through a paid audit, then a build sprint, then a retainer if it earns one. Pale can also be set up for one team in your organisation, shaped around that team's people, tools and permissions.
+Bring us one workflow whose delays, rework or failures cost your business.
 
  Fix one workflow
 
-Follow a costly workflow from request to accepted result, make handovers and exceptions clear, and measure the improvement. Begin with a paid audit; build and ongoing support follow where they earn their place.
+Start with a paid audit of one costly workflow. We trace a real request through its handovers and exceptions and agree what a good result looks like. You get a baseline and a recommendation, so you can decide whether to go ahead with a sprint.
 
  Pale for one team
 
@@ -22,7 +22,7 @@ Set up Pale to coordinate one team's agent work, shaped around the people, tools
 
 ## Discuss your workflow
 
-Start with the workflow whose delays or failures matter most. Improve it, measure the result and use what you learn to decide what comes next.
+Send a recent example of what should happen, what happens instead and what it costs your team or customers.
 
 [Email RawThoughts](mailto:hi@rawthoughts.in)
 

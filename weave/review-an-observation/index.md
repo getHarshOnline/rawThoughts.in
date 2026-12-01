@@ -8,7 +8,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # Review an observation before it becomes work
 
-Several customer exports fail after a change of data source. The timing gives the team a reason to look, and the cause is still open. Weave’s Radar feature keeps the observations, possible causes and the reviewer’s decision together, so that noticing something, proposing an explanation and deciding what it changes stay three separate steps. Radar is not built yet; this page follows its design.
+Several customer exports fail after a change of data source. The timing gives the team a reason to look. The cause is still open. In Weave’s Radar design, the observation, possible causes and the reviewer’s decision stay together. What the team sees, what it thinks happened and what it decides to change each have their own place.
 
 <a id="start-with-what-was-observed"></a>
 
@@ -20,7 +20,7 @@ Consider alternatives alongside it. Perhaps export size increased at the same ti
 
 Source material keeps its own access rules and age. Copying last month's trace into a new Radar observation does not make it evidence of today's behaviour.
 
-Where a proposed direction can be tried before anyone decides, say by pricing its effect or rehearsing how customers might react with another tool, the proposal keeps a reference to each run as evidence. The run stays with the tool that made it, and trying a direction decides nothing; the reviewer still does that.
+Where a proposed direction can be tried before anyone decides, say by using another tool to price its effect or rehearse how customers might react, the proposal keeps a reference to each trial as evidence. The trial stays with the tool that made it, and trying a direction decides nothing; the reviewer still does that.
 
 <a id="decide-what-the-finding-changes"></a>
 

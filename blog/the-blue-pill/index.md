@@ -16,13 +16,13 @@ Take content creation.
 
 A channel with a million subscribers gets the brand deals. A channel with nine gets none. Yes, that's a deliberately sharp contrast; a small specialist audience can be valuable too. But nobody starts with a million subscribers, and an established distribution gives the next piece of work an advantage that the nine-subscriber channel has to fight to obtain.
 
-For the sake of the calculus, imagine each subscriber has an **attention pool**. Every view they give your channel spends an **attention token** from it. There is no cryptocurrency involved here. It's a way of thinking about finite attention and the competing claims on it.
+For the sake of the calculus, imagine each subscriber has an **attention pool**. Every view they give your channel spends an **attention token** from it. A subscriber has only so much time, and every creator is asking for some of it.
 
 As more content is created, there are more opportunities to ask for those tokens. But the share of any one person's attention that you can capture gets squeezed. Producing more is easier; persuading the same person to spend more of their day with you is a different matter.
 
 Now add AI to that unequal starting position. More published work gives a creator more observations about what people respond to. More distribution gives each new experiment a quicker response. Those observations can inform the next piece of work, and AI can help produce and vary it. Production, feedback and distribution reinforce one another.
 
-The creator with nine subscribers can use the same kind of tool. They do not thereby inherit the million-subscriber channel's history, access or speed of feedback. The larger channel can also offer a brand partner a stronger route to an outcome. Getting a deal can make the next deal easier to get. Getting none leaves you without that particular advantage.
+The creator with nine subscribers can use the same kind of tool. They do not thereby inherit the million-subscriber channel's history, access or speed of feedback. The larger channel can also offer a brand partner a stronger route to an outcome. If you get brand deals, you get more brand deals. If you don't, then you don't.
 
 AI did not invent this concentration of rewards. My concern was that it would accelerate it.
 
@@ -32,9 +32,9 @@ AI did not invent this concentration of rewards. My concern was that it would ac
 
 Now run that argument through an agency or a software business.
 
-The marginal cost of creating another design, piece of content, collateral or portion of software was, in my expectation, going to move towards something close to zero. Not literally zero. There would still be work, infrastructure and consequences. But enough of the production could become cheap that the commercial expectation would change.
+The marginal cost of creating another design, piece of content, collateral or portion of software was going to go down to (not zero, but close to) zero. There would still be work, infrastructure and consequences, but enough of the production could become cheap that the commercial expectation would change.
 
-For a particular task, when would AI become inexpensive enough that the old way was no longer a feasible competing offer? I saw the direction as a “when”, not an “if”. The ordering of tasks along that path mattered more than pretending that all of them would change on the same day.
+For a particular task, when would AI become inexpensive enough that the old way was no longer a feasible competing offer? I saw the direction as a “when”, not an “if”. What mattered was the order in which the tasks would reach that point.
 
 That would push the number of experiments expected per launch up, and the time allowed to reach market down. A customer who can obtain ten plausible variants cheaply will ask why you only tried one. If production is no longer the scarce part, billing for the effort of producing an artefact becomes harder to defend.
 
@@ -58,7 +58,7 @@ There was a time when you had websites, and now, you have content distribution.
 
 **No one is out there discovering you via your website.** SEO nerds will have you believing anything. It can sound like a desperate cry for help.
 
-Waiting for a website to do the work of a relationship is the problem. “We have a site” does not explain who will encounter the business, why they will care or what will earn their trust. Nor does a visit establish that someone paid attention. The argument is not improved by treating discovery, arrival and persuasion as the same event.
+Waiting for a website to do the work of a relationship is the problem. “We have a site” does not explain who will encounter the business, why they will care or what will earn their trust. And even if someone magically lands on it, nobody is “paying attention” to your website. Discovery, arrival and persuasion are three different events.
 
 Ads give you a more visible mechanism to buy that arrival. They can also make an agency's growth model easier to sell: spend this, measure that, iterate. My argument in 2023 was that ads were becoming more expensive and harder to crack. A black box controlled by a platform remains a black box controlled by a platform. You pay to take part in somebody else's system, under conditions you do not fully control.
 
@@ -66,7 +66,7 @@ Consider an agency proudly presenting a 7% conversion rate from that black box. 
 
 Organic growth is harder again, and harder to price as a service. You cannot just promise to buy a predictable amount of someone else's distribution. You have to make work that people choose to encounter, recognise and return to.
 
-No matter how you arrange the commercials, sales is about monetising trust. Branding is about building it. If attention is already divided among a thousand competing demands, a website sitting at the end of a link has very little of it to work with. You have to distribute more, learn what people value and keep earning those tokens until every encounter no longer begins from nothing.
+No matter how you arrange the commercials, sales is about monetising trust. Branding is about building it. If attention is already divided among a thousand competing demands, a website sitting at the end of a link has very little of it to work with. You've got to distribute more, learn what people value and keep fighting for those tokens till you don't need to fight.
 
 The business has to confront that work. A technically discoverable page and a business people trust answer different parts of the same problem. The point survives whichever search or recommendation surface brings the person to you: what have you done to make the arrival mean something?
 
@@ -92,7 +92,7 @@ You cannot be everywhere. You cannot win everyone's attention. The survival argu
 
 The calculus changes when a small group cares deeply about a particular problem. Nine subscribers drawn at random and nine people who share a costly, urgent problem are not the same starting position. The niche does not remove the need for trust. It gives that work a more definite subject and a more plausible audience.
 
-That also leads to an uncomfortable valuation prediction. If a business's realistically reachable market was much smaller than its story suggested, I expected the willingness to accept outrageous price-to-earnings ratios to disappear. A claimed total addressable market would have to meet the resources actually available to win it. These were conditional expectations about how the business landscape might change, not a measured market result or a valuation rule supplied by AI.
+That also leads to an uncomfortable valuation prediction. If a business's realistically reachable market was much smaller than its story suggested, I expected the willingness to accept outrageous price-to-earnings ratios to disappear. A claimed total addressable market would have to meet the resources actually available to win it.
 
 With limited resources, survival would become a matter of dominating a useful niche's distribution. Keep improving at the margin until the industry's concentration of rewards begins working in your favour. If you are still surviving as an agency and keep winning deals, those deals can make further deals easier. The same reinforcing pattern can work for a product subscription. It can also work against you when the opportunities keep shrinking.
 

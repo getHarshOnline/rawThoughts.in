@@ -10,7 +10,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 A new coding session begins with a familiar job: explain the project, point the agent to its instructions and make sure it knows how to check a change. When several repositories share a way of working, those explanations can drift apart. Changing the review method in one place leaves you wondering where else it applies.
 
-[Pale](https://rawthoughts.in/pale/) lets you write your world once, and compiles it into the permissions and context the coding tools you already use ask for at every step. You describe that arrangement once, select the methods a responsibility needs and inspect what a change would affect, whichever host and model an agent runs on. Its local configuration tools let you begin with the repositories you already use.
+[Pale](https://rawthoughts.in/pale/) lets you write your world once, and compiles it into the permissions and context the coding tools you already use ask for at every step. The design lets the same description work across coding hosts and models. Start with the local tools for the repositories you already use: choose a method for a responsibility and see what a change would affect.
 
 <a id="what-you-can-use-now"></a>
 
@@ -47,15 +47,15 @@ A **Package** supplies reusable roles, procedures and policies. Select a code-re
 
 Now suppose you choose a different review procedure from a Package you already use. Which responsibilities depend on that choice? [Compare the current and proposed workspaces](https://rawthoughts.in/pale/inspect-your-workspace/#compare-a-candidate-without-applying-it) to find them. A responsibility can depend on the change even when its final settings stay the same; the review shows that connection too.
 
-The comparison returns your decision without saving it to either workspace. If you also want to install different instructions, [read the file plan](https://rawthoughts.in/pale/materialize-repository-guidance/#save-the-plan-before-changing-repositories) before applying it. Seeing how a choice affects the workspace and agreeing to change repository files are separate steps.
+Preview the comparison to see what would change. When you accept, reject or cancel, Pale returns your decision and leaves both workspaces as they were. If you also want to install different instructions, [read the file plan](https://rawthoughts.in/pale/materialize-repository-guidance/#save-the-plan-before-changing-repositories) before applying it. Seeing how a choice affects the workspace and agreeing to change repository files are separate steps.
 
 <a id="the-connected-work-experience-pale-is-building-toward"></a>
 
 ## When the work crosses applications
 
-A code review is one responsibility. An account review might involve several: the customer system holds the account, a reporting tool produces a comparison, and the receiving team decides whether it is useful. A report for the wrong period still needs correction after the tool finishes. Pale carries that work between applications and brings you back into the conversation when a decision is needed.
+A code review is one responsibility. An account review might involve several: the customer system holds the account, a reporting tool produces a comparison, and the receiving team decides whether it is useful. A report for the wrong period still needs correction after the tool finishes. Pale’s service is designed to carry that work between applications and bring you back in when it needs your decision.
 
-That requires more than calling tools. The design distinguishes asking contributors for advice, handing work to another system, checking progress and requesting a stop. If the reporting tool's reply goes missing, it may already have acted. Pale checks the application's records before trying again.
+The design distinguishes asking for advice, handing work to another system, checking progress and requesting a stop. If the reporting tool’s reply goes missing, it may already have acted. Before trying again, Pale would check the application’s records.
 
 The coding host must enforce Pale's permission decisions: a refusal has to prevent the action. [How Pale fits together](https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/architecture/) explains how permission, context and recovery connect the host to Pale's service.
 
@@ -63,11 +63,11 @@ The coding host must enforce Pale's permission decisions: a refusal has to preve
 
 ### Use connected applications for their own strengths
 
-[Weave](https://rawthoughts.in/weave/) keeps the organisation's account and work records. [Scope](https://rawthoughts.in/scope/) supplies permitted context for a task, while [Counsel](https://rawthoughts.in/counsel/) provides judgment and memory assistance. [Reckon](https://causality.in/reckon/) (on Causality) runs the evaluation lab, and its design adds the services for investigating whether a changed method helped. What Reckon learns comes from Pale's genealogy, the history of context: an append-only map of references showing where work came from, what it relied on and what followed, with each record staying in the system that owns it.
+The design gives [Weave](https://rawthoughts.in/weave/) the organisation’s account and work records. [Scope](https://rawthoughts.in/scope/) would supply the context a task may use, and [Counsel](https://rawthoughts.in/counsel/) would offer judgment and memory assistance. [Reckon](https://causality.in/reckon/) (on Causality) runs the evaluation lab, and its design adds the services for investigating whether a changed method helped. In the shared learning design, Reckon would draw cases from Pale’s genealogy, the history of context: an append-only map of references showing where work came from, what it relied on and what followed, with each record staying in the system that owns it.
 
-Integrated requests for Scope's context, Counsel's judgment and Reckon's evaluations pass through Pale. Each receiving application checks the caller's permission and keeps responsibility for its own result. Each product can also be used without the others under its own access rules, except Scope, which works with Pale, Weave or both; adopting one does not require adopting the whole set.
+In this design, integrated requests for Scope’s context, Counsel’s judgment and Reckon’s evaluations would pass through Pale. Each application would check the caller’s permission and keep responsibility for its own result. Scope is designed to work with Pale, Weave or both. The other products are designed to work alone under their own access rules as well.
 
-For example, [Gazette](https://rawthoughts.in/gazette/) builds a publication directly from selected sources, which can include permitted Weave records. It needs no live context, judgment or evaluation call to compile them. Pale can arrange the publication work through Gazette's own interface.
+[Gazette](https://rawthoughts.in/gazette/) already builds a publication from selected sources without calling Scope, Counsel or Reckon. The design lets Pale arrange the publishing task through Gazette’s interface. Permitted Weave records could become one of the sources Gazette builds from.
 
 <a id="explore-the-whole-picture-with-paleuniverse"></a>
 
@@ -81,9 +81,9 @@ PaleUniverse connects the picture of your world to the source that describes it,
 
 [Building a place to think](https://getharsh.in/collections/building-products-and-teams/building-a-place-to-think/) (on getHarsh) explains the motivation: returning to work without having to reconstruct its context each time. Structure takes effort to prepare and maintain, so [the cost of understanding](https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/) asks whether it repays that effort. [Improving the system between runs](https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/improving-the-system-between-runs/) follows how results could inform a change to the method.
 
-[MONAD](https://causality.in/monad/) (on Causality) studies what descriptions preserve and when they need to change. [MUON](https://causality.in/muon/) (on Causality) and [HENA](https://causality.in/hena/) (on Causality) explore adaptive units and their collective organisation. These research questions connect to Pale's ambition while the current tools work with an explicit workspace.
+[MONAD](https://causality.in/monad/) (on Causality) studies what descriptions preserve and when they need to change. [MUON](https://causality.in/muon/) (on Causality) and [HENA](https://causality.in/hena/) (on Causality) explore adaptive units and their collective organisation. These research questions connect to Pale's ambition, and the tools you can use today work with an explicit workspace.
 
-[Harsh Joshi](https://getharsh.in/about/) (on getHarsh) is Pale's author, and RTEPL owns the project. Pale comes in two profiles of the same community code, with the same rights: Bare selects the smallest working set of parts, and Curated assembles a reference selection of connected products.
+[Harsh Joshi](https://getharsh.in/about/) (on getHarsh) is Pale’s author, and RTEPL owns the project. The release plan sets out two profiles of the same community code, with the same rights: Bare selects the smallest working set of parts, and Curated assembles a reference selection of connected products.
 
 <a id="choose-your-next-step"></a>
 

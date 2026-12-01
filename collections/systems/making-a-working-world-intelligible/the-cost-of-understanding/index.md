@@ -22,7 +22,7 @@ Imagine a hypothetical equipment purchase. A message asks for a comparison, a do
 
 A shorter summary could answer quickly, but it may erase the partial delivery or mistake the original proposal for the current approval. An explicit account instead connects the proposal, its approving record and the particular delivery observation. It need not include every sentence from every conversation. It needs enough structure to recover the unresolved obligation and reach the sources that establish it.
 
-That is a different kind of compression from merely shortening prose. Some detail can remain in its source while a typed relationship makes it easier to find. The gain comes from not having to rediscover the relationship, not from pretending the source no longer matters.
+That is a different kind of compression from shortening prose. Some detail can remain in its source while a typed relationship makes it easier to find. The gain comes from not having to rediscover the relationship; the source still matters.
 
 A publication gives another concrete case. An essay has its own argument, a product guide explains how to use the system it discusses, and a collection gives a reader a path through both. [Gazette](https://rawthoughts.in/gazette/) can carry declared relationships into navigation and machine-readable output. The writer still has to understand why those pieces belong together. If a product capability changes, the useful account should lead back to the claim and the explanations that depend on it.
 
@@ -63,11 +63,11 @@ The purchase example makes a useful test. Can both routes identify the incomplet
 
 This also makes room for a simpler competitor. A carefully maintained index and ordinary versioned links might solve the task adequately. The compiled world should be compared with that route, not only with a deliberately chaotic folder. A sophisticated structure is interesting if the typed relationships add a measurable advantage on the difficult cases, rather than merely making the easy ones look organised.
 
-<a id="the-useful-boundary-of-a-compiled-world"></a>
+<a id="what-a-compiled-world-holds-still-and-what-keeps-moving"></a>
 
-## The useful boundary of a compiled world
+## What a compiled world holds still, and what keeps moving
 
-A compiled world is fixed as one version, so a session has a definite configuration. It does not freeze the supplier's current state, prove every declaration true or prevent a source from changing. The relation between a stable configuration and moving evidence is part of the system's design. [A changed premise](https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/) must become visible at the point where the work relies on it.
+A compiled world is fixed as one version, so a session has a definite configuration. Around that version the supplier's state keeps moving, a declaration can turn out wrong and a source can change. How a stable configuration meets that moving evidence is part of the system's design. [A changed premise](https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/) must become visible at the point where the work relies on it.
 
 This is why the bet matters beyond speed. Useful structure should reduce rediscovery and reveal contradictions: the delivery is partial, the budget moved, nobody accepted the next task. It can make the remaining uncertainty smaller and more actionable without claiming to have eliminated it.
 

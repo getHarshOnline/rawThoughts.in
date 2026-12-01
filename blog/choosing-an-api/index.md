@@ -14,11 +14,11 @@ A developer looking for an API usually has a task in mind, not a provider name. 
 
 ## A plausible match is the beginning of the comparison
 
-Suppose an application needs to check whether a delivery address can be served. A general address-search API, an address-validation API and a logistics provider's serviceability API can all look relevant. They may answer different questions. Finding a place, deciding that an address is well formed and deciding that a particular delivery service will accept it are not equivalent capabilities.
+Suppose an application needs to check whether a delivery address can be served. A general address-search API, an address-validation API and a logistics provider's serviceability API can all look relevant. They may answer different questions: finding a place, deciding that an address is well formed and deciding that a particular delivery service will accept it.
 
 The comparison becomes useful when it explains what each candidate actually establishes. An address that exists may still fall outside a courier's delivery area; a courier may accept that area while requiring a different pickup arrangement. Familiar words such as "availability" and "completion" conceal these distinctions. Ranking by similarity alone can put the most fluently described service first while leaving the application's real question unanswered.
 
-For this imagined integration, the comparison might look like this:
+For this integration, the comparison might look like this:
 
 | Candidate capability | Inputs it needs | Answer it can supply | What the application still needs |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ For this imagined integration, the comparison might look like this:
 
 The third candidate is closest to the question. Even then, an account-specific exception could matter more than its advertised geographic coverage. That is the passage to retrieve next. The table has narrowed the reading instead of pretending to finish it.
 
-A capability description can preserve those dependencies without pretending every provider has one schema. In this hypothetical case it would carry “serviceability for this account”, the required origin, destination and parcel details, the source passage defining the answer, and the conditions still needed before booking. A returned `available: true` is ambiguous without that account and parcel context. It might mean a service exists for the supplied inputs, not that capacity has been reserved, a price has been fixed or the shipment has been accepted.
+A capability description can preserve those dependencies without pretending every provider has one schema. Here it would carry “serviceability for this account”, the required origin, destination and parcel details, the source passage defining the answer, and the conditions still needed before booking. A returned `available: true` is ambiguous without that account and parcel context. It might mean a service exists for the supplied inputs, not that capacity has been reserved, a price has been fixed or the shipment has been accepted.
 
 <a id="the-schema-is-only-part-of-the-contract"></a>
 
@@ -38,13 +38,13 @@ The developer needs the shapes of requests and responses. They also need authent
 
 The comparison needs evidence tied to its source: which provider document, which version or observation, and which part of the application it affects. An announcement feed says that something changed. A useful explanation says what that change would mean for the use in front of us.
 
-Suppose the imagined provider keeps the same response shape but changes its parcel-weight limit from 20 to 15 kilograms. A cached comparison can still parse correctly and recommend the wrong service for an 18-kilogram parcel. A useful version comparison flags the affected capability and input condition, retains the earlier source for interpreting older decisions, and makes the old answer unavailable as evidence for the new limit. A changed limit matters to this application; an unrelated wording correction need not trigger the same response.
+Suppose the provider keeps the same response shape but changes its parcel-weight limit from 20 to 15 kilograms. A cached comparison can still parse correctly and recommend the wrong service for an 18-kilogram parcel. A useful version comparison flags the affected capability and input condition, retains the earlier source for interpreting older decisions, and makes the old answer unavailable as evidence for the new limit. A changed limit matters to this application; an unrelated wording correction need not trigger the same response.
 
 <a id="a-common-comparison-with-native-behaviour-intact"></a>
 
 ## A common comparison, with native behaviour intact
 
-A common comparison can describe the outcome, required inputs, limits and evidence across different services. It should not imply that request-response interfaces, queries and event subscriptions have the same operational behaviour. The integration still needs its native contract. An event may arrive later or more than once. A request may return a response without completing the business operation. A documented capability may require a plan or permission the application does not have. A tidy capability table can help select the next read; it cannot replace that read.
+A common comparison can describe the outcome, required inputs, limits and evidence across different services. Request-response interfaces, queries and event subscriptions keep their own operational behaviour underneath it, so the integration still needs its native contract. An event may arrive later or more than once. A request may return a response without completing the business operation. A documented capability may require a plan or permission the application does not have. A tidy capability table can help select the next read; it cannot replace that read.
 
 <a id="a-local-cache-needs-an-honest-horizon"></a>
 
@@ -62,12 +62,12 @@ A selected, versioned subset can still be valuable. The developer can inspect th
 
 ## Recommendation should stop before the effect
 
-Producing an example request or a testing collection can cross from explanation towards execution. The assistant must still know whether the caller may disclose the inputs, use the credential and perform the effect. Discovery establishes none of those permissions. That connects this small integration problem to larger questions in [Scope](https://rawthoughts.in/scope/) and [Counsel](https://rawthoughts.in/counsel/): giving an agent useful understanding of its setting, then applying semantic judgment where the available alternatives still need interpretation. Relevant evidence can support a recommendation without widening the task or giving the recommender control of the action. Neither product is the API-discovery assistant imagined here; each has its own job.
+Producing an example request or a testing collection can cross from explanation towards execution. The assistant must still know whether the caller may disclose the inputs, use the credential and perform the effect. Discovery establishes none of those permissions. That connects this small integration problem to the larger questions behind [Scope](https://rawthoughts.in/scope/), which brings the context a task needs, and [Counsel](https://rawthoughts.in/counsel/), which judges where rules leave a choice. Relevant evidence can support a recommendation without widening the task or giving the recommender control of the action. Neither product is the API-discovery assistant this essay imagines; each has its own job.
 
 <a id="a-better-integration-decision"></a>
 
 ## A better integration decision
 
-The useful test is whether a source-grounded comparison reduces wrong integrations, missed constraints or unnecessary investigation for a defined set of tasks. It needs a competent manual baseline and examples where abstaining is the right answer. A large catalogue or a fluent generated explanation cannot settle that test.
+The useful test is whether a comparison tied to its sources reduces wrong integrations, missed constraints or unnecessary investigation for a defined set of tasks. It needs a competent developer doing the same tasks by hand to compare against, and examples where the right answer is to recommend nothing. A large catalogue or a fluent generated explanation cannot settle that test.
 
 That gives the assistant a concrete ambition. For a serviceability task it might eliminate an address-search API, explain why a courier API needs an account-specific agreement and leave two suitable contracts for a developer to examine. The value lies in the wrong turn avoided and the constraint understood: the developer can now decide how to answer the application's question, rather than merely which endpoint resembles its words.

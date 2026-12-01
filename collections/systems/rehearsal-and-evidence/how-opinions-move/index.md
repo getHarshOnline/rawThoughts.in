@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 A simulated conversation needs more than different opening opinions. It needs a reason those opinions change, persist or cease to meet. If every agent simply receives the whole conversation and generates another response, an apparent consensus may come from the prompt's shape rather than the social mechanism we wanted to examine.
 
-[RawFish](https://rawthoughts.in/rawfish/)’s planned cockpit would put these choices beside the world graph and cohort settings. We could specify who hears whom, how strongly a starting opinion persists and when two agents exchange views, then let the language model express the resulting stance. Changing a rule would give us a different rehearsal to compare. These are possible conversations generated from our assumptions; actual audiences need their own observations.
+[RawFish](https://rawthoughts.in/rawfish/)’s cockpit is designed to put these choices beside the cohort settings and the world graph. There we could specify who hears whom, how strongly a starting opinion persists and when two agents exchange views, then let the language model express the resulting stance. Change a rule and we would get a different rehearsal to compare. These are possible conversations generated from our assumptions; actual audiences need their own observations.
 
 <a id="the-starting-opinion-can-keep-pulling"></a>
 
@@ -25,7 +25,7 @@ $$
 
 Here $s_i$ is agent $i$'s numerical stance, $a_i$ is its susceptibility to the weighted opinions it receives, and each row of influence weights sums to one. The weights answer “whose stance enters this agent's update?”, not merely “who has many connections?”.
 
-Consider a toy system with two initial positions, −0.6 and +0.6. Each gives equal weight to itself and the other, and each has susceptibility 0.25. Their social average is zero. After one update, the positions are −0.45 and +0.45: three quarters of each starting position remains. Under these symmetric rules the social average stays zero, so those positions also persist on subsequent updates. The disagreement is not a failure of averaging. It is the consequence of retaining an anchor.
+Consider a toy system with two initial positions, −0.6 and +0.6. Each gives equal weight to itself and the other, and each has susceptibility 0.25. Their social average is zero. After one update, the positions are −0.45 and +0.45: three quarters of each starting position remains. Under these symmetric rules the social average stays zero, so those positions also persist on subsequent updates. The disagreement stays because each position keeps its anchor.
 
 Changing susceptibility to one produces a different system: both positions reach zero in the first update. Calling that outcome a more successful discussion would add a judgement the model has not supplied. Agreement might erase a genuine constraint, while persistent disagreement might represent costs that the proposal never resolved.
 
@@ -50,7 +50,7 @@ The first agent's social input is $0.2(-0.6)+0.8(0.6)=0.36$; the second's is $0.
 
 In a library-policy rehearsal, a regular visitor might attend closely to someone explaining the booking process, while an occasional visitor gives more weight to a friend who expects access to become difficult. A connection to staff could bring clarification into one part of the network and leave another untouched. The different paths of attention give the same information different reach.
 
-The graph therefore contains substantive assumptions. Giving every agent the same complete discussion creates one exposure pattern; restricting exchanges to selected relationships creates another. The difference is especially important when an objection is locally persistent but absent from the average. The model can make that separation visible, provided the chosen graph is shown rather than hidden behind a persona label.
+The graph is therefore an assumption about who listens to whom. Giving every agent the same complete discussion creates one exposure pattern; restricting exchanges to selected relationships creates another. The difference is especially important when an objection is locally persistent but absent from the average. The model can make that separation visible, provided the chosen graph is shown rather than hidden behind a persona label.
 
 <a id="some-encounters-do-not-move-either-side"></a>
 
@@ -67,7 +67,7 @@ s'_2 &= 0.4+0.25(0.1-0.4)=0.325.
 \end{aligned}
 $$
 
-The distance halves to 0.15. Positions −0.8 and +0.8 do not move under that same confidence bound. Exposure occurred, but the stipulated mechanism allowed no compromise. Heterogeneous bounds or one-sided updates would be different models, not interchangeable implementations of this example.
+The distance halves to 0.15. Positions −0.8 and +0.8 do not move under that same confidence bound. The two meet, and this rule allows no compromise between positions that far apart. Heterogeneous bounds or one-sided updates would each be a different model from this one.
 
 **Note**
 
@@ -100,9 +100,13 @@ Both operations use the positions entering that operation, with each pair update
 
 The figure and table use one round with fixed initial anchors, equal influence weights, susceptibility 0.5 and a confidence bound of 0.5. Each exchange moves both agents a quarter of the way towards the other, using their incoming positions; it qualifies when their distance is at or below the chosen bound.
 
-RawFish's proposed drift mechanism also includes asymmetric response to adverse signals, trust decay and a ceiling on per-round movement. Those are additional modelling choices. A coefficient from a study of decisions under gains and losses cannot automatically become a measured rate of opinion change in a policy discussion. A defensible rehearsal can vary such coefficients as declared assumptions without dressing their defaults as population estimates.
+<a id="more-rules-bring-more-assumptions"></a>
 
-The language layer introduces its own interaction. If an agent's prose already changes its stance in response to a message, and a numerical rule then applies another social update, the same influence might be counted twice. The intended numerical state should have a clear role: for example, it determines the stance supplied to the next language-model round through a fixed mapping. Whether the generated response faithfully expresses that supplied stance remains an observable question, not something guaranteed by the mapping's existence.
+### More rules bring more assumptions
+
+RawFish's proposed drift mechanism also includes an asymmetric response to adverse signals, trust decay and a ceiling on per-round movement. Those are additional modelling choices. A coefficient from a study of decisions under gains and losses cannot automatically become a measured rate of opinion change in a policy discussion. A defensible rehearsal can vary such coefficients as declared assumptions without dressing their defaults as population estimates.
+
+The language layer introduces its own interaction. If an agent's prose already changes its stance in response to a message, and a numerical rule then applies another social update, the same influence might be counted twice. Give the intended numerical state one clear role: for example, it sets the stance handed to the next language-model round through a fixed mapping. Whether the generated response actually expresses that stance is something we look for in the run, because the mapping only fixes what the model is handed.
 
 <a id="what-the-disagreement-can-reveal"></a>
 

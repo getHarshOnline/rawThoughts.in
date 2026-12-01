@@ -14,11 +14,19 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1eee6">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1513">
   
+  
+  
+  
+    
+    
+  
   <title>Work with an agent</title>
   
     
       
   <meta name="generator" content="Gazette">
+      
+    
       
     
       
@@ -197,6 +205,13 @@
   
   
   
+  
+  
+    
+  
+  
+  
+    
     
     
     
@@ -204,15 +219,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -220,15 +229,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -236,15 +239,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -252,15 +249,49 @@
     
     
     
-  
-    
-    
     
   
     
     
     
+    
   
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
     
     
     
@@ -280,6 +311,7 @@
   
   
   <script type="importmap">{"imports":{"@base/analytics":"https://rawthoughts.in/assets/analytics-sdk.js","@base/cinematic-film":"https://rawthoughts.in/assets/cinematic-film.js","@base/film-surface":"https://rawthoughts.in/assets/film-surface.js","@base/search":"https://rawthoughts.in/assets/search.js","@base/search-sdk":"https://rawthoughts.in/assets/search-sdk.js","@base/settings":"https://rawthoughts.in/assets/settings.js","@base/video-reveal":"https://rawthoughts.in/assets/video-reveal.js","@base/webmcp":"https://rawthoughts.in/assets/webmcp-sdk.js"}}</script>
+    
     
     
     
@@ -356,7 +388,7 @@
   
 
 
-<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"Work with an agent\nAn agent arrives at Gazette over a local MCP server, and one call gives it the same account of your publication that the command line and the editor use: its pages, their addresses, how they belong to collections or journeys and where each one is edited. The VS Code extension gives you that account as you type.\nAsk your agent why a note appears where it does, then have it rename the note and check the result. Use the publication folder from Your first publication.\nConnect the local server\nIf your agent already shows Gazette in its MCP server list, skip this step. Otherwise open a terminal in your publication directory:\ncd \"$GAZETTE_PUBLICATION\"\n\nFor Codex:\ncodex mcp add gazette -- \"$GAZETTE\" mcp\n\nFor Claude Code:\nclaude mcp add --transport stdio gazette -- \"$GAZETTE\" mcp\n\nUse /mcp in the terminal client to check that Gazette is connected. If you replace the Gazette executable, reconnect to use the new build. For another setup, see the Codex connection guide or Claude Code connection guide. A manual configuration needs the absolute executable path and the argument mcp over standard input and output. Your client starts and stops the local server. This setup works without a publishing account. If you are writing your own client, connect it to Gazette and run a first check.\nAsk about the publication you made\nGive the agent the absolute path to your gazette-notes directory and ask:\nUse Gazette to review gazette.toml in this directory for site:field-notes. Read its local sources. Show the pages, their current addresses, how they belong to collections or journeys, and where I edit each one. Do not change files or start a release.\nIf the agent needs a tool name, ask for review_publication. Check that the answer finds both notes and any reading paths you added. Ask it to show the first note\u0027s title and address in the source. If you moved the note into a journey, look for its current address and the old ones you kept as aliases.\nMake a change\nRename the first note to “Record the context” in its declaration and heading. Keep its identity, current address, body and reading relationships. Save the change in the existing source, then inspect the publication again.\nIf you already chose that title in Write in VS Code, ask for another and use it below.\nA title change is safe because the identity and address stay put; a change to an identity, slug or route is not, and Gazette\u0027s check does not say what else points at the old one. Ask the agent to list the references to it with authoring_references before it edits. The agent edits the file and asks Gazette to check it. Review the edit, then refresh after the preview rebuilds. The new title should appear in the article and its collection or journey at the same address.\nUse the current editor context when it matters\nIf the question concerns an unsaved passage, use Gazette: Inspect Current Editor with MCP in the connected editor. It shares the current editor text, including unsaved changes.\nCaution\nTo take that context to a separate client, use Export Current Editor Context. The export can include your sources and unsaved writing. Share it only with the client you want to read it. Save first if you want the preview to use the same text.\nAsk the agent to preview, then close it\nGive the agent the current saved request path named by GAZETTE_REQUEST, then ask:\nStart a local preview of this saved publication, keeping its current sites and enabled math. Read its local sources, use local addresses and free loopback ports, and show me the ready address. Stop that preview when I finish and tell me if it fails to close.\nOpen the reported address and ask the agent to stop its preview when you finish. Your files stay where you edited them. For a client integration, see how a preview starts and stops. To share a build, see Review and export a publication.\n","content":{"attributions":[{"principal":"organization:rtepl","role":"rights-holder"}],"description":"Connect Gazette locally so your agent can inspect the publication, help edit it and open a preview.","documentation":true,"id":"content:gazette-agent","keywords":["local MCP server","agent publication inspection","article renaming","editor context snapshots","local preview"],"language":"en","lifecycle":"published","presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/gazette/work-with-an-agent/","mirrors":[],"output":"gazette/work-with-an-agent/index.html","public_url":"https://rawthoughts.in/gazette/work-with-an-agent/","url":"https://rawthoughts.in/gazette/work-with-an-agent/"},"route":{"aliases":[],"mirrors":[],"path":"/gazette/work-with-an-agent/"},"schema_type":"TechArticle","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"Work with an agent"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/gazette/work-with-an-agent/","mirrors":[],"output":"gazette/work-with-an-agent/index.html","public_url":"https://rawthoughts.in/gazette/work-with-an-agent/","url":"https://rawthoughts.in/gazette/work-with-an-agent/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
+<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"Work with an agent\nAsk an agent why a note appears where it does in Field Notes. Then ask it to change the title and see that the new title appears in the same reading path at the same address.\nOne review through Gazette’s local MCP server returns the pages, their addresses, the collections or journeys they belong to and the files you edit. The command line and VS Code extension read the same publication.\nConnect the local server\nIf your agent already shows Gazette in its MCP server list, skip this step. Otherwise open a terminal in your publication directory:\ncd \"$GAZETTE_PUBLICATION\"\n\nFor Codex:\ncodex mcp add gazette -- \"$GAZETTE\" mcp\n\nFor Claude Code:\nclaude mcp add --transport stdio gazette -- \"$GAZETTE\" mcp\n\nUse /mcp in the terminal client to check that Gazette is connected. If you replace the Gazette executable, reconnect to use the new build. For another setup, see the Codex connection guide or Claude Code connection guide. A manual configuration needs the absolute executable path and the argument mcp over standard input and output. Your client starts and stops the local server. This setup works without a publishing account. If you are writing your own client, connect it to Gazette and run a first check.\nAsk about the publication you made\nGive the agent the absolute path to your gazette-notes directory and ask:\nUse Gazette to review gazette.toml in this directory for site:field-notes. Read its local sources. Show the pages, their current addresses, how they belong to collections or journeys, and where I edit each one. Do not change files or start a release.\nIf the agent needs a tool name, ask for review_publication. Check that the answer finds both notes and any reading paths you added. Ask it to show the first note\u0027s title and address in the source. If you moved the note into a journey, look for its current address and the old ones you kept as aliases.\nAsk the agent to make a change\nRename the first note to “Record the context” in its declaration and heading. Keep its identity, current address, body and reading relationships. Save the change in the existing source, then inspect the publication again.\nIf you already chose that title in Write in VS Code, ask for another and use it below.\nThe agent edits the file and asks Gazette to check it. Review the edit, then refresh after the preview rebuilds. The new title should appear in the article and its collection or journey at the same address. A title change is safe because the identity and address stay put. A change to an identity, slug or route is not: Gazette\u0027s check does not say what else points at the old one, so before that kind of edit ask the agent to list the references to the page with authoring_references.\nUse the current editor context when it matters\nIf the question concerns an unsaved passage, use Gazette: Inspect Current Editor with MCP in the connected editor. It shares the current editor text, including unsaved changes.\nCaution\nTo take that context to a separate client, use Export Current Editor Context. The export can include your sources and unsaved writing. Share it only with the client you want to read it. Save first if you want the preview to use the same text.\nAsk the agent to preview, then close it\nGive the agent the current saved request path named by GAZETTE_REQUEST, then ask:\nStart a local preview of this saved publication, keeping its current sites and enabled math. Read its local sources, use local addresses and free loopback ports, and show me the ready address. Stop that preview when I finish and tell me if it fails to close.\nOpen the reported address and ask the agent to stop its preview when you finish. Your files stay where you edited them. For a client integration, see how a preview starts and stops. To share a build, see Review and export a publication.\n","content":{"attributions":[{"principal":"organization:rtepl","role":"rights-holder"}],"description":"Connect Gazette locally so your agent can inspect the publication, help edit it and open a preview.","documentation":true,"id":"content:gazette-agent","keywords":["Gazette","local MCP server","agent publication inspection","article renaming","editor context snapshots","local preview"],"language":"en","lifecycle":"published","presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/gazette/work-with-an-agent/","mirrors":[],"output":"gazette/work-with-an-agent/index.html","public_url":"https://rawthoughts.in/gazette/work-with-an-agent/","url":"https://rawthoughts.in/gazette/work-with-an-agent/"},"route":{"aliases":[],"mirrors":[],"path":"/gazette/work-with-an-agent/"},"schema_type":"TechArticle","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"Work with an agent"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/gazette/work-with-an-agent/","mirrors":[],"output":"gazette/work-with-an-agent/index.html","public_url":"https://rawthoughts.in/gazette/work-with-an-agent/","url":"https://rawthoughts.in/gazette/work-with-an-agent/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
 
 
 
@@ -365,9 +397,6 @@
   
     
   
-  
-    
-    
   
   
   
@@ -396,6 +425,8 @@
     
   
     
+  <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;analytics-consent.js" async fetchpriority="low"></script>
+    
   
     
   <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;enquiry-context.js" async fetchpriority="low"></script>
@@ -419,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/gazette/work-with-an-agent/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/gazette/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette builds connected publications from the writing and sources you choose.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/gazette","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.linkedin.com/in/getharsh/"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/gazette","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/gazette/#entity"}},"identifier":"project:gazette","name":"Gazette","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"},{"@id":"https://rawthoughts.in/gazette/first-publication/#article","identifier":"content:gazette-docs","name":"Your first publication","url":"https://rawthoughts.in/gazette/first-publication/"},{"@id":"https://rawthoughts.in/gazette/mentions/","@type":"CollectionPage","identifier":"content:gazette-mentions","name":"Gazette mentions","url":"https://rawthoughts.in/gazette/mentions/"},{"@id":"https://docs.rawthoughts.in/gazette/overview","@type":"WebPage","name":"Gazette developer guide","url":"https://docs.rawthoughts.in/gazette/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Connect Gazette locally so your agent can inspect the publication, help edit it and open a preview.","headline":"Work with an agent","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:gazette-agent","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"}],"keywords":["local MCP server","agent publication inspection","article renaming","editor context snapshots","local preview"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/gazette/work-with-an-agent/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/"},"name":"Gazette","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/work-with-an-agent/"},"name":"Work with an agent","position":2}],"numberOfItems":2}],"name":"Work with an agent","url":"https://rawthoughts.in/gazette/work-with-an-agent/"},"name":"Work with an agent","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Work with an agent\nAn agent arrives at Gazette over a local MCP server, and one call gives it the same account of your publication that the command line and the editor use: its pages, their addresses, how they belong to collections or journeys and where each one is edited. The VS Code extension gives you that account as you type.\nAsk your agent why a note appears where it does, then have it rename the note and check the result. Use the publication folder from Your first publication.\nConnect the local server\nIf your agent already shows Gazette in its MCP server list, skip this step. Otherwise open a terminal in your publication directory:\ncd \"$GAZETTE_PUBLICATION\"\n\nFor Codex:\ncodex mcp add gazette -- \"$GAZETTE\" mcp\n\nFor Claude Code:\nclaude mcp add --transport stdio gazette -- \"$GAZETTE\" mcp\n\nUse /mcp in the terminal client to check that Gazette is connected. If you replace the Gazette executable, reconnect to use the new build. For another setup, see the Codex connection guide or Claude Code connection guide. A manual configuration needs the absolute executable path and the argument mcp over standard input and output. Your client starts and stops the local server. This setup works without a publishing account. If you are writing your own client, connect it to Gazette and run a first check.\nAsk about the publication you made\nGive the agent the absolute path to your gazette-notes directory and ask:\nUse Gazette to review gazette.toml in this directory for site:field-notes. Read its local sources. Show the pages, their current addresses, how they belong to collections or journeys, and where I edit each one. Do not change files or start a release.\nIf the agent needs a tool name, ask for review_publication. Check that the answer finds both notes and any reading paths you added. Ask it to show the first note\u0027s title and address in the source. If you moved the note into a journey, look for its current address and the old ones you kept as aliases.\nMake a change\nRename the first note to “Record the context” in its declaration and heading. Keep its identity, current address, body and reading relationships. Save the change in the existing source, then inspect the publication again.\nIf you already chose that title in Write in VS Code, ask for another and use it below.\nA title change is safe because the identity and address stay put; a change to an identity, slug or route is not, and Gazette\u0027s check does not say what else points at the old one. Ask the agent to list the references to it with authoring_references before it edits. The agent edits the file and asks Gazette to check it. Review the edit, then refresh after the preview rebuilds. The new title should appear in the article and its collection or journey at the same address.\nUse the current editor context when it matters\nIf the question concerns an unsaved passage, use Gazette: Inspect Current Editor with MCP in the connected editor. It shares the current editor text, including unsaved changes.\nCaution\nTo take that context to a separate client, use Export Current Editor Context. The export can include your sources and unsaved writing. Share it only with the client you want to read it. Save first if you want the preview to use the same text.\nAsk the agent to preview, then close it\nGive the agent the current saved request path named by GAZETTE_REQUEST, then ask:\nStart a local preview of this saved publication, keeping its current sites and enabled math. Read its local sources, use local addresses and free loopback ports, and show me the ready address. Stop that preview when I finish and tell me if it fails to close.\nOpen the reported address and ask the agent to stop its preview when you finish. Your files stay where you edited them. For a client integration, see how a preview starts and stops. To share a build, see Review and export a publication.\n","url":"https://rawthoughts.in/gazette/work-with-an-agent/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/gazette/work-with-an-agent/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/gazette/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette is open source and builds connected publications from the writing and sources you choose.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/gazette","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/gazette","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/gazette/#entity"}},"identifier":"project:gazette","name":"Gazette","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"},{"@id":"https://rawthoughts.in/gazette/first-publication/#article","identifier":"content:gazette-docs","name":"Your first publication","url":"https://rawthoughts.in/gazette/first-publication/"},{"@id":"https://rawthoughts.in/gazette/mentions/","@type":"CollectionPage","identifier":"content:gazette-mentions","name":"Gazette mentions","url":"https://rawthoughts.in/gazette/mentions/"},{"@id":"https://docs.rawthoughts.in/gazette/overview","@type":"WebPage","name":"Gazette developer guide","url":"https://docs.rawthoughts.in/gazette/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Connect Gazette locally so your agent can inspect the publication, help edit it and open a preview.","headline":"Work with an agent","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:gazette-agent","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"}],"keywords":["Gazette","local MCP server","agent publication inspection","article renaming","editor context snapshots","local preview"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/gazette/work-with-an-agent/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/"},"name":"Gazette","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/work-with-an-agent/"},"name":"Work with an agent","position":2}],"numberOfItems":2}],"name":"Work with an agent","url":"https://rawthoughts.in/gazette/work-with-an-agent/"},"name":"Work with an agent","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Work with an agent\nAsk an agent why a note appears where it does in Field Notes. Then ask it to change the title and see that the new title appears in the same reading path at the same address.\nOne review through Gazette’s local MCP server returns the pages, their addresses, the collections or journeys they belong to and the files you edit. The command line and VS Code extension read the same publication.\nConnect the local server\nIf your agent already shows Gazette in its MCP server list, skip this step. Otherwise open a terminal in your publication directory:\ncd \"$GAZETTE_PUBLICATION\"\n\nFor Codex:\ncodex mcp add gazette -- \"$GAZETTE\" mcp\n\nFor Claude Code:\nclaude mcp add --transport stdio gazette -- \"$GAZETTE\" mcp\n\nUse /mcp in the terminal client to check that Gazette is connected. If you replace the Gazette executable, reconnect to use the new build. For another setup, see the Codex connection guide or Claude Code connection guide. A manual configuration needs the absolute executable path and the argument mcp over standard input and output. Your client starts and stops the local server. This setup works without a publishing account. If you are writing your own client, connect it to Gazette and run a first check.\nAsk about the publication you made\nGive the agent the absolute path to your gazette-notes directory and ask:\nUse Gazette to review gazette.toml in this directory for site:field-notes. Read its local sources. Show the pages, their current addresses, how they belong to collections or journeys, and where I edit each one. Do not change files or start a release.\nIf the agent needs a tool name, ask for review_publication. Check that the answer finds both notes and any reading paths you added. Ask it to show the first note\u0027s title and address in the source. If you moved the note into a journey, look for its current address and the old ones you kept as aliases.\nAsk the agent to make a change\nRename the first note to “Record the context” in its declaration and heading. Keep its identity, current address, body and reading relationships. Save the change in the existing source, then inspect the publication again.\nIf you already chose that title in Write in VS Code, ask for another and use it below.\nThe agent edits the file and asks Gazette to check it. Review the edit, then refresh after the preview rebuilds. The new title should appear in the article and its collection or journey at the same address. A title change is safe because the identity and address stay put. A change to an identity, slug or route is not: Gazette\u0027s check does not say what else points at the old one, so before that kind of edit ask the agent to list the references to the page with authoring_references.\nUse the current editor context when it matters\nIf the question concerns an unsaved passage, use Gazette: Inspect Current Editor with MCP in the connected editor. It shares the current editor text, including unsaved changes.\nCaution\nTo take that context to a separate client, use Export Current Editor Context. The export can include your sources and unsaved writing. Share it only with the client you want to read it. Save first if you want the preview to use the same text.\nAsk the agent to preview, then close it\nGive the agent the current saved request path named by GAZETTE_REQUEST, then ask:\nStart a local preview of this saved publication, keeping its current sites and enabled math. Read its local sources, use local addresses and free loopback ports, and show me the ready address. Stop that preview when I finish and tell me if it fails to close.\nOpen the reported address and ask the agent to stop its preview when you finish. Your files stay where you edited them. For a client integration, see how a preview starts and stops. To share a build, see Review and export a publication.\n","url":"https://rawthoughts.in/gazette/work-with-an-agent/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -513,6 +544,8 @@
 
 
 
+
+
 >RawThoughts</a>
     
 
@@ -539,6 +572,8 @@
 
 
 
+
+
 ><span class="shell__icon shell__icon--search" aria-hidden="true"></span><kbd data-search-shortcut aria-hidden="true">⌘ K</kbd></a>
   
 
@@ -553,6 +588,7 @@
     <nav class="frame__nav" id="publication-navigation" aria-label="Primary navigation">
       <ul>
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
@@ -575,8 +611,12 @@
 
 
 
+
+
 >Home</a><p class="frame__destination-description">Software, research and consulting that follow one question: how a person, a model, an organisation or a society with limited knowledge and resources forms a workable picture of reality, acts through it, learns from what follows and keeps agency and accountability as scale and capability grow.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
@@ -599,8 +639,12 @@
 
 
 
+
+
 >Services</a><p class="frame__destination-description">Improve one business workflow through a paid audit, an agreed build and support where needed, with product judgement and hands-on engineering.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;products&#x2F;" 
@@ -623,8 +667,12 @@
 
 
 
+
+
 >Products</a><p class="frame__destination-description">Together the products form one system a person runs, with people deciding, and each part except Scope, which brings context from Pale, Weave or both, can also be used alone.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;" 
@@ -647,8 +695,12 @@
 
 
 
+
+
 >Thoughts</a><p class="frame__destination-description">Each collection follows one question into what decides whether a capability becomes useful work: reaching people, the work AI capacity completes, responsibility in everyday practice and the design behind the products. Single arguments are on the Blog.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;blog&#x2F;" 
@@ -671,8 +723,34 @@
 
 
 
+
+
 >Blog</a><p class="frame__destination-description">Independent arguments about workflows, useful compute, evaluation and the work around a capability.</p></li>
+        
       
+        
+        
+        <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+        
+      
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;about&#x2F;" 
@@ -695,7 +773,10 @@
 
 
 
+
+
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
+        
       
       </ul>
     </nav>
@@ -728,6 +809,11 @@
   <script>try{var h=document.currentScript.previousElementSibling,u=h&&h.querySelector(".frame__menu"),n=h&&h.querySelector(".frame__nav");if(u&&n){u.hidden=false;var c=getComputedStyle(u).display!=="none";h.setAttribute("data-navigation-mode",c?"compact":"direct");u.setAttribute("aria-expanded",String(!c));n.setAttribute("data-collapsed",String(c))}if(h){var s=h.getBoundingClientRect().height,d=document.documentElement;d.style.setProperty("--frame-header-height",s+"px");d.style.setProperty("--frame-chrome",(["fixed","sticky"].includes(getComputedStyle(h).position)?s:0)+"px")}}catch(x){}</script>
 
   <main id="main" tabindex="-1" data-structure="page" data-family="article" data-selection-scope>
+    
+    
+    
+    
+    <p hidden data-reading-cache-status>Showing a saved copy. Reload when you’re back online.</p>
     
     
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
@@ -783,6 +869,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -854,6 +942,8 @@
 
 
 
+
+
 >Collection overview</a>
         
 <ul class="reading-siblings">
@@ -886,6 +976,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -927,6 +1019,8 @@
 
 
 
+
+
 >Write in VS Code</a>
     
     
@@ -958,6 +1052,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1009,6 +1105,8 @@
 
 
 
+
+
 >Select content sources</a>
     
     
@@ -1040,6 +1138,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1081,6 +1181,8 @@
 
 
 
+
+
 >Why an article has one home</a>
     
     
@@ -1112,6 +1214,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1153,6 +1257,8 @@
 
 
 
+
+
 >Authorship, citation and reuse</a>
     
     
@@ -1184,6 +1290,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1235,6 +1343,8 @@
 
 
 
+
+
 >Typeset mathematics</a>
     
     
@@ -1266,6 +1376,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1317,6 +1429,8 @@
 
 
 
+
+
 >Search, feeds and discovery</a>
     
     
@@ -1348,6 +1462,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1389,6 +1505,8 @@
 
 
 
+
+
 >From one site to many</a>
     
     
@@ -1420,6 +1538,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1461,6 +1581,8 @@
 
 
 
+
+
 >Review and export a publication</a>
     
     
@@ -1492,6 +1614,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1570,6 +1694,8 @@
 
 
 
+
+
 >Connect the local server</a></li>
         
       
@@ -1587,6 +1713,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1614,7 +1742,9 @@
 
 
 
->Make a change</a></li>
+
+
+>Ask the agent to make a change</a></li>
         
       
         
@@ -1631,6 +1761,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1658,6 +1790,8 @@
 
 
 
+
+
 >Ask the agent to preview, then close it</a></li>
         
       
@@ -1678,8 +1812,13 @@
 
       </div>
       
-      <div class="publication-body"><p>An agent arrives at Gazette over a local MCP server, and one call gives it the same account of your publication that the command line and the editor use: its pages, their addresses, how they belong to collections or journeys and where each one is edited. The <a href="https://rawthoughts.in/gazette/write-with-feedback/" data-gazette-link="content:gazette-agent#link-1" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-editor" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">VS Code extension</a> gives you that account as you type.</p>
-<p>Ask your agent why a note appears where it does, then have it rename the note and check the result. Use the publication folder from <a href="https://rawthoughts.in/gazette/first-publication/" data-gazette-link="content:gazette-agent#link-2" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-docs" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Your first publication</a>.</p>
+      
+
+  
+  
+
+<div class="publication-body"><p>Ask an agent why a note appears where it does in <a href="https://rawthoughts.in/gazette/first-publication/" data-gazette-link="content:gazette-agent#link-1" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-docs" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Field Notes</a>. Then ask it to change the title and see that the new title appears in the same reading path at the same address.</p>
+<p>One review through Gazette’s local MCP server returns the pages, their addresses, the collections or journeys they belong to and the files you edit. The command line and <a href="https://rawthoughts.in/gazette/write-with-feedback/" data-gazette-link="content:gazette-agent#link-2" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-editor" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">VS Code extension</a> read the same publication.</p>
 <h2 id="connect-the-local-server">Connect the local server</h2>
 <p>If your agent already shows Gazette in its MCP server list, skip this step. Otherwise open a terminal in your publication directory:</p>
 <pre><code class="language-sh"><span class="syntax-source syntax-shell syntax-bash"><span class="syntax-meta syntax-function-call syntax-shell"><span class="syntax-support syntax-function syntax-cd syntax-shell">cd</span></span><span class="syntax-meta syntax-function-call syntax-arguments syntax-shell"> <span class="syntax-string syntax-quoted syntax-double syntax-shell"><span class="syntax-punctuation syntax-definition syntax-string syntax-begin syntax-shell">&quot;</span><span class="syntax-meta syntax-group syntax-expansion syntax-parameter syntax-shell"><span class="syntax-punctuation syntax-definition syntax-variable syntax-shell">$</span><span class="syntax-variable syntax-other syntax-readwrite syntax-shell">GAZETTE_PUBLICATION</span></span><span class="syntax-punctuation syntax-definition syntax-string syntax-end syntax-shell">&quot;</span></span></span>
@@ -1697,12 +1836,12 @@
 <p>Use Gazette to review <code>gazette.toml</code> in this directory for <code>site:field-notes</code>. Read its local sources. Show the pages, their current addresses, how they belong to collections or journeys, and where I edit each one. Do not change files or start a release.</p>
 </blockquote>
 <p>If the agent needs a tool name, ask for <code>review_publication</code>. Check that the answer finds both notes and any reading paths you added. Ask it to show the first note's title and address in the source. If you moved the note into a journey, look for its current address and the old ones you kept as aliases.</p>
-<h2 id="make-a-bounded-change">Make a change</h2>
+<h2 id="make-a-bounded-change">Ask the agent to make a change</h2>
 <blockquote>
 <p>Rename the first note to “Record the context” in its declaration and heading. Keep its identity, current address, body and reading relationships. Save the change in the existing source, then inspect the publication again.</p>
 </blockquote>
 <p>If you already chose that title in <a href="https://rawthoughts.in/gazette/write-with-feedback/" data-gazette-link="content:gazette-agent#link-6" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-editor" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Write in VS Code</a>, ask for another and use it below.</p>
-<p>A title change is safe because the identity and address stay put; a change to an identity, slug or route is not, and Gazette's check does not say what else points at the old one. Ask the agent to list the references to it with <code>authoring_references</code> before it edits. The agent edits the file and asks Gazette to check it. Review the edit, then refresh after the preview rebuilds. The new title should appear in the article and its collection or journey at the same address.</p>
+<p>The agent edits the file and asks Gazette to check it. Review the edit, then refresh after the preview rebuilds. The new title should appear in the article and its collection or journey at the same address. A title change is safe because the identity and address stay put. A change to an identity, slug or route is not: Gazette's check does not say what else points at the old one, so before that kind of edit ask the agent to list the references to the page with <code>authoring_references</code>.</p>
 <h2 id="use-the-current-editor-context-when-it-matters">Use the current editor context when it matters</h2>
 <p>If the question concerns an unsaved passage, use <strong>Gazette: Inspect Current Editor with MCP</strong> in the connected <a href="https://rawthoughts.in/gazette/write-with-feedback/" data-gazette-link="content:gazette-agent#link-7" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-editor" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">editor</a>. It shares the current editor text, including unsaved changes.</p>
 <div class="markdown-alert markdown-alert-caution">
@@ -1715,6 +1854,10 @@
 <p>Start a local preview of this saved publication, keeping its current sites and enabled math. Read its local sources, use local addresses and free loopback ports, and show me the ready address. Stop that preview when I finish and tell me if it fails to close.</p>
 </blockquote>
 <p>Open the reported address and ask the agent to stop its preview when you finish. Your files stay where you edited them. For a client integration, see <a href="https://docs.rawthoughts.in/gazette/mcp#preview-lifetime" data-gazette-link="content:gazette-agent#link-8" data-gazette-destination-kind="external">how a preview starts and stops</a>. To share a build, see <a href="https://rawthoughts.in/gazette/review-and-deliver/" data-gazette-link="content:gazette-agent#link-9" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-delivery" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Review and export a publication</a>.</p>
+
+  <span class="publication-depth" aria-hidden="true">
+    <span data-reading-depth="25"></span><span data-reading-depth="50"></span><span data-reading-depth="75"></span><span data-reading-depth="100"></span>
+  </span>
 </div>
 
       
@@ -1760,6 +1903,8 @@
 
 
 
+
+
 >Gazette</a></li></ul></dd></div>
   
   
@@ -1774,7 +1919,35 @@
 
 
 
-<details class="reading-keywords"><summary><span>Keywords</span> <span>5</span></summary><ul>
+<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=Gazette" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Gazette</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=local%20MCP%20server" 
 
@@ -1795,6 +1968,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1826,6 +2001,8 @@
 
 
 
+
+
 >agent publication inspection</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=article%20renaming" 
@@ -1847,6 +2024,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1878,6 +2057,8 @@
 
 
 
+
+
 >editor context snapshots</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=local%20preview" 
@@ -1899,6 +2080,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1965,6 +2148,8 @@
 
 
 
+
+
 >Write in VS Code</a></h3>
       <p>Edit your publication with diagnostics, source navigation and feedback from Gazette.</p>
       
@@ -1990,6 +2175,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2025,13 +2212,15 @@
 
 
 
+
+
 >Your first publication</a></h3>
       <p>Start a local publication and turn a sample article into your own writing.</p>
       
     </li>
   
     <li class="reading-card card-surface">
-      <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;gazette&#x2F;connect-publications&#x2F;" 
+      <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;gazette&#x2F;typeset-mathematics&#x2F;" 
 
 
   
@@ -2045,7 +2234,7 @@
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:gazette-crossings"
+ data-gazette-destination-content="content:gazette-math"
 
 
  data-gazette-destination-theme="theme:carrier"
@@ -2055,13 +2244,15 @@
 
 
 
->Connect publications</a></h3>
-      <p>Add a second publication and follow links between both local previews.</p>
+
+
+>Typeset mathematics</a></h3>
+      <p>Enable local typesetting and preview inline expressions and displayed equations in your publication.</p>
       
     </li>
   
     <li class="reading-card card-surface">
-      <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;gazette&#x2F;" 
+      <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;gazette&#x2F;why-an-article-has-one-home&#x2F;" 
 
 
   
@@ -2075,8 +2266,8 @@
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:gazette-introduction"
- data-gazette-destination-relationships="collection"
+ data-gazette-destination-content="content:gazette-reading-paths"
+
 
  data-gazette-destination-theme="theme:carrier"
  
@@ -2085,8 +2276,10 @@
 
 
 
->Gazette</a></h3>
-      <p>Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette builds connected publications from the writing and sources you choose.</p>
+
+
+>Why an article has one home</a></h3>
+      <p>How an article keeps one structural home while references let readers reach it through different questions.</p>
       
     </li>
   
@@ -2143,6 +2336,8 @@
 
 
 
+
+
 >Learn More</a>
 </div>
 </section>
@@ -2155,8 +2350,10 @@
   
 
 
+
 <span id="crossing-description" hidden>Opens another publication</span>
 <span id="external-description" hidden>Leaves this site</span>
+<span id="new-tab-description" hidden>Opens in a new tab</span>
 
 
   
@@ -2172,7 +2369,7 @@
     
     
     
-    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Display settings" hidden>
+    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Settings" hidden>
       <fieldset class="shell__setting" data-setting="color-mode">
         <legend>Colour mode</legend>
         <div class="shell__setting-options">
@@ -2200,6 +2397,8 @@
 
   
 
+  
+
 
 
 
@@ -2227,6 +2426,52 @@
 
   
 
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+<fieldset class="shell__setting" data-analytics-consent aria-describedby="analytics-description"
+  data-status-off="Analytics is off."
+  data-status-loading="Turning analytics on…"
+  data-status-on="Analytics is on for this site. Choose Keep analytics off to stop."
+  data-status-failed="Analytics could not start. It remains off."
+  data-status-reload="Analytics is on for this site. Reload this page to resume measurement here." hidden>
+  <legend>Google Analytics</legend>
+  <p id="analytics-description">May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it.</p>
+  <div class="shell__setting-options">
+    <label><input type="radio" name="analytics-consent" value="allow">Allow analytics</label>
+    <label><input type="radio" name="analytics-consent" value="decline" checked>Keep analytics off</label>
+  </div>
+  <p class="shell__status" role="status" data-analytics-status>Analytics is off.</p>
+  <p class="shell__status" role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+  <button type="button" class="control control--secondary" data-analytics-reload hidden>Reload page</button>
+  <script type="application/json" data-analytics-binding>{"binding":{"contract":"publication-analytics-v1","measurement_id":"G-ZNG4MF79EH"},"consentVersion":"six-site-funnel-v3","publicPageUrl":"https://rawthoughts.in/gazette/work-with-an-agent/","campaigns":"youtube/social/rawthoughts-ecosystem/getharsh-channel, youtube/social/rawthoughts-ecosystem/rawthoughts-channel, youtube/social/rawthoughts-ecosystem/sleepwalker-channel, linkedin/social/rawthoughts-ecosystem/rawthoughts-page","coordinates":{"site":"site:rawthoughts","content":"content:gazette-agent"}}</script>
+</fieldset>
+<div class="analytics-banner-anchor">
+<aside class="analytics-banner" data-analytics-banner aria-labelledby="analytics-banner-title" hidden>
+  <h2 id="analytics-banner-title">Optional analytics</h2>
+  <p>May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it. You can change your choice in <a href="#analytics-description" data-command-trigger="settings" aria-haspopup="dialog" hidden>Settings</a>.</p>
+  <div class="analytics-banner__choices">
+    <button class="control control--secondary" type="button" data-analytics-choice="allow">Allow analytics</button>
+    <button class="control control--secondary" type="button" data-analytics-choice="decline">Keep analytics off</button>
+  </div>
+  <p role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+</aside>
+</div>
 
 
       
@@ -2267,6 +2512,8 @@
 
 
 
+
+
   <footer class="frame__footer" aria-label="Site footer">
     <div class="frame__footer-main">
       <div class="frame__footer-profile">
@@ -2288,6 +2535,8 @@
         
           
         
+          
+        
       
         <a class="frame__brand frame__footer-brand" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
 
@@ -2297,6 +2546,8 @@
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
+
+
 
 
 
@@ -2333,6 +2584,8 @@
 
 
 
+
+
 >Gazette</a> · <a class="frame__footer-theme" href="https:&#x2F;&#x2F;github.com&#x2F;getHarshOnline&#x2F;gazette-theme-carrier" 
 
 
@@ -2344,7 +2597,9 @@
 
 
 
+
  rel=" external"
+
 
 
  aria-describedby=" external-description"
@@ -2371,13 +2626,18 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->Email</a></li>
+ class="frame__footer-icon" aria-label="Email"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Email</span></a></li>
         
         
+          
+          
           
           
           
@@ -2392,11 +2652,41 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->GitHub</a></li>
+ class="frame__footer-icon" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">GitHub</span></a></li>
+          
+          
+          
+          
+          
+          
+          <li><a href="https:&#x2F;&#x2F;linkedin.rawthoughts.in&#x2F;" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+ class="frame__footer-icon" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">LinkedIn</span></a></li>
+          
+          
           
           
           
@@ -2412,11 +2702,16 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->X</a></li>
+ class="frame__footer-icon" aria-label="X"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">X</span></a></li>
+          
+          
           
           
           
@@ -2432,11 +2727,14 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->YouTube</a></li>
+ class="frame__footer-icon" aria-label="YouTube"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">YouTube</span></a></li>
           
           
         
@@ -2490,7 +2788,31 @@
 
 
 
+
+
 >Services</a></li>
+    
+      
+      
+      <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-footer" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+      
     
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;" 
 
@@ -2507,6 +2829,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2534,9 +2858,12 @@
 
 
 
+
+
 >Terms</a></li>
     
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;sitemap.xml" 
 
 
@@ -2552,8 +2879,11 @@
 
 
 
+
+
  type="application&#x2F;xml">Sitemap</a></li>
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;llms.txt" 
 
 
@@ -2569,10 +2899,17 @@
 
 
 
- type="text&#x2F;plain">llms.txt</a></li>
+
+
+ type="text&#x2F;plain" class="frame__footer-icon" aria-label="llms.txt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+  <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">llms.txt</span></a></li>
     
     
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.xml" 
 
 
@@ -2585,11 +2922,22 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;atom+xml" rel="alternate">Atom</a></li>
+
+ type="application&#x2F;atom+xml" class="frame__footer-icon" aria-label="Atom"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">
+    <ellipse cx="8" cy="8" rx="7.25" ry="3"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(60 8 8)"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(120 8 8)"/>
+  </g>
+  <circle cx="8" cy="8" r="1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Atom</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.json" 
 
 
@@ -2602,11 +2950,17 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;feed+json" rel="alternate">JSON Feed</a></li>
+
+ type="application&#x2F;feed+json" class="frame__footer-icon" aria-label="JSON Feed"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.114 8.063V7.9c1.005-.102 1.497-.615 1.497-1.6V4.503c0-1.094.39-1.538 1.354-1.538h.273V2h-.376C3.25 2 2.49 2.759 2.49 4.352v1.524c0 1.094-.376 1.456-1.49 1.456v1.299c1.114 0 1.49.362 1.49 1.456v1.524c0 1.593.759 2.352 2.372 2.352h.376v-.964h-.273c-.964 0-1.354-.444-1.354-1.538V9.663c0-.984-.492-1.497-1.497-1.6M13.886 7.9v.163c-1.005.103-1.497.616-1.497 1.6v1.798c0 1.094-.39 1.538-1.354 1.538h-.273v.964h.376c1.613 0 2.372-.759 2.372-2.352v-1.524c0-1.094.376-1.456 1.49-1.456V7.332c-1.114 0-1.49-.362-1.49-1.456V4.352C13.51 2.759 12.75 2 11.138 2h-.376v.964h.273c.964 0 1.354.444 1.354 1.538V6.3c0 .984.492 1.497 1.497 1.6"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">JSON Feed</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;rss.xml" 
 
 
@@ -2619,10 +2973,14 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;rss+xml" rel="alternate">RSS</a></li>
+
+ type="application&#x2F;rss+xml" class="frame__footer-icon" aria-label="RSS"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+  <path d="M5.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-3-8.5a1 1 0 0 1 1-1c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1 6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1-1-1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">RSS</span></a></li>
     
     
     </ul>

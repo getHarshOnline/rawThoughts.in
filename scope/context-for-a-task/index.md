@@ -10,7 +10,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 You return to an equipment order after a few days away. Which version was approved? Has anything arrived? What still needs an answer? Finding the folder is only the beginning: the agent needs enough of the history to tell those things apart.
 
-[Scope](https://rawthoughts.in/scope/) supplies that account from records their owners permit it to use. Follow one equipment order to see which records belong in the answer, what they support and when they need to change. Scope's repository holds an empty Rust library today; the service that answers an agent is the work in front of it.
+[Scope](https://rawthoughts.in/scope/) is designed to bring those answers together from records their owners permit the task to use. The Rust repository holds an empty library scaffold. The service that would answer the agent is the next step. Follow the equipment order to see what the agent would need to know and what evidence would change its answer.
 
 <a id="work-out-what-the-update-needs"></a>
 
@@ -44,7 +44,7 @@ For this update, the order's owner supplies copies of the approval and supplier 
 
 Keep the quotation, approval and delivery report identifiable as different records. The [source-import explanation](https://docs.rawthoughts.in/scope/concepts#owners-hand-scope-snapshots-scope-never-reads-a-source) describes how those copies reach Scope without credentials or unrelated conversations.
 
-The request's wording cannot enforce access. Scope checks what its caller may use before looking for relevant material. Each instance has an expressly defined data owner and permitted uses; a shared company name, folder or machine does not establish that arrangement.
+The request's wording cannot enforce access. Scope checks what its caller may use before looking for relevant material. Each Scope instance names the owner of its data and the uses that owner permits. A shared company name, folder or machine does not set that boundary.
 
 **Caution**
 
@@ -56,13 +56,13 @@ A source owner can also select a [Gazette](https://rawthoughts.in/gazette/) site
 
 ## See what the answer leaves open
 
-The answer should let you trace each part of the update: which approval it used, which report supports the delivery sentence and why no arrival date is given. Scope calls that response a [context bundle](https://docs.rawthoughts.in/scope/concepts#a-context-bundle-explains-itself). It keeps the source references, revisions, age and gaps with the answer, so you can check the account rather than trust a fluent summary.
+The answer lets you trace each part of the update: which approval it used, which report supports the delivery sentence and why no arrival date is given. Scope calls that response a [context bundle](https://docs.rawthoughts.in/scope/concepts#a-context-bundle-explains-itself). It keeps the source references, revisions, age and gaps with the answer, so you can check the account rather than trust a fluent summary.
 
-The missing arrival estimate calls for new evidence from the supplier. A useful passage left out for space calls for a narrower question or a larger response. An unavailable search method may call for a different way to find the record. Those are different problems, and the answer should say which occurred without exposing records the caller cannot access.
+The missing arrival estimate calls for new evidence from the supplier. A useful passage left out for space calls for a narrower question or a larger response. An unavailable search method may call for a different way to find the record. Those are different problems, and the answer says which occurred without exposing records the caller cannot access.
 
 **Important**
 
-**Keep the approval and its limits in the answer.** If the size allowance cannot hold required context, Scope should report that problem rather than silently omit it. The bundle helps prepare the update; approving the order, sending the message and accepting delivery remain separate actions.
+**Keep the approval and its limits in the answer.** If the size allowance cannot hold required context, Scope reports that problem rather than silently omitting it. The bundle helps prepare the update; approving the order, sending the message and accepting delivery remain separate actions.
 
 An order reference may be enough to find the approval. A question about “maintenance” may need help finding a report that calls it “servicing.” The [retrieval-mode guide](https://rawthoughts.in/scope/strict-and-model-assisted-context/) explains strict lookup and model assistance from [Counsel](https://rawthoughts.in/counsel/), including what happens when that assistance is unavailable. Neither can supply the absent arrival estimate.
 
@@ -70,19 +70,19 @@ An order reference may be enough to find the approval. A question about “maint
 
 ## Return to the task without losing its history
 
-A new session should be able to reopen the same bundle and source references. A later supplier report should produce a new answer, leaving the earlier account intact. [Keep a task current](https://rawthoughts.in/scope/keep-context-current/) follows that change and explains corrections and withdrawal.
+A new session reopens the same bundle and source references. A later supplier report produces a new answer and leaves the earlier account intact. [Keep a task current](https://rawthoughts.in/scope/keep-context-current/) follows that change and explains corrections and withdrawal.
 
 Source removal must also reach dependent summaries, embeddings and learned links. If deletion makes an old answer impossible to reconstruct, its history needs to say so. It must not preserve a disguised copy merely to make replay possible.
 
-Parallel work raises another question: if one agent changes a premise, which parts of another agent's reasoning need attention? [When an agent's context changes underneath it](https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/) explores Scope's proposed semantic transactions. Ordinary retrieval does not depend on that research being complete.
+Parallel work raises another question: if one agent changes a premise, which parts of another agent's reasoning need attention? [When an agent's context changes underneath it](https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/) explores Scope's proposed semantic transactions. Ordinary retrieval works without them.
 
 <a id="find-out-whether-the-context-helped"></a>
 
 ## Find out whether the context helped
 
-An agent reporting that it used the supplier report tells us something about the draft, but not whether the update was useful or correct. Scope's learning programme would compare what it offered, what the agent reported using and how the work ended.
+An agent reporting that it used the supplier report tells us something about the draft, but not whether the update was useful or correct. Scope's learning design compares what it offered, what the agent reported using and how the work ended.
 
-Through Pale, [Reckon](https://causality.in/reckon/) (on Causality) would compare retrieval and memory choices on the same work; each comparison is an intervention contrast, not proof of what caused the outcome. That evidence could support a proposed change to Scope's retrieval policy, followed by review and a separate release. [When context helps](https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-helps/) explains the comparison.
+In that design, [Reckon](https://causality.in/reckon/) (on Causality) compares retrieval and memory choices on the same work through Pale. Each comparison is an intervention contrast, setting how the work went under one choice against how it went under another; it is evidence about that choice, short of proof of what caused the outcome. That evidence can support a proposed change to Scope's retrieval policy, followed by review and a separate release. [When context helps](https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-helps/) explains the comparison.
 
 To build the Scope library and set up for development, follow [Building the library](https://docs.rawthoughts.in/scope/development#building-the-library).
 

@@ -8,11 +8,11 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # From a request to accepted work
 
-A customer writes in: the export timed out, and the error told them nothing. Two things need doing. Someone has to find where the timeout happens, and someone has to write an error message that actually helps. They are different jobs that may finish on different days, and both still answer to the same complaint. [Weave](https://rawthoughts.in/weave/) keeps each piece of work tied to the request it came from, with its own person responsible and its own reviewer. Weave is not built yet; the steps below follow its design.
+A customer writes in: the export timed out, and the error told them nothing. Someone has to find where the timeout happens. Someone also has to write an error message that helps. The two jobs may finish on different days, and both answer to the same complaint. [Weave](https://rawthoughts.in/weave/) has no running service yet. Its design gives each job a person responsible and a reviewer, and ties it back to the customer’s request.
 
-<a id="continue-an-export-investigation"></a>
+<a id="agree-what-each-job-produces-and-who-answers-for-it"></a>
 
-## Continue an export investigation
+## Agree what each job produces and who answers for it
 
 Agree what each job should produce before assigning it. For the investigation, that means a trace and an explanation of where the timeout occurs. For the message change, it means proposed wording, evidence of its behaviour and review by the receiving team. Each work item refers to the customer’s original report.
 
@@ -49,7 +49,7 @@ Accepting the investigation leaves the message change open. Accepting the messag
 
 A provider may accept its own delivery while the receiving team asks for a correction. Weave keeps both decisions and the evidence behind them. A missing trace leaves a clear request for evidence; a disputed explanation leaves the review and correction visible.
 
-If the review cannot go through, the next step depends on what happened. A missing trace calls for the trace. A changed work item calls for reading its current version. Agents decide far more often than people, so by the time one writes, what it read has usually changed: a read says what else to read, and a write is checked for what it affects before it is committed alone, made together with others or proposed to the owners. If a reply gets lost, check whether the first request took effect before sending it again. Developers can see how the system reports each case in [command outcomes](https://docs.rawthoughts.in/weave/concepts#every-command-ends-in-one-of-four-outcomes).
+If the trace is missing, ask for it. If the work item changed, read its current version before accepting the result. Shared records can change while agents decide. In Weave’s design, each read tells the agent what else to read, and before writing, a trial shows the agent what the change would affect. When the change is committed, alone or together with other changes, Weave checks that effect against the records as they are now and names anything that moved. When the affected owners need to decide, send them a proposal. If the reply goes missing, check whether the first request took effect before sending it again. The developer guide explains the [four command outcomes](https://docs.rawthoughts.in/weave/concepts#every-command-ends-in-one-of-four-outcomes).
 
 <a id="hand-over-the-investigation"></a>
 
@@ -67,7 +67,7 @@ Suppose you review the exports every month. Each review is its own piece of work
 
 Chat is an optional way to reach the same work. The person named to review the investigation could reply, “Accepted: this trace answers the timeout investigation.” The message can carry the decision once Weave can identify the sender, the work they mean and the decision they are allowed to make. The reviewer should only need to approve once.
 
-If “approved” could mean either the investigation or the message change, the system asks which one. A card opens the current record and shows when its information is stale or unavailable. It does not create another task to maintain. The same card, with the same fields and the same checks, appears in whichever chat room, assistant or browser client the team uses; Weave describes it and the surface renders it. Being mentioned grants neither access to the record nor membership of the room.
+If “approved” could mean either the investigation or the message change, the system asks which one. A card opens the current record and shows when its information is stale or unavailable. It does not create another task to maintain. The same card, with the same fields and the same checks, appears in whichever chat room, assistant or browser client the team uses; Weave describes it, and the room, assistant or client displays it. Being mentioned grants neither access to the record nor membership of the room.
 
 <a id="run-the-relationship-as-well-as-the-task"></a>
 
@@ -113,7 +113,7 @@ The path to [Scope](https://rawthoughts.in/scope/) for context, [Counsel](https:
 
 ## Availability
 
-No Weave service runs yet. The first version is a headless service, accessed through APIs, SDKs, a command line and agent interfaces. It ships no browser application of its own: the cards and views it describes are rendered by the surfaces a team already uses, and a browser client is one more of those. It has no built-in models. The [developer overview](https://docs.rawthoughts.in/weave/overview) explains the architecture for anyone considering an integration or extension.
+The first version is designed as a headless service that teams reach through APIs, SDKs, a command line or an agent interface. A team’s own chat, assistant or browser client would show the cards and views. Weave would supply those views without a browser application or models of its own. The [developer overview](https://docs.rawthoughts.in/weave/overview) explains the architecture for anyone considering an integration or extension.
 
 
 Reading path: [Weave](https://rawthoughts.in/weave/) > [From a request to accepted work](https://rawthoughts.in/weave/from-request-to-accepted-work/)

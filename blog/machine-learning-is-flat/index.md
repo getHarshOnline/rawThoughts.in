@@ -8,9 +8,9 @@ Author: Harsh Joshi
 
 # Machine learning is flat\!
 
-Okay, first things first: the title is not a new theory of geometry.
+Okay, first things first. Watch Johnny Harris's [*Why People Think the World Is Flat*](https://www.youtube.com/watch?v=IwJzsE8CvzQ).
 
-When I first wrote this in February 2020, I began by asking people to watch Johnny Harris's [*Why People Think the World Is Flat*](https://www.youtube.com/watch?v=IwJzsE8CvzQ). This has nothing and everything to do with that video. My question is about machine learning, explainability and the people trying to regulate a black box. More particularly, it is about the conversation we need to have before we can do any of those things well.
+Are you done? Good. This has nothing and everything to do with that video. When I wrote this in February 2020, I was thinking about machine learning, explainability and the people trying to regulate a black box. What conversation do we need to have before any of us can do that well?
 
 And by conversation, I don't mean throwing mathematics and algorithms at one another. I mean talking about the problem and what would count as a solution. We have a problem. Accepting that is a useful place to start.
 

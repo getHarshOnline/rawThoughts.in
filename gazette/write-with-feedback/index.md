@@ -8,9 +8,9 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # Write in VS Code
 
-You reach Gazette from the editor through its language server, which gives you the same account of the publication that the command line and a connected agent use: a diagnostic on the page you are typing, and a way to jump to the source behind a result. Your agent has the same account through its own connection, [Work with an agent](https://rawthoughts.in/gazette/work-with-an-agent/).
+Gazette’s language server checks the page as you type and takes you to the source behind a link or a declaration. The editor, command line and [connected agent](https://rawthoughts.in/gazette/work-with-an-agent/) use the same account of the publication: its pages, their addresses, where they belong and which files they come from.
 
-Use VS Code to catch a mistake before it reaches your preview. Keep the [Field Notes preview](https://rawthoughts.in/gazette/first-publication/) open so you can compare the saved page with what you are typing.
+In [Field Notes](https://rawthoughts.in/gazette/first-publication/), use VS Code to find and repair a broken link before you save. Keep the preview open so you can follow the repaired link once Gazette rebuilds from the saved files.
 
 <a id="open-your-publication-with-the-extension"></a>
 
@@ -58,7 +58,7 @@ The current Field Notes starter finds its pages through `gazette.toml`. Adding o
 
 Open **Output → Gazette**. Check that you trust the publication folder, **Gazette: Server Path** in User settings points to your executable, and `gazette.workspace.configuration` selects its `gazette.toml`. Check any reported configuration error and that the page belongs to a configured content source, then open the page again. For an older workspace using explicit file lists, check that its selection includes the page. After correcting the setup, use **Gazette: Restart Server** if feedback is still missing.
 
-An older workspace may still use explicit file lists. Those keep it in that mode even when `gazette.workspace.discovery` is true. If you want automatic discovery, follow the [migration instructions](https://docs.rawthoughts.in/gazette/editor-discovery) to preserve selected content and manual support. Removing only one list can leave other explicit selections active.
+An older workspace that still has explicit file lists keeps using them, even when `gazette.workspace.discovery` is true. If you want automatic discovery, follow the [migration instructions](https://docs.rawthoughts.in/gazette/editor-discovery) to preserve selected content and manual support. Removing only one list can leave other explicit selections active.
 
 If the extension never loads, return to the [local extension setup](https://docs.rawthoughts.in/gazette/vscode#open-the-local-extension-from-a-source-checkout). To integrate a different editor, see the [language server guide](https://docs.rawthoughts.in/gazette/lsp).
 

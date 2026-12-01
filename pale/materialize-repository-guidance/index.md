@@ -120,7 +120,7 @@ Pale removes the selected host’s generated files and its contribution to `AGEN
 
 ## Add the other host
 
-Change `PALE_HOST` to the other value in the table. If you are adding Claude Code, first set its **Project instructions** as described in **Choose your coding host**. Then start again at **Review the changes**: read that host’s proposed files, apply its plan and try a small task in that host. Pale remembers a separate plan for each host; removing one host’s guidance leaves the other’s in place. The [developer contract](https://docs.rawthoughts.in/pale/interfaces/cli#review-and-install-package-guidance-before-activation) covers automation and recovery.
+Change `PALE_HOST` to the other value in the table. If you are adding Claude Code, first set its **Project instructions** as described in **Choose your coding host**. Then start again at **Review the changes**: read that host’s proposed files, apply its plan and try a small task in that host. Pale remembers a separate plan for each host; removing one host’s guidance leaves the other’s in place. The [command-line reference](https://docs.rawthoughts.in/pale/interfaces/cli#review-and-install-package-guidance-before-activation) covers automation and recovery.
 
 
 Reading path: [Pale](https://rawthoughts.in/pale/) > [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/)

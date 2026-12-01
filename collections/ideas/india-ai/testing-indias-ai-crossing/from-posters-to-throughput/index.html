@@ -14,11 +14,19 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1eee6">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1513">
   
+  
+  
+  
+    
+    
+  
   <title>From posters to throughput</title>
   
     
       
   <meta name="generator" content="Gazette">
+      
+    
       
     
       
@@ -203,6 +211,13 @@
   
   
   
+  
+  
+    
+  
+  
+  
+    
     
     
     
@@ -210,15 +225,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -226,15 +235,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -242,15 +245,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -258,15 +255,49 @@
     
     
     
-  
-    
-    
     
   
     
     
     
+    
   
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
     
     
     
@@ -286,6 +317,7 @@
   
   
   <script type="importmap">{"imports":{"@base/analytics":"https://rawthoughts.in/assets/analytics-sdk.js","@base/cinematic-film":"https://rawthoughts.in/assets/cinematic-film.js","@base/film-surface":"https://rawthoughts.in/assets/film-surface.js","@base/search":"https://rawthoughts.in/assets/search.js","@base/search-sdk":"https://rawthoughts.in/assets/search-sdk.js","@base/settings":"https://rawthoughts.in/assets/settings.js","@base/video-reveal":"https://rawthoughts.in/assets/video-reveal.js","@base/webmcp":"https://rawthoughts.in/assets/webmcp-sdk.js"}}</script>
+    
     
     
     
@@ -362,7 +394,7 @@
   
 
 
-<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"From posters to throughput\nCheap GPU-hours without a usable start window are queueing theatre. A founder cannot ship a result with the price printed on a portal. The allocation has to arrive, the machines have to work together and the job has to finish while its result still matters.\nThat is the question behind an AI city. Lucknow can have ambition, land and a compelling presentation. It still needs a route from a customer\u0027s workload to a completed result. For a country familiar with services that fail when it rains, “the cloud” is a particularly good name to interrogate. IYKYK.\nIn September 2025, I wanted the national mission and the city policy to put those operating requirements into the same promise: what can a team book, when can it start, and what happens if the service fails? Bubble or bridge? asked whether the investment cycle could build something durable. Here is what must exist for the bridge to carry traffic.\nFour things must arrive together\nThe first is electricity that can be delivered when the job needs it. The second is fibre connecting both the machines and their users. The third is a facility that can remove the heat without exhausting another local resource. The fourth is an operating team that turns the installed hardware into useful computation. A weakness in any one can make the other three expensive furniture.\nElectrons with a duration\nA hypothetical 100 MW IT load at a power usage effectiveness, or PUE, of 1.3 draws 130 MW at the facility boundary. At constant load it consumes 3.12 GWh in a day. An eight-hour interval requires 1.04 GWh delivered to that boundary. For a 1 MW IT load the same arithmetic is:\n\nE=P_{\\mathrm{IT}}\\,\\mathrm{PUE}\\,t\n=1\\,\\mathrm{MW}\\times1.3\\times8\\,\\mathrm{h}\n=10.4\\,\\mathrm{MWh}.\n\nThe battery\u0027s nameplate capacity must also cover unusable capacity and delivery losses. At a stipulated 80 percent usable fraction and 90 percent delivery efficiency, supplying that energy would require a nameplate capacity of approximately 10.4/(0.8\\times0.9)=14.44 MWh. Discharge power, reserve, degradation and the actual load profile still have to be designed. A large energy store that cannot supply the required power does not solve the interval.\nFor a sense of the national scale, CEA projected total storage requirements of 82.37 GWh for 2026–27 and 411.4 GWh for 2031–32, combining batteries and pumped storage. Those are projections for the grid. By July 2026 the government\u0027s two battery-support schemes, for 43.8 GWh between them, had letters of award for 35.13 GWh, and the earlier scheme had commissioned 0.5 GWh. On 4 November 2026 the Cabinet approved support for a further 92 GWh of storage, 30 GWh of it batteries. An AI campus needs its own supply specification, followed through tenders, awards, construction and commissioning.\nA country can meet its aggregate peak demand while a particular campus lacks a firm connection. A renewable contract can be economical while leaving an evening gap. My preference is to attach incentives to the supply arrangement that closes the relevant gap, with its losses and failure conditions visible.\nFibre has several jobs\nA campus needs connections to an internet exchange or cable landing station as well as a network inside its training cluster. The public path carries requests and responses. The data path supplies training or application data. The interconnect coordinates distributed computation. A splendid speed-test result on one does not repair congestion on another.\nTraining often needs large contiguous allocations and sustained communication among devices. Inference additionally asks how long a user waits, including the slow end of the response-time distribution. An internet exchange helps only through the routes and peers actually used. Two carriers can share a duct, bridge or landing station; two contracts do not necessarily create two independent paths.\nNIXI\u0027s 2021–22 annual report records the inauguration of seven exchanges in Uttar Pradesh. A proposed campus still needs to establish its routes to those exchanges and measure the latency from its own site. In November 2026 PeeringDB listed three networks present at the NIXI Lucknow facility and no exchange recorded there.\nFor a substantial training service, my September proposal called for a specified high-bandwidth fabric, very low oversubscription and enough sustained storage throughput to avoid starving the accelerators. Oversubscription compares the aggregate bandwidth offered to connected devices with the shared network capacity carrying it onward; at 1.2:1, those devices can collectively ask for 20 percent more bandwidth than that shared path can carry. Checkpoint writes save the training state needed to resume a run, so their speed affects both interruptions to training and recoverability. Illustrative requirements included an 800 Gbit/s-class fabric, oversubscription no worse than 1.2:1, and, per thousand GPUs, roughly 1–3 TB/s reads and 200–400 GB/s checkpoint writes. I would test those targets against the workload the service intends to support. The 800 Gbit/s figure specifies the proposed link rate; commissioning still has to establish the sustained throughput available to the connected workload.\nWater and heat belong in the same design\nDensities in the tens of kilowatts per rack, potentially reaching around 120 kW in a proposed high-density configuration, change the cooling question. Liquid-cooling readiness, piping, heat rejection, serviceability and the local climate become part of the workload\u0027s home. They are not options to discover after the equipment arrives.\nWater usage effectiveness, WUE, expresses water consumption relative to IT energy under a declared measurement boundary. ISO/IEC 30134-9 defines the indicator and its reporting categories. Comparing two numbers without the category, period and climate can reward moving a burden outside the reported boundary rather than reducing it.\nI proposed climate-adjusted procurement targets around 0.2–0.4 litres per kWh and at least 70 percent recycled water where the site\u0027s design and supply make those conditions suitable. ISO supplies the measurement method; I would set the contract targets to suit the site. Water availability, electrical overhead and reliable heat removal have to be assessed together.\nInstalled FLOPs are not model FLOPs\nA busy accelerator can spend time on communication, recomputation or work that does not advance the intended model. Model FLOPs utilisation, MFU, compares the model\u0027s declared useful arithmetic throughput with the relevant hardware peak. Hardware utilisation and fleet occupancy answer different questions. MFU requires a measurement of the arithmetic advancing the model, even when every rented device is occupied.\nPublished systems show that the distinction is worth engineering. Jiang and colleagues’ MegaScale paper reported 55.2 percent MFU for a 175-billion-parameter model on 12,288 GPUs. Reaching that figure took extensive work on communication, kernels, data pipelines and stability for that training configuration. Each tenant\u0027s model needs its own measurement.\nFor fixed model work F, n identical devices of relevant peak throughput P and a sustained MFU u, the idealised elapsed time is:\n\nT=\\frac{F}{nPu}.\n\nHolding the workload, devices and arithmetic convention fixed, moving from a stipulated 30 percent MFU to 50 percent makes the run take 0.30/0.50=0.60 of its former time. GPU-hours and their charge at a constant hourly rate fall by 40 percent. Useful throughput rises by 0.50/0.30-1\\approx66.7 percent. The percentages differ because one measures work per unit of time and the other measures time and cost for the same work.\nThe comparison holds the accepted model work and quality target fixed. Changing precision, sparsity conventions, the model or the accepted result requires a new comparison. This estimate excludes fixed project costs and interruptions.\nTo give that comparison a scale, take the published Chinchilla dimensions of 70 billion parameters and 1.4 trillion training tokens, and use the approximate dense-training work F=6ND=5.88\\times10^{23} FLOPs. For the following calculation, assign that work to a hypothetical allocation of 1,024 A100 GPUs at the datasheet\u0027s dense BF16 peak of 312 TFLOP/s per device.\nMFU\tElapsed time\tMetered GPU charge\t\n30%\t71.0 days\t100%\t\n40%\t53.3 days\t75%\t\n50%\t42.6 days\t60%\t\nThe charge is relative to the 30 percent MFU run, at the same hourly price.\nThe approximate 6ND work model omits additional model-specific arithmetic; estimating an actual run also requires that work and its operating overhead.\nThe practical consequence is substantial. Before subsidising another room full of accelerators, find out whether better scheduling, checkpointing, communication overlap and operator training can make the existing room deliver more. Efficiency is productive capacity too.\nA national mission and a city policy need an operating layer\nThe Cabinet approved the IndiaAI Mission in March 2024 with an outlay of ₹10,371.92 crore over five years. By June 2026 its shared compute capacity had passed 45,000 GPUs, and in August 2026 the government reported 93.18 lakh GPU-hours sanctioned for 237 projects. Neither count records hours used. Compute, foundational models, datasets, applications, skills, startup finance and safe and trusted AI belong in the same programme because machines alone do not supply an ecosystem. A marketplace can make access more affordable while leaving a startup uncertain about when a connected allocation will begin.\nUttar Pradesh\u0027s original 2021 data-centre policy targeted 250 MW and three parks, with financial and infrastructure incentives. The amended policy and subsequent project approvals have their own scope and dates; establishing usable AI-training capacity requires commissioning and workload measurements. The 2021 policy\u0027s successor, notified in July 2026, aims at more than 2 GW of additional capacity. It raises a park\u0027s interest-subsidy ceiling for installing at least 700 double-precision AI compute units, for a PUE at or below 1.35, 1.45 or 1.60, and for a renewable share above 20, 50 or 70 percent. Those conditions count installed devices and facility efficiency. My procurement conditions ask for a start window and training efficiency. The enduring question for Lucknow is which actual service its incentives are meant to create.\nI would begin with regional inference, application engineering and GCC-linked demand, then add larger training allocations when power, firming, fibre and the operating team can support them. Noida\u0027s established data-centre cluster offers an operating ecosystem to learn from. Lucknow needs its own customer, route and commissioning tests.\nI would decide that sequence from the workload: the power and fabric available for an inland training run, or the measured latency of a more distant inference service. Those measurements determine where the service can run.\nPut the promise on a calendar\nPublic-compute access should be bookable as an allocation with a topology and a start window. In September 2025 I proposed connected blocks of at least 256 GPUs for one to fourteen days as a useful training offer, alongside smaller allocations.\nAWS Capacity Blocks supply a concrete example of future-dated reservations placed within a suitable cluster. The service\u0027s durations and limits have changed; by November 2026 its documentation offered blocks of up to 182 days. The transferable idea is that the buyer reserves a defined interval and configuration, rather than hoping a list price eventually becomes availability.\nThe agreement should say what happens if the start slips, a machine fails or a checkpoint cannot be recovered. Credits allocate a financial consequence; they cannot restore a missed launch. That is why the delivery window and recovery obligation belong beside the price.\nWhat I would put in the procurement conditions\nI would tie subsidies to demonstrated operating capability, using the following targets and checks in the contract.\nPart of the service\tProposed condition\tEvidence that makes it meaningful\t\nFirm power\tAn agreed round-the-clock supply fraction, proposed at 85–90 percent, with the remaining interval and backup explicit\tMetered supply, the PPA, connection capacity, storage discharge power and delivered energy\t\nRoute diversity\tTwo independently traced routes towards suitable exchanges and landing infrastructure\tPhysical route survey and failover measurement, rather than two carrier logos\t\nCooling and water\tClimate-adjusted WUE and recycled-water targets, with high-density cooling readiness\tDeclared measurement boundary, commissioning tests and seasonal operating data\t\nFacility design and commissioning\tDesign and commissioning certification against the applicable ISO/IEC 22237 requirements before top-tier subsidies, with annual PUE and WUE publication\tThe specified requirements, certificate and commissioning results for the facility being funded\t\nIncident response\tNamed escalation, a proposed 15-minute P1 response and quarterly drills\tTimed exercises, responsible operators and retained recovery evidence\t\nAllocation calendar\tA declared start window and remedy, with a proposed 5 percent daily credit for qualifying delay\tBooking, actual start, exclusions and remedy records for the same allocation\t\nTraining efficiency\tOperator median MFU of at least 0.50 on the agreed reference workload as a proposed subsidy gate\tA published workload, arithmetic/peak convention, sampling period and reproducible measurements\t\nA certificate needs a defined scope. ISO/IEC 22237 addresses data-centre facilities and infrastructure, including availability, security and energy efficiency. The selected computing equipment and software are outside that scope. The buyer therefore needs both facility certification and workload acceptance tests. A “Tier-ish” label would tell the buyer too little about what was checked.\nI would make measured training efficiency a condition of public support. Its reference workload is essential. A median pooled across incomparable models, precisions and device generations would not test the stated condition. The sample must also disclose failed runs and measurement exclusions so the threshold cannot be satisfied simply by omitting inconvenient work. An inference service needs its own latency-and-load acceptance test. The MFU condition applies to the training service being purchased.\nSome obligations already have a legal source. CERT-In\u0027s April 2022 directions require covered entities to report the specified cyber incidents within six hours of noticing them or being informed, maintain relevant ICT logs securely in India for a rolling 180 days and synchronise clocks to NIC/NPL or qualifying traceable sources. Alongside those duties, I would require a fifteen-minute operational response and quarterly drills.\nPermits need a clock too. I proposed a sixty-day right-of-way handling target and coordinated commissioning rather than serial surprises across agencies. That is a delivery proposal; the legal process for an actual route must use the applicable rules and authority. Since January 2025 the applicable rules are the Telecommunications (Right of Way) Rules, 2024, which set a decision timeline of up to 67 days and treat permission as granted when that timeline is missed. A subsidy agreement should specify its obligations plainly instead of borrowing a policy slogan as though it were a completed permission.\nThree customers, three acceptance tests\nA team doing a large training run may ask for at least 256 connected GPUs, sustained step throughput and a recoverable multi-day interval. Its test should include communication, reading data, writing checkpoints and restarting from one. A GPU count alone leaves the job unspecified.\nA smaller team fine-tuning a model with LoRA might need 64 or fewer devices. Its bottleneck could be memory, data preparation or how quickly several short experiments can start. Making it wait for a giant cluster-shaped product can be as wasteful as giving a giant run disconnected fragments.\nAn interactive application may need a 95th-percentile latency budget, or p95: the elapsed time within which 95 percent of measured requests finish. A proposed target might be in the 10–30 ms range for a particular service stage or regional path. The measured boundary must be explicit: network round trip, model processing, time to first token and total response are different quantities. A busy fleet that violates the customer\u0027s latency target is failing that job even while it looks excellent on an occupancy chart.\nA campus needs to say which of these jobs it can actually sell and support.\nWhat would make the plan change?\nMy proposed timetable began in September 2025: publish allocation windows and queue behaviour within ninety days; secure the route and firm-power arrangements over the following six to nine months; then judge commissioned capability against the FY27 horizon. In May 2026 the compute portal promised allocation within two days for requests under 100 compute-hours and within seven days above that, and by June an approval lapsed unless use began within 30 days.\nStorage slipping by two quarters should force a review of incentives and sequencing. Operational IT load below the proposed 1.5 GW floor in 2027 should weaken the assumed pace of the national buildout, using a consistent capacity definition. The government reported 1.57 GW of installed data-centre power capacity for August 2026. Sustained household stress should pull applications and employment capability back into the centre of the programme. The buyer matters as much as the campus.\nThose tests prevent every announcement from counting as success. The later IndiaAI reporting investigation asks a complementary question: can we connect approved and accessed hours to consumed hours and identifiable outcomes? An honest answer can recognise useful models already produced while leaving a programme-wide conversion rate unresolved.\nI want India\u0027s AI capacity to be credible enough that a team can plan its work around it. Put the power, water, routes, connected allocation, operating efficiency and response obligation into the same promise. Then let a real job run through it. That is when an AI city stops being a poster and starts being a place where work gets done.\nCEA\u0027s planning breakdown.\nThe Rajya Sabha answer of 27 July 2026 and the Cabinet approval of 4 November 2026.\nNIXI\u0027s annual report.\nPeeringDB\u0027s NIXI Lucknow record.\nThe WUE standard.\nThe MegaScale paper.\nThe Chinchilla paper and Appendix F.\nNVIDIA\u0027s A100 specifications.\nThe Cabinet approval.\nThe government\u0027s August 2026 factsheet and the parliamentary answer of 6 August 2026.\nThe policy and its amendment.\nUttar Pradesh Data Centre Policy 2026.\nAWS\u0027s Capacity Blocks purchase terms.\nCERT-In\u0027s directions.\nThe Telecommunications (Right of Way) Rules, 2024.\nThe compute portal\u0027s allocation commitment, as published in May 2026, and its access terms, as published in June 2026.\nThe government\u0027s data-centre note of 14 September 2026.\n","content":{"attributions":[{"principal":"person:harsh","role":"author"}],"description":"What India\u0027s AI data centres, and a Lucknow AI city, need before a team can book them: firm power, fibre, cooling, efficient training and a start date.","id":"content:rawthoughts-posters-throughput","keywords":["AI data centres","IndiaAI Mission","Lucknow AI city","firm power","model FLOPs utilisation","procurement conditions"],"language":"en","lifecycle":"published","modified":"2026-11-23T09:00:00+05:30","presentation":{"theme":"theme:carrier"},"published":"2025-09-19T10:27:50.385Z","resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","mirrors":[],"output":"collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/index.html","public_url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"},"route":{"aliases":[],"mirrors":[],"path":"/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"},"schema_type":"Article","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"From posters to throughput"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","mirrors":[],"output":"collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/index.html","public_url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
+<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"From posters to throughput\nCheap GPU-hours without a usable start window are queueing theatre. A founder cannot ship a result with the price printed on a portal. The allocation has to arrive, the machines have to work together and the job has to finish while its result still matters.\nThat is the question behind an AI city. Lucknow can have ambition, land and a compelling presentation. It still needs a route from a customer\u0027s workload to a completed result. For a country familiar with services that fail when it rains, “the cloud” is a particularly good name to interrogate. IYKYK.\nIn September 2025, I wanted the national mission and the city policy to put those operating requirements into the same promise: what can a team book, when can it start, and what happens if the service fails? Bubble or bridge? asked whether the investment cycle could build something durable. Here is what must exist for the bridge to carry traffic.\nFour things must arrive together\nThe first is electricity that can be delivered when the job needs it. The second is fibre connecting both the machines and their users. The third is a facility that can remove the heat without exhausting another local resource. The fourth is an operating team that turns the installed hardware into useful computation. A weakness in any one can make the other three expensive furniture.\nElectrons with a duration\nA hypothetical 100 MW IT load at a power usage effectiveness, or PUE, of 1.3 draws 130 MW at the facility boundary. At constant load it consumes 3.12 GWh in a day. An eight-hour interval requires 1.04 GWh delivered to that boundary. For a 1 MW IT load the same arithmetic is:\n\nE=P_{\\mathrm{IT}}\\,\\mathrm{PUE}\\,t\n=1\\,\\mathrm{MW}\\times1.3\\times8\\,\\mathrm{h}\n=10.4\\,\\mathrm{MWh}.\n\nThe battery\u0027s nameplate capacity must also cover unusable capacity and delivery losses. Take 80 percent of the battery as usable and 90 percent delivery efficiency: supplying that energy then needs a nameplate capacity of about 10.4/(0.8\\times0.9)=14.44 MWh. Discharge power, reserve, degradation and the actual load profile still have to be designed. A large energy store that cannot supply the required power does not solve the interval.\nFor a sense of the national scale, CEA projected total storage requirements of 82.37 GWh for 2026–27 and 411.4 GWh for 2031–32, combining batteries and pumped storage. Those are projections for the grid. By July 2026 the government\u0027s two battery-support schemes, for 43.8 GWh between them, had letters of award for 35.13 GWh, and the earlier scheme had commissioned 0.5 GWh. On 4 November 2026 the Cabinet approved support for a further 92 GWh of storage, 30 GWh of it batteries. An AI campus needs its own supply specification, followed through tenders, awards, construction and commissioning.\nA country can meet its aggregate peak demand while a particular campus lacks a firm connection. A renewable contract can be economical while leaving an evening gap. My preference is to attach incentives to the supply arrangement that closes the relevant gap, with its losses and failure conditions visible.\nFibre has several jobs\nA campus needs connections to an internet exchange or cable landing station as well as a network inside its training cluster. The public path carries requests and responses. The data path supplies training or application data. The interconnect coordinates distributed computation. A splendid speed-test result on one does not repair congestion on another.\nTraining often needs large contiguous allocations and sustained communication among devices. Inference additionally asks how long a user waits, including the slow end of the response-time distribution. An internet exchange helps only through the routes and peers actually used. Two carriers can share a duct, bridge or landing station; two contracts do not necessarily create two independent paths.\nNIXI\u0027s 2021–22 annual report records the inauguration of seven exchanges in Uttar Pradesh. A proposed campus still needs to establish its routes to those exchanges and measure the latency from its own site. In November 2026 PeeringDB listed three networks present at the NIXI Lucknow facility and no exchange recorded there.\nFor a substantial training service, my September proposal called for a specified high-bandwidth fabric, very low oversubscription and enough sustained storage throughput to avoid starving the accelerators. Oversubscription compares the aggregate bandwidth offered to connected devices with the shared network capacity carrying it onward; at 1.2:1, those devices can collectively ask for 20 percent more bandwidth than that shared path can carry. Checkpoint writes save the training state needed to resume a run, so their speed affects both interruptions to training and recoverability. Illustrative requirements included an 800 Gbit/s-class fabric, oversubscription no worse than 1.2:1, and, per thousand GPUs, roughly 1–3 TB/s reads and 200–400 GB/s checkpoint writes. I would test those targets against the workload the service intends to support. The 800 Gbit/s figure is the proposed link rate; commissioning still has to establish how much of it the connected workload actually sustains.\nWater and heat belong in the same design\nDensities in the tens of kilowatts per rack, potentially reaching around 120 kW in a proposed high-density configuration, change the cooling question. Liquid-cooling readiness, piping, heat rejection, serviceability and the local climate become part of the workload\u0027s home. They are not options to discover after the equipment arrives.\nWater usage effectiveness, WUE, expresses water consumption relative to IT energy under a declared measurement boundary. ISO/IEC 30134-9 defines the indicator and its reporting categories. Comparing two numbers without the category, period and climate can reward moving a burden outside the reported boundary rather than reducing it.\nI proposed climate-adjusted procurement targets around 0.2–0.4 litres per kWh and at least 70 percent recycled water where the site\u0027s design and supply make those conditions suitable. ISO supplies the measurement method; I would set the contract targets to suit the site. Water availability, electrical overhead and reliable heat removal have to be assessed together.\nInstalled FLOPs are not model FLOPs\nA busy accelerator can spend time on communication, recomputation or work that does not advance the intended model. Model FLOPs utilisation, MFU, compares the model\u0027s declared useful arithmetic throughput with the relevant hardware peak. Hardware utilisation and fleet occupancy answer different questions. MFU requires a measurement of the arithmetic advancing the model, even when every rented device is occupied.\nPublished systems show that the distinction is worth engineering. Jiang and colleagues’ MegaScale paper reported 55.2 percent MFU for a 175-billion-parameter model on 12,288 GPUs. Reaching that figure took extensive work on communication, kernels, data pipelines and stability for that training configuration. Each tenant\u0027s model needs its own measurement.\nFor fixed model work F, n identical devices of relevant peak throughput P and a sustained MFU u, the idealised elapsed time is:\n\nT=\\frac{F}{nPu}.\n\nHold the workload, devices and arithmetic convention fixed, and say MFU rises from 30 percent to 50 percent: the run takes 0.30/0.50=0.60 of its former time. GPU-hours and their charge at a constant hourly rate fall by 40 percent. Useful throughput rises by 0.50/0.30-1\\approx66.7 percent. The percentages differ because one measures work per unit of time and the other measures time and cost for the same work.\nThe comparison holds the accepted model work and quality target fixed. Changing precision, sparsity conventions, the model or the accepted result requires a new comparison. This estimate excludes fixed project costs and interruptions.\nTo give that comparison a scale, take the published Chinchilla dimensions of 70 billion parameters and 1.4 trillion training tokens, and use the approximate dense-training work F=6ND=5.88\\times10^{23} FLOPs. For the following calculation, assign that work to a hypothetical allocation of 1,024 A100 GPUs at the datasheet\u0027s dense BF16 peak of 312 TFLOP/s per device.\nMFU\tElapsed time\tMetered GPU charge\t\n30%\t71.0 days\t100%\t\n40%\t53.3 days\t75%\t\n50%\t42.6 days\t60%\t\nThe charge is relative to the 30 percent MFU run, at the same hourly price.\nThe approximate 6ND work model omits additional model-specific arithmetic; estimating an actual run also requires that work and its operating overhead.\nThe practical consequence is substantial. Before subsidising another room full of accelerators, find out whether better scheduling, checkpointing, communication overlap and operator training can make the existing room deliver more. Efficiency is productive capacity too.\nA national mission and a city policy need an operating layer\nThe Cabinet approved the IndiaAI Mission in March 2024 with an outlay of ₹10,371.92 crore over five years. By June 2026 its shared compute capacity had passed 45,000 GPUs, and in August 2026 the government reported 93.18 lakh GPU-hours sanctioned for 237 projects. Neither count records hours used. Compute, foundational models, datasets, applications, skills, startup finance and safe and trusted AI belong in the same programme because machines alone do not supply an ecosystem. A marketplace can make access more affordable while leaving a startup uncertain about when a connected allocation will begin.\nUttar Pradesh\u0027s original 2021 data-centre policy targeted 250 MW and three parks, with financial and infrastructure incentives. The amended policy and later project approvals have their own scope and dates, and usable AI-training capacity can be established only once a facility is commissioned and a workload is measured on it. The 2021 policy\u0027s successor, notified in July 2026, aims at more than 2 GW of additional capacity. It raises a park\u0027s interest-subsidy ceiling for installing at least 700 double-precision AI compute units, for a PUE at or below 1.35, 1.45 or 1.60, and for a renewable share above 20, 50 or 70 percent. Those conditions count installed devices and facility efficiency. My procurement conditions ask for a start window and training efficiency. The enduring question for Lucknow is which actual service its incentives are meant to create.\nI would begin with regional inference, application engineering and demand linked to global capability centres (GCCs), then add larger training allocations when power, firming, fibre and the operating team can support them. Noida\u0027s established data-centre cluster offers an operating ecosystem to learn from. Lucknow needs its own customer, route and commissioning tests.\nI would decide that sequence from the workload: the power and fabric available for an inland training run, or the measured latency of a more distant inference service. Those measurements determine where the service can run.\nPut the promise on a calendar\nPublic-compute access should be bookable as an allocation with a topology and a start window. In September 2025 I proposed connected blocks of at least 256 GPUs for one to fourteen days as a useful training offer, alongside smaller allocations.\nAWS Capacity Blocks supply a concrete example of future-dated reservations placed within a suitable cluster. The service\u0027s durations and limits have changed; by November 2026 its documentation offered blocks of up to 182 days. The transferable idea is that the buyer reserves a defined interval and configuration, rather than hoping a list price eventually becomes availability.\nThe agreement should say what happens if the start slips, a machine fails or a checkpoint cannot be recovered. Credits allocate a financial consequence; they cannot restore a missed launch. That is why the delivery window and recovery obligation belong beside the price.\nWhat I would put in the procurement conditions\nI would tie subsidies to demonstrated operating capability, using the following targets and checks in the contract.\nPart of the service\tProposed condition\tEvidence that makes it meaningful\t\nFirm power\tAn agreed round-the-clock supply fraction, proposed at 85–90 percent, with the remaining interval and backup explicit\tMetered supply, the PPA, connection capacity, storage discharge power and delivered energy\t\nRoute diversity\tTwo independently traced routes towards suitable exchanges and landing infrastructure\tPhysical route survey and failover measurement, rather than two carrier logos\t\nCooling and water\tClimate-adjusted WUE and recycled-water targets, with high-density cooling readiness\tDeclared measurement boundary, commissioning tests and seasonal operating data\t\nFacility design and commissioning\tDesign and commissioning certification against the applicable ISO/IEC 22237 requirements before top-tier subsidies, with annual PUE and WUE publication\tThe specified requirements, certificate and commissioning results for the facility being funded\t\nIncident response\tNamed escalation, a proposed 15-minute P1 response and quarterly drills\tTimed exercises, responsible operators and retained recovery evidence\t\nAllocation calendar\tA declared start window and remedy, with a proposed 5 percent daily credit for qualifying delay\tBooking, actual start, exclusions and remedy records for the same allocation\t\nTraining efficiency\tOperator median MFU of at least 0.50 on the agreed reference workload as a proposed subsidy gate\tA published workload, arithmetic/peak convention, sampling period and reproducible measurements\t\nA certificate needs a defined scope. ISO/IEC 22237 addresses data-centre facilities and infrastructure, including availability, security and energy efficiency. The selected computing equipment and software are outside that scope. The buyer therefore needs both facility certification and workload acceptance tests. A “Tier-ish” label would tell the buyer too little about what was checked.\nI would make measured training efficiency a condition of public support. Its reference workload is essential. A median pooled across incomparable models, precisions and device generations would not test the stated condition. The sample must also disclose failed runs and measurement exclusions so the threshold cannot be satisfied simply by omitting inconvenient work. An inference service needs its own latency-and-load acceptance test. The MFU condition applies to the training service being purchased.\nSome obligations already have a legal source. CERT-In\u0027s April 2022 directions require covered entities to report the specified cyber incidents within six hours of noticing them or being informed, maintain relevant ICT logs securely in India for a rolling 180 days and synchronise clocks to NIC/NPL or qualifying traceable sources. Alongside those duties, I would require a fifteen-minute operational response and quarterly drills.\nPermits need a clock too. I proposed a sixty-day right-of-way handling target and coordinated commissioning rather than serial surprises across agencies. The legal process for an actual route must use the applicable rules and authority: since January 2025 those are the Telecommunications (Right of Way) Rules, 2024, which set a decision timeline of up to 67 days and treat permission as granted when that timeline is missed. A subsidy agreement should specify its obligations plainly instead of borrowing a policy slogan as though it were a completed permission.\nThree customers, three acceptance tests\nA team doing a large training run may ask for at least 256 connected GPUs, sustained step throughput and a recoverable multi-day interval. Its test should include communication, reading data, writing checkpoints and restarting from one. A GPU count alone leaves the job unspecified.\nA smaller team fine-tuning a model with LoRA might need 64 or fewer devices. Its bottleneck could be memory, data preparation or how quickly several short experiments can start. Making it wait for a giant cluster-shaped product can be as wasteful as giving a giant run disconnected fragments.\nAn interactive application may need a 95th-percentile latency budget, or p95: the elapsed time within which 95 percent of measured requests finish. A proposed target might be in the 10–30 ms range for a particular service stage or regional path. The measured boundary must be explicit: network round trip, model processing, time to first token and total response are different quantities. A busy fleet that violates the customer\u0027s latency target is failing that job even while it looks excellent on an occupancy chart.\nA campus needs to say which of these jobs it can actually sell and support.\nWhat would make the plan change?\nMy proposed timetable began in September 2025: publish allocation windows and queue behaviour within ninety days; secure the route and firm-power arrangements over the following six to nine months; then judge commissioned capability against the FY27 horizon. In May 2026 the compute portal promised allocation within two days for requests under 100 compute-hours and within seven days above that, and by June an approval lapsed unless use began within 30 days.\nStorage slipping by two quarters should force a review of incentives and sequencing. Operational IT load below the proposed 1.5 GW floor in 2027 should weaken the assumed pace of the national buildout, using a consistent capacity definition. The government reported 1.57 GW of installed data-centre power capacity for August 2026; that counts power capacity, and the floor counts operational IT load. Sustained household stress should pull applications and employment capability back into the centre of the programme. The buyer matters as much as the campus.\nThose tests prevent every announcement from counting as success. The later IndiaAI reporting investigation asks a complementary question: can we connect approved and accessed hours to consumed hours and identifiable outcomes? An honest answer can recognise the useful models already produced while leaving the conversion rate for the whole programme unresolved.\nI want India\u0027s AI capacity to be credible enough that a team can plan its work around it. Put the power, water, routes, connected allocation, operating efficiency and response obligation into the same promise. Then let a real job run through it. That is when an AI city stops being a poster and starts being a place where work gets done.\nCEA\u0027s planning breakdown.\nThe Rajya Sabha answer of 27 July 2026 and the Cabinet approval of 4 November 2026.\nNIXI\u0027s annual report.\nPeeringDB\u0027s NIXI Lucknow record.\nThe WUE standard.\nThe MegaScale paper.\nThe Chinchilla paper and Appendix F.\nNVIDIA\u0027s A100 specifications.\nThe Cabinet approval.\nThe government\u0027s August 2026 factsheet and the parliamentary answer of 6 August 2026.\nThe policy and its amendment.\nUttar Pradesh Data Centre Policy 2026.\nAWS\u0027s Capacity Blocks purchase terms.\nCERT-In\u0027s directions.\nThe Telecommunications (Right of Way) Rules, 2024.\nThe compute portal\u0027s allocation commitment, as published in May 2026, and its access terms, as published in June 2026.\nThe government\u0027s data-centre note of 14 September 2026.\n","content":{"attributions":[{"principal":"person:harsh","role":"author"}],"description":"What India\u0027s AI data centres, and a Lucknow AI city, need before a team can book them: firm power, fibre, cooling, efficient training and a start date.","id":"content:rawthoughts-posters-throughput","keywords":["AI data centres","IndiaAI Mission","Lucknow AI city","firm power","model FLOPs utilisation","procurement conditions"],"language":"en","lifecycle":"published","modified":"2026-11-28T10:32:50+05:30","presentation":{"theme":"theme:carrier"},"published":"2025-09-19T10:27:50.385Z","resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","mirrors":[],"output":"collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/index.html","public_url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"},"route":{"aliases":[],"mirrors":[],"path":"/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"},"schema_type":"Article","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"From posters to throughput"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","mirrors":[],"output":"collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/index.html","public_url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
 
 
 
@@ -371,9 +403,6 @@
   
     
   
-  
-    
-    
   
   
   
@@ -401,6 +430,8 @@
   
     
   
+    
+  <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;analytics-consent.js" async fetchpriority="low"></script>
     
   
     
@@ -431,7 +462,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/#article","@type":"Article","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.linkedin.com/in/getharsh/"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-23T09:00:00+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2025-09-19T10:27:50.385Z"},"description":"What India\u0027s AI data centres, and a Lucknow AI city, need before a team can book them: firm power, fibre, cooling, efficient training and a start date.","headline":"From posters to throughput","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-posters-throughput","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/","@type":"CollectionPage","identifier":"journey:rawthoughts-india-ai","name":"Testing India\u0027s AI crossing","url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/"}],"keywords":["AI data centres","IndiaAI Mission","Lucknow AI city","firm power","model FLOPs utilisation","procurement conditions"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/ideas/"},"name":"Ideas","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/ideas/india-ai/"},"name":"India\u0027s AI crossing","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/"},"name":"Testing India\u0027s AI crossing","position":3},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"},"name":"From posters to throughput","position":4}],"numberOfItems":4}],"name":"From posters to throughput","relatedLink":["https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/a-busy-gpu-is-not-an-efficient-model/"],"url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"},"name":"From posters to throughput","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"From posters to throughput\nCheap GPU-hours without a usable start window are queueing theatre. A founder cannot ship a result with the price printed on a portal. The allocation has to arrive, the machines have to work together and the job has to finish while its result still matters.\nThat is the question behind an AI city. Lucknow can have ambition, land and a compelling presentation. It still needs a route from a customer\u0027s workload to a completed result. For a country familiar with services that fail when it rains, “the cloud” is a particularly good name to interrogate. IYKYK.\nIn September 2025, I wanted the national mission and the city policy to put those operating requirements into the same promise: what can a team book, when can it start, and what happens if the service fails? Bubble or bridge? asked whether the investment cycle could build something durable. Here is what must exist for the bridge to carry traffic.\nFour things must arrive together\nThe first is electricity that can be delivered when the job needs it. The second is fibre connecting both the machines and their users. The third is a facility that can remove the heat without exhausting another local resource. The fourth is an operating team that turns the installed hardware into useful computation. A weakness in any one can make the other three expensive furniture.\nElectrons with a duration\nA hypothetical 100 MW IT load at a power usage effectiveness, or PUE, of 1.3 draws 130 MW at the facility boundary. At constant load it consumes 3.12 GWh in a day. An eight-hour interval requires 1.04 GWh delivered to that boundary. For a 1 MW IT load the same arithmetic is:\n\nE=P_{\\mathrm{IT}}\\,\\mathrm{PUE}\\,t\n=1\\,\\mathrm{MW}\\times1.3\\times8\\,\\mathrm{h}\n=10.4\\,\\mathrm{MWh}.\n\nThe battery\u0027s nameplate capacity must also cover unusable capacity and delivery losses. At a stipulated 80 percent usable fraction and 90 percent delivery efficiency, supplying that energy would require a nameplate capacity of approximately 10.4/(0.8\\times0.9)=14.44 MWh. Discharge power, reserve, degradation and the actual load profile still have to be designed. A large energy store that cannot supply the required power does not solve the interval.\nFor a sense of the national scale, CEA projected total storage requirements of 82.37 GWh for 2026–27 and 411.4 GWh for 2031–32, combining batteries and pumped storage. Those are projections for the grid. By July 2026 the government\u0027s two battery-support schemes, for 43.8 GWh between them, had letters of award for 35.13 GWh, and the earlier scheme had commissioned 0.5 GWh. On 4 November 2026 the Cabinet approved support for a further 92 GWh of storage, 30 GWh of it batteries. An AI campus needs its own supply specification, followed through tenders, awards, construction and commissioning.\nA country can meet its aggregate peak demand while a particular campus lacks a firm connection. A renewable contract can be economical while leaving an evening gap. My preference is to attach incentives to the supply arrangement that closes the relevant gap, with its losses and failure conditions visible.\nFibre has several jobs\nA campus needs connections to an internet exchange or cable landing station as well as a network inside its training cluster. The public path carries requests and responses. The data path supplies training or application data. The interconnect coordinates distributed computation. A splendid speed-test result on one does not repair congestion on another.\nTraining often needs large contiguous allocations and sustained communication among devices. Inference additionally asks how long a user waits, including the slow end of the response-time distribution. An internet exchange helps only through the routes and peers actually used. Two carriers can share a duct, bridge or landing station; two contracts do not necessarily create two independent paths.\nNIXI\u0027s 2021–22 annual report records the inauguration of seven exchanges in Uttar Pradesh. A proposed campus still needs to establish its routes to those exchanges and measure the latency from its own site. In November 2026 PeeringDB listed three networks present at the NIXI Lucknow facility and no exchange recorded there.\nFor a substantial training service, my September proposal called for a specified high-bandwidth fabric, very low oversubscription and enough sustained storage throughput to avoid starving the accelerators. Oversubscription compares the aggregate bandwidth offered to connected devices with the shared network capacity carrying it onward; at 1.2:1, those devices can collectively ask for 20 percent more bandwidth than that shared path can carry. Checkpoint writes save the training state needed to resume a run, so their speed affects both interruptions to training and recoverability. Illustrative requirements included an 800 Gbit/s-class fabric, oversubscription no worse than 1.2:1, and, per thousand GPUs, roughly 1–3 TB/s reads and 200–400 GB/s checkpoint writes. I would test those targets against the workload the service intends to support. The 800 Gbit/s figure specifies the proposed link rate; commissioning still has to establish the sustained throughput available to the connected workload.\nWater and heat belong in the same design\nDensities in the tens of kilowatts per rack, potentially reaching around 120 kW in a proposed high-density configuration, change the cooling question. Liquid-cooling readiness, piping, heat rejection, serviceability and the local climate become part of the workload\u0027s home. They are not options to discover after the equipment arrives.\nWater usage effectiveness, WUE, expresses water consumption relative to IT energy under a declared measurement boundary. ISO/IEC 30134-9 defines the indicator and its reporting categories. Comparing two numbers without the category, period and climate can reward moving a burden outside the reported boundary rather than reducing it.\nI proposed climate-adjusted procurement targets around 0.2–0.4 litres per kWh and at least 70 percent recycled water where the site\u0027s design and supply make those conditions suitable. ISO supplies the measurement method; I would set the contract targets to suit the site. Water availability, electrical overhead and reliable heat removal have to be assessed together.\nInstalled FLOPs are not model FLOPs\nA busy accelerator can spend time on communication, recomputation or work that does not advance the intended model. Model FLOPs utilisation, MFU, compares the model\u0027s declared useful arithmetic throughput with the relevant hardware peak. Hardware utilisation and fleet occupancy answer different questions. MFU requires a measurement of the arithmetic advancing the model, even when every rented device is occupied.\nPublished systems show that the distinction is worth engineering. Jiang and colleagues’ MegaScale paper reported 55.2 percent MFU for a 175-billion-parameter model on 12,288 GPUs. Reaching that figure took extensive work on communication, kernels, data pipelines and stability for that training configuration. Each tenant\u0027s model needs its own measurement.\nFor fixed model work F, n identical devices of relevant peak throughput P and a sustained MFU u, the idealised elapsed time is:\n\nT=\\frac{F}{nPu}.\n\nHolding the workload, devices and arithmetic convention fixed, moving from a stipulated 30 percent MFU to 50 percent makes the run take 0.30/0.50=0.60 of its former time. GPU-hours and their charge at a constant hourly rate fall by 40 percent. Useful throughput rises by 0.50/0.30-1\\approx66.7 percent. The percentages differ because one measures work per unit of time and the other measures time and cost for the same work.\nThe comparison holds the accepted model work and quality target fixed. Changing precision, sparsity conventions, the model or the accepted result requires a new comparison. This estimate excludes fixed project costs and interruptions.\nTo give that comparison a scale, take the published Chinchilla dimensions of 70 billion parameters and 1.4 trillion training tokens, and use the approximate dense-training work F=6ND=5.88\\times10^{23} FLOPs. For the following calculation, assign that work to a hypothetical allocation of 1,024 A100 GPUs at the datasheet\u0027s dense BF16 peak of 312 TFLOP/s per device.\nMFU\tElapsed time\tMetered GPU charge\t\n30%\t71.0 days\t100%\t\n40%\t53.3 days\t75%\t\n50%\t42.6 days\t60%\t\nThe charge is relative to the 30 percent MFU run, at the same hourly price.\nThe approximate 6ND work model omits additional model-specific arithmetic; estimating an actual run also requires that work and its operating overhead.\nThe practical consequence is substantial. Before subsidising another room full of accelerators, find out whether better scheduling, checkpointing, communication overlap and operator training can make the existing room deliver more. Efficiency is productive capacity too.\nA national mission and a city policy need an operating layer\nThe Cabinet approved the IndiaAI Mission in March 2024 with an outlay of ₹10,371.92 crore over five years. By June 2026 its shared compute capacity had passed 45,000 GPUs, and in August 2026 the government reported 93.18 lakh GPU-hours sanctioned for 237 projects. Neither count records hours used. Compute, foundational models, datasets, applications, skills, startup finance and safe and trusted AI belong in the same programme because machines alone do not supply an ecosystem. A marketplace can make access more affordable while leaving a startup uncertain about when a connected allocation will begin.\nUttar Pradesh\u0027s original 2021 data-centre policy targeted 250 MW and three parks, with financial and infrastructure incentives. The amended policy and subsequent project approvals have their own scope and dates; establishing usable AI-training capacity requires commissioning and workload measurements. The 2021 policy\u0027s successor, notified in July 2026, aims at more than 2 GW of additional capacity. It raises a park\u0027s interest-subsidy ceiling for installing at least 700 double-precision AI compute units, for a PUE at or below 1.35, 1.45 or 1.60, and for a renewable share above 20, 50 or 70 percent. Those conditions count installed devices and facility efficiency. My procurement conditions ask for a start window and training efficiency. The enduring question for Lucknow is which actual service its incentives are meant to create.\nI would begin with regional inference, application engineering and GCC-linked demand, then add larger training allocations when power, firming, fibre and the operating team can support them. Noida\u0027s established data-centre cluster offers an operating ecosystem to learn from. Lucknow needs its own customer, route and commissioning tests.\nI would decide that sequence from the workload: the power and fabric available for an inland training run, or the measured latency of a more distant inference service. Those measurements determine where the service can run.\nPut the promise on a calendar\nPublic-compute access should be bookable as an allocation with a topology and a start window. In September 2025 I proposed connected blocks of at least 256 GPUs for one to fourteen days as a useful training offer, alongside smaller allocations.\nAWS Capacity Blocks supply a concrete example of future-dated reservations placed within a suitable cluster. The service\u0027s durations and limits have changed; by November 2026 its documentation offered blocks of up to 182 days. The transferable idea is that the buyer reserves a defined interval and configuration, rather than hoping a list price eventually becomes availability.\nThe agreement should say what happens if the start slips, a machine fails or a checkpoint cannot be recovered. Credits allocate a financial consequence; they cannot restore a missed launch. That is why the delivery window and recovery obligation belong beside the price.\nWhat I would put in the procurement conditions\nI would tie subsidies to demonstrated operating capability, using the following targets and checks in the contract.\nPart of the service\tProposed condition\tEvidence that makes it meaningful\t\nFirm power\tAn agreed round-the-clock supply fraction, proposed at 85–90 percent, with the remaining interval and backup explicit\tMetered supply, the PPA, connection capacity, storage discharge power and delivered energy\t\nRoute diversity\tTwo independently traced routes towards suitable exchanges and landing infrastructure\tPhysical route survey and failover measurement, rather than two carrier logos\t\nCooling and water\tClimate-adjusted WUE and recycled-water targets, with high-density cooling readiness\tDeclared measurement boundary, commissioning tests and seasonal operating data\t\nFacility design and commissioning\tDesign and commissioning certification against the applicable ISO/IEC 22237 requirements before top-tier subsidies, with annual PUE and WUE publication\tThe specified requirements, certificate and commissioning results for the facility being funded\t\nIncident response\tNamed escalation, a proposed 15-minute P1 response and quarterly drills\tTimed exercises, responsible operators and retained recovery evidence\t\nAllocation calendar\tA declared start window and remedy, with a proposed 5 percent daily credit for qualifying delay\tBooking, actual start, exclusions and remedy records for the same allocation\t\nTraining efficiency\tOperator median MFU of at least 0.50 on the agreed reference workload as a proposed subsidy gate\tA published workload, arithmetic/peak convention, sampling period and reproducible measurements\t\nA certificate needs a defined scope. ISO/IEC 22237 addresses data-centre facilities and infrastructure, including availability, security and energy efficiency. The selected computing equipment and software are outside that scope. The buyer therefore needs both facility certification and workload acceptance tests. A “Tier-ish” label would tell the buyer too little about what was checked.\nI would make measured training efficiency a condition of public support. Its reference workload is essential. A median pooled across incomparable models, precisions and device generations would not test the stated condition. The sample must also disclose failed runs and measurement exclusions so the threshold cannot be satisfied simply by omitting inconvenient work. An inference service needs its own latency-and-load acceptance test. The MFU condition applies to the training service being purchased.\nSome obligations already have a legal source. CERT-In\u0027s April 2022 directions require covered entities to report the specified cyber incidents within six hours of noticing them or being informed, maintain relevant ICT logs securely in India for a rolling 180 days and synchronise clocks to NIC/NPL or qualifying traceable sources. Alongside those duties, I would require a fifteen-minute operational response and quarterly drills.\nPermits need a clock too. I proposed a sixty-day right-of-way handling target and coordinated commissioning rather than serial surprises across agencies. That is a delivery proposal; the legal process for an actual route must use the applicable rules and authority. Since January 2025 the applicable rules are the Telecommunications (Right of Way) Rules, 2024, which set a decision timeline of up to 67 days and treat permission as granted when that timeline is missed. A subsidy agreement should specify its obligations plainly instead of borrowing a policy slogan as though it were a completed permission.\nThree customers, three acceptance tests\nA team doing a large training run may ask for at least 256 connected GPUs, sustained step throughput and a recoverable multi-day interval. Its test should include communication, reading data, writing checkpoints and restarting from one. A GPU count alone leaves the job unspecified.\nA smaller team fine-tuning a model with LoRA might need 64 or fewer devices. Its bottleneck could be memory, data preparation or how quickly several short experiments can start. Making it wait for a giant cluster-shaped product can be as wasteful as giving a giant run disconnected fragments.\nAn interactive application may need a 95th-percentile latency budget, or p95: the elapsed time within which 95 percent of measured requests finish. A proposed target might be in the 10–30 ms range for a particular service stage or regional path. The measured boundary must be explicit: network round trip, model processing, time to first token and total response are different quantities. A busy fleet that violates the customer\u0027s latency target is failing that job even while it looks excellent on an occupancy chart.\nA campus needs to say which of these jobs it can actually sell and support.\nWhat would make the plan change?\nMy proposed timetable began in September 2025: publish allocation windows and queue behaviour within ninety days; secure the route and firm-power arrangements over the following six to nine months; then judge commissioned capability against the FY27 horizon. In May 2026 the compute portal promised allocation within two days for requests under 100 compute-hours and within seven days above that, and by June an approval lapsed unless use began within 30 days.\nStorage slipping by two quarters should force a review of incentives and sequencing. Operational IT load below the proposed 1.5 GW floor in 2027 should weaken the assumed pace of the national buildout, using a consistent capacity definition. The government reported 1.57 GW of installed data-centre power capacity for August 2026. Sustained household stress should pull applications and employment capability back into the centre of the programme. The buyer matters as much as the campus.\nThose tests prevent every announcement from counting as success. The later IndiaAI reporting investigation asks a complementary question: can we connect approved and accessed hours to consumed hours and identifiable outcomes? An honest answer can recognise useful models already produced while leaving a programme-wide conversion rate unresolved.\nI want India\u0027s AI capacity to be credible enough that a team can plan its work around it. Put the power, water, routes, connected allocation, operating efficiency and response obligation into the same promise. Then let a real job run through it. That is when an AI city stops being a poster and starts being a place where work gets done.\nCEA\u0027s planning breakdown.\nThe Rajya Sabha answer of 27 July 2026 and the Cabinet approval of 4 November 2026.\nNIXI\u0027s annual report.\nPeeringDB\u0027s NIXI Lucknow record.\nThe WUE standard.\nThe MegaScale paper.\nThe Chinchilla paper and Appendix F.\nNVIDIA\u0027s A100 specifications.\nThe Cabinet approval.\nThe government\u0027s August 2026 factsheet and the parliamentary answer of 6 August 2026.\nThe policy and its amendment.\nUttar Pradesh Data Centre Policy 2026.\nAWS\u0027s Capacity Blocks purchase terms.\nCERT-In\u0027s directions.\nThe Telecommunications (Right of Way) Rules, 2024.\nThe compute portal\u0027s allocation commitment, as published in May 2026, and its access terms, as published in June 2026.\nThe government\u0027s data-centre note of 14 September 2026.\n","url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/#article","@type":"Article","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2025-09-19T10:27:50.385Z"},"description":"What India\u0027s AI data centres, and a Lucknow AI city, need before a team can book them: firm power, fibre, cooling, efficient training and a start date.","headline":"From posters to throughput","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-posters-throughput","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/","@type":"CollectionPage","identifier":"journey:rawthoughts-india-ai","name":"Testing India\u0027s AI crossing","url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/"}],"keywords":["AI data centres","IndiaAI Mission","Lucknow AI city","firm power","model FLOPs utilisation","procurement conditions"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/ideas/"},"name":"Ideas","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/ideas/india-ai/"},"name":"India\u0027s AI crossing","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/"},"name":"Testing India\u0027s AI crossing","position":3},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"},"name":"From posters to throughput","position":4}],"numberOfItems":4}],"name":"From posters to throughput","relatedLink":["https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/a-busy-gpu-is-not-an-efficient-model/"],"url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"},"name":"From posters to throughput","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"From posters to throughput\nCheap GPU-hours without a usable start window are queueing theatre. A founder cannot ship a result with the price printed on a portal. The allocation has to arrive, the machines have to work together and the job has to finish while its result still matters.\nThat is the question behind an AI city. Lucknow can have ambition, land and a compelling presentation. It still needs a route from a customer\u0027s workload to a completed result. For a country familiar with services that fail when it rains, “the cloud” is a particularly good name to interrogate. IYKYK.\nIn September 2025, I wanted the national mission and the city policy to put those operating requirements into the same promise: what can a team book, when can it start, and what happens if the service fails? Bubble or bridge? asked whether the investment cycle could build something durable. Here is what must exist for the bridge to carry traffic.\nFour things must arrive together\nThe first is electricity that can be delivered when the job needs it. The second is fibre connecting both the machines and their users. The third is a facility that can remove the heat without exhausting another local resource. The fourth is an operating team that turns the installed hardware into useful computation. A weakness in any one can make the other three expensive furniture.\nElectrons with a duration\nA hypothetical 100 MW IT load at a power usage effectiveness, or PUE, of 1.3 draws 130 MW at the facility boundary. At constant load it consumes 3.12 GWh in a day. An eight-hour interval requires 1.04 GWh delivered to that boundary. For a 1 MW IT load the same arithmetic is:\n\nE=P_{\\mathrm{IT}}\\,\\mathrm{PUE}\\,t\n=1\\,\\mathrm{MW}\\times1.3\\times8\\,\\mathrm{h}\n=10.4\\,\\mathrm{MWh}.\n\nThe battery\u0027s nameplate capacity must also cover unusable capacity and delivery losses. Take 80 percent of the battery as usable and 90 percent delivery efficiency: supplying that energy then needs a nameplate capacity of about 10.4/(0.8\\times0.9)=14.44 MWh. Discharge power, reserve, degradation and the actual load profile still have to be designed. A large energy store that cannot supply the required power does not solve the interval.\nFor a sense of the national scale, CEA projected total storage requirements of 82.37 GWh for 2026–27 and 411.4 GWh for 2031–32, combining batteries and pumped storage. Those are projections for the grid. By July 2026 the government\u0027s two battery-support schemes, for 43.8 GWh between them, had letters of award for 35.13 GWh, and the earlier scheme had commissioned 0.5 GWh. On 4 November 2026 the Cabinet approved support for a further 92 GWh of storage, 30 GWh of it batteries. An AI campus needs its own supply specification, followed through tenders, awards, construction and commissioning.\nA country can meet its aggregate peak demand while a particular campus lacks a firm connection. A renewable contract can be economical while leaving an evening gap. My preference is to attach incentives to the supply arrangement that closes the relevant gap, with its losses and failure conditions visible.\nFibre has several jobs\nA campus needs connections to an internet exchange or cable landing station as well as a network inside its training cluster. The public path carries requests and responses. The data path supplies training or application data. The interconnect coordinates distributed computation. A splendid speed-test result on one does not repair congestion on another.\nTraining often needs large contiguous allocations and sustained communication among devices. Inference additionally asks how long a user waits, including the slow end of the response-time distribution. An internet exchange helps only through the routes and peers actually used. Two carriers can share a duct, bridge or landing station; two contracts do not necessarily create two independent paths.\nNIXI\u0027s 2021–22 annual report records the inauguration of seven exchanges in Uttar Pradesh. A proposed campus still needs to establish its routes to those exchanges and measure the latency from its own site. In November 2026 PeeringDB listed three networks present at the NIXI Lucknow facility and no exchange recorded there.\nFor a substantial training service, my September proposal called for a specified high-bandwidth fabric, very low oversubscription and enough sustained storage throughput to avoid starving the accelerators. Oversubscription compares the aggregate bandwidth offered to connected devices with the shared network capacity carrying it onward; at 1.2:1, those devices can collectively ask for 20 percent more bandwidth than that shared path can carry. Checkpoint writes save the training state needed to resume a run, so their speed affects both interruptions to training and recoverability. Illustrative requirements included an 800 Gbit/s-class fabric, oversubscription no worse than 1.2:1, and, per thousand GPUs, roughly 1–3 TB/s reads and 200–400 GB/s checkpoint writes. I would test those targets against the workload the service intends to support. The 800 Gbit/s figure is the proposed link rate; commissioning still has to establish how much of it the connected workload actually sustains.\nWater and heat belong in the same design\nDensities in the tens of kilowatts per rack, potentially reaching around 120 kW in a proposed high-density configuration, change the cooling question. Liquid-cooling readiness, piping, heat rejection, serviceability and the local climate become part of the workload\u0027s home. They are not options to discover after the equipment arrives.\nWater usage effectiveness, WUE, expresses water consumption relative to IT energy under a declared measurement boundary. ISO/IEC 30134-9 defines the indicator and its reporting categories. Comparing two numbers without the category, period and climate can reward moving a burden outside the reported boundary rather than reducing it.\nI proposed climate-adjusted procurement targets around 0.2–0.4 litres per kWh and at least 70 percent recycled water where the site\u0027s design and supply make those conditions suitable. ISO supplies the measurement method; I would set the contract targets to suit the site. Water availability, electrical overhead and reliable heat removal have to be assessed together.\nInstalled FLOPs are not model FLOPs\nA busy accelerator can spend time on communication, recomputation or work that does not advance the intended model. Model FLOPs utilisation, MFU, compares the model\u0027s declared useful arithmetic throughput with the relevant hardware peak. Hardware utilisation and fleet occupancy answer different questions. MFU requires a measurement of the arithmetic advancing the model, even when every rented device is occupied.\nPublished systems show that the distinction is worth engineering. Jiang and colleagues’ MegaScale paper reported 55.2 percent MFU for a 175-billion-parameter model on 12,288 GPUs. Reaching that figure took extensive work on communication, kernels, data pipelines and stability for that training configuration. Each tenant\u0027s model needs its own measurement.\nFor fixed model work F, n identical devices of relevant peak throughput P and a sustained MFU u, the idealised elapsed time is:\n\nT=\\frac{F}{nPu}.\n\nHold the workload, devices and arithmetic convention fixed, and say MFU rises from 30 percent to 50 percent: the run takes 0.30/0.50=0.60 of its former time. GPU-hours and their charge at a constant hourly rate fall by 40 percent. Useful throughput rises by 0.50/0.30-1\\approx66.7 percent. The percentages differ because one measures work per unit of time and the other measures time and cost for the same work.\nThe comparison holds the accepted model work and quality target fixed. Changing precision, sparsity conventions, the model or the accepted result requires a new comparison. This estimate excludes fixed project costs and interruptions.\nTo give that comparison a scale, take the published Chinchilla dimensions of 70 billion parameters and 1.4 trillion training tokens, and use the approximate dense-training work F=6ND=5.88\\times10^{23} FLOPs. For the following calculation, assign that work to a hypothetical allocation of 1,024 A100 GPUs at the datasheet\u0027s dense BF16 peak of 312 TFLOP/s per device.\nMFU\tElapsed time\tMetered GPU charge\t\n30%\t71.0 days\t100%\t\n40%\t53.3 days\t75%\t\n50%\t42.6 days\t60%\t\nThe charge is relative to the 30 percent MFU run, at the same hourly price.\nThe approximate 6ND work model omits additional model-specific arithmetic; estimating an actual run also requires that work and its operating overhead.\nThe practical consequence is substantial. Before subsidising another room full of accelerators, find out whether better scheduling, checkpointing, communication overlap and operator training can make the existing room deliver more. Efficiency is productive capacity too.\nA national mission and a city policy need an operating layer\nThe Cabinet approved the IndiaAI Mission in March 2024 with an outlay of ₹10,371.92 crore over five years. By June 2026 its shared compute capacity had passed 45,000 GPUs, and in August 2026 the government reported 93.18 lakh GPU-hours sanctioned for 237 projects. Neither count records hours used. Compute, foundational models, datasets, applications, skills, startup finance and safe and trusted AI belong in the same programme because machines alone do not supply an ecosystem. A marketplace can make access more affordable while leaving a startup uncertain about when a connected allocation will begin.\nUttar Pradesh\u0027s original 2021 data-centre policy targeted 250 MW and three parks, with financial and infrastructure incentives. The amended policy and later project approvals have their own scope and dates, and usable AI-training capacity can be established only once a facility is commissioned and a workload is measured on it. The 2021 policy\u0027s successor, notified in July 2026, aims at more than 2 GW of additional capacity. It raises a park\u0027s interest-subsidy ceiling for installing at least 700 double-precision AI compute units, for a PUE at or below 1.35, 1.45 or 1.60, and for a renewable share above 20, 50 or 70 percent. Those conditions count installed devices and facility efficiency. My procurement conditions ask for a start window and training efficiency. The enduring question for Lucknow is which actual service its incentives are meant to create.\nI would begin with regional inference, application engineering and demand linked to global capability centres (GCCs), then add larger training allocations when power, firming, fibre and the operating team can support them. Noida\u0027s established data-centre cluster offers an operating ecosystem to learn from. Lucknow needs its own customer, route and commissioning tests.\nI would decide that sequence from the workload: the power and fabric available for an inland training run, or the measured latency of a more distant inference service. Those measurements determine where the service can run.\nPut the promise on a calendar\nPublic-compute access should be bookable as an allocation with a topology and a start window. In September 2025 I proposed connected blocks of at least 256 GPUs for one to fourteen days as a useful training offer, alongside smaller allocations.\nAWS Capacity Blocks supply a concrete example of future-dated reservations placed within a suitable cluster. The service\u0027s durations and limits have changed; by November 2026 its documentation offered blocks of up to 182 days. The transferable idea is that the buyer reserves a defined interval and configuration, rather than hoping a list price eventually becomes availability.\nThe agreement should say what happens if the start slips, a machine fails or a checkpoint cannot be recovered. Credits allocate a financial consequence; they cannot restore a missed launch. That is why the delivery window and recovery obligation belong beside the price.\nWhat I would put in the procurement conditions\nI would tie subsidies to demonstrated operating capability, using the following targets and checks in the contract.\nPart of the service\tProposed condition\tEvidence that makes it meaningful\t\nFirm power\tAn agreed round-the-clock supply fraction, proposed at 85–90 percent, with the remaining interval and backup explicit\tMetered supply, the PPA, connection capacity, storage discharge power and delivered energy\t\nRoute diversity\tTwo independently traced routes towards suitable exchanges and landing infrastructure\tPhysical route survey and failover measurement, rather than two carrier logos\t\nCooling and water\tClimate-adjusted WUE and recycled-water targets, with high-density cooling readiness\tDeclared measurement boundary, commissioning tests and seasonal operating data\t\nFacility design and commissioning\tDesign and commissioning certification against the applicable ISO/IEC 22237 requirements before top-tier subsidies, with annual PUE and WUE publication\tThe specified requirements, certificate and commissioning results for the facility being funded\t\nIncident response\tNamed escalation, a proposed 15-minute P1 response and quarterly drills\tTimed exercises, responsible operators and retained recovery evidence\t\nAllocation calendar\tA declared start window and remedy, with a proposed 5 percent daily credit for qualifying delay\tBooking, actual start, exclusions and remedy records for the same allocation\t\nTraining efficiency\tOperator median MFU of at least 0.50 on the agreed reference workload as a proposed subsidy gate\tA published workload, arithmetic/peak convention, sampling period and reproducible measurements\t\nA certificate needs a defined scope. ISO/IEC 22237 addresses data-centre facilities and infrastructure, including availability, security and energy efficiency. The selected computing equipment and software are outside that scope. The buyer therefore needs both facility certification and workload acceptance tests. A “Tier-ish” label would tell the buyer too little about what was checked.\nI would make measured training efficiency a condition of public support. Its reference workload is essential. A median pooled across incomparable models, precisions and device generations would not test the stated condition. The sample must also disclose failed runs and measurement exclusions so the threshold cannot be satisfied simply by omitting inconvenient work. An inference service needs its own latency-and-load acceptance test. The MFU condition applies to the training service being purchased.\nSome obligations already have a legal source. CERT-In\u0027s April 2022 directions require covered entities to report the specified cyber incidents within six hours of noticing them or being informed, maintain relevant ICT logs securely in India for a rolling 180 days and synchronise clocks to NIC/NPL or qualifying traceable sources. Alongside those duties, I would require a fifteen-minute operational response and quarterly drills.\nPermits need a clock too. I proposed a sixty-day right-of-way handling target and coordinated commissioning rather than serial surprises across agencies. The legal process for an actual route must use the applicable rules and authority: since January 2025 those are the Telecommunications (Right of Way) Rules, 2024, which set a decision timeline of up to 67 days and treat permission as granted when that timeline is missed. A subsidy agreement should specify its obligations plainly instead of borrowing a policy slogan as though it were a completed permission.\nThree customers, three acceptance tests\nA team doing a large training run may ask for at least 256 connected GPUs, sustained step throughput and a recoverable multi-day interval. Its test should include communication, reading data, writing checkpoints and restarting from one. A GPU count alone leaves the job unspecified.\nA smaller team fine-tuning a model with LoRA might need 64 or fewer devices. Its bottleneck could be memory, data preparation or how quickly several short experiments can start. Making it wait for a giant cluster-shaped product can be as wasteful as giving a giant run disconnected fragments.\nAn interactive application may need a 95th-percentile latency budget, or p95: the elapsed time within which 95 percent of measured requests finish. A proposed target might be in the 10–30 ms range for a particular service stage or regional path. The measured boundary must be explicit: network round trip, model processing, time to first token and total response are different quantities. A busy fleet that violates the customer\u0027s latency target is failing that job even while it looks excellent on an occupancy chart.\nA campus needs to say which of these jobs it can actually sell and support.\nWhat would make the plan change?\nMy proposed timetable began in September 2025: publish allocation windows and queue behaviour within ninety days; secure the route and firm-power arrangements over the following six to nine months; then judge commissioned capability against the FY27 horizon. In May 2026 the compute portal promised allocation within two days for requests under 100 compute-hours and within seven days above that, and by June an approval lapsed unless use began within 30 days.\nStorage slipping by two quarters should force a review of incentives and sequencing. Operational IT load below the proposed 1.5 GW floor in 2027 should weaken the assumed pace of the national buildout, using a consistent capacity definition. The government reported 1.57 GW of installed data-centre power capacity for August 2026; that counts power capacity, and the floor counts operational IT load. Sustained household stress should pull applications and employment capability back into the centre of the programme. The buyer matters as much as the campus.\nThose tests prevent every announcement from counting as success. The later IndiaAI reporting investigation asks a complementary question: can we connect approved and accessed hours to consumed hours and identifiable outcomes? An honest answer can recognise the useful models already produced while leaving the conversion rate for the whole programme unresolved.\nI want India\u0027s AI capacity to be credible enough that a team can plan its work around it. Put the power, water, routes, connected allocation, operating efficiency and response obligation into the same promise. Then let a real job run through it. That is when an AI city stops being a poster and starts being a place where work gets done.\nCEA\u0027s planning breakdown.\nThe Rajya Sabha answer of 27 July 2026 and the Cabinet approval of 4 November 2026.\nNIXI\u0027s annual report.\nPeeringDB\u0027s NIXI Lucknow record.\nThe WUE standard.\nThe MegaScale paper.\nThe Chinchilla paper and Appendix F.\nNVIDIA\u0027s A100 specifications.\nThe Cabinet approval.\nThe government\u0027s August 2026 factsheet and the parliamentary answer of 6 August 2026.\nThe policy and its amendment.\nUttar Pradesh Data Centre Policy 2026.\nAWS\u0027s Capacity Blocks purchase terms.\nCERT-In\u0027s directions.\nThe Telecommunications (Right of Way) Rules, 2024.\nThe compute portal\u0027s allocation commitment, as published in May 2026, and its access terms, as published in June 2026.\nThe government\u0027s data-centre note of 14 September 2026.\n","url":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -525,6 +556,8 @@
 
 
 
+
+
 >RawThoughts</a>
     
 
@@ -551,6 +584,8 @@
 
 
 
+
+
 ><span class="shell__icon shell__icon--search" aria-hidden="true"></span><kbd data-search-shortcut aria-hidden="true">⌘ K</kbd></a>
   
 
@@ -565,6 +600,7 @@
     <nav class="frame__nav" id="publication-navigation" aria-label="Primary navigation">
       <ul>
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
@@ -587,8 +623,12 @@
 
 
 
+
+
 >Home</a><p class="frame__destination-description">Software, research and consulting that follow one question: how a person, a model, an organisation or a society with limited knowledge and resources forms a workable picture of reality, acts through it, learns from what follows and keeps agency and accountability as scale and capability grow.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
@@ -611,8 +651,12 @@
 
 
 
+
+
 >Services</a><p class="frame__destination-description">Improve one business workflow through a paid audit, an agreed build and support where needed, with product judgement and hands-on engineering.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;products&#x2F;" 
@@ -635,8 +679,12 @@
 
 
 
+
+
 >Products</a><p class="frame__destination-description">Together the products form one system a person runs, with people deciding, and each part except Scope, which brings context from Pale, Weave or both, can also be used alone.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;" 
@@ -659,8 +707,12 @@
 
 
 
+
+
  aria-current="location">Thoughts</a><p class="frame__destination-description">Each collection follows one question into what decides whether a capability becomes useful work: reaching people, the work AI capacity completes, responsibility in everyday practice and the design behind the products. Single arguments are on the Blog.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;blog&#x2F;" 
@@ -683,8 +735,34 @@
 
 
 
+
+
 >Blog</a><p class="frame__destination-description">Independent arguments about workflows, useful compute, evaluation and the work around a capability.</p></li>
+        
       
+        
+        
+        <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+        
+      
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;about&#x2F;" 
@@ -707,7 +785,10 @@
 
 
 
+
+
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
+        
       
       </ul>
     </nav>
@@ -740,6 +821,11 @@
   <script>try{var h=document.currentScript.previousElementSibling,u=h&&h.querySelector(".frame__menu"),n=h&&h.querySelector(".frame__nav");if(u&&n){u.hidden=false;var c=getComputedStyle(u).display!=="none";h.setAttribute("data-navigation-mode",c?"compact":"direct");u.setAttribute("aria-expanded",String(!c));n.setAttribute("data-collapsed",String(c))}if(h){var s=h.getBoundingClientRect().height,d=document.documentElement;d.style.setProperty("--frame-header-height",s+"px");d.style.setProperty("--frame-chrome",(["fixed","sticky"].includes(getComputedStyle(h).position)?s:0)+"px")}}catch(x){}</script>
 
   <main id="main" tabindex="-1" data-structure="page" data-family="article" data-selection-scope>
+    
+    
+    
+    
+    <p hidden data-reading-cache-status>Showing a saved copy. Reload when you’re back online.</p>
     
     
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
@@ -811,6 +897,8 @@
 
 
 
+
+
 >Ideas</a></li><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;ideas&#x2F;india-ai&#x2F;" 
 
   
@@ -835,6 +923,8 @@
 
 
 
+
+
 >India&#x27;s AI crossing</a></li><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;ideas&#x2F;india-ai&#x2F;testing-indias-ai-crossing&#x2F;" 
 
   
@@ -854,6 +944,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -929,7 +1021,9 @@
  data-gazette-destination-theme="theme:carrier"
  
 
+
  rel="prev"
+
 
 
 
@@ -961,7 +1055,9 @@
  data-gazette-destination-theme="theme:carrier"
  
 
+
  rel="next"
+
 
 
 
@@ -993,6 +1089,8 @@
 
 
 
+
+
 >The stress test</a></li>
         
         </ol>
@@ -1015,6 +1113,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1086,6 +1186,8 @@
 
 
 
+
+
 >Four things must arrive together</a></li>
         
       
@@ -1103,6 +1205,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1130,6 +1234,8 @@
 
 
 
+
+
 >Fibre has several jobs</a></li>
         
       
@@ -1147,6 +1253,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1174,6 +1282,8 @@
 
 
 
+
+
 >Installed FLOPs are not model FLOPs</a></li>
         
       
@@ -1191,6 +1301,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1218,6 +1330,8 @@
 
 
 
+
+
 >Put the promise on a calendar</a></li>
         
       
@@ -1235,6 +1349,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1262,6 +1378,8 @@
 
 
 
+
+
 >Three customers, three acceptance tests</a></li>
         
       
@@ -1279,6 +1397,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1304,7 +1424,12 @@
 
       </div>
       
-      <div class="publication-body"><p>Cheap GPU-hours without a usable start window are queueing theatre. A founder cannot ship a result with the price printed on a portal. The allocation has to arrive, the machines have to work together and the job has to finish while its result still matters.</p>
+      
+
+  
+  
+
+<div class="publication-body"><p>Cheap GPU-hours without a usable start window are queueing theatre. A founder cannot ship a result with the price printed on a portal. The allocation has to arrive, the machines have to work together and the job has to finish while its result still matters.</p>
 <p>That is the question behind an AI city. Lucknow can have ambition, land and a compelling presentation. It still needs a route from a customer's workload to a completed result. For a country familiar with services that fail when it rains, “the cloud” is a particularly good name to interrogate. IYKYK.</p>
 <p>In September 2025, I wanted the national mission and the city policy to put those operating requirements into the same promise: what can a team book, when can it start, and what happens if the service fails? <a href="https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/bubble-or-bridge/" data-gazette-link="content:rawthoughts-posters-throughput#link-1" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:rawthoughts-bubble-bridge" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Bubble or bridge?</a> asked whether the investment cycle could build something durable. Here is what must exist for the bridge to carry traffic.</p>
 <h2 id="four-things-must-arrive-together">Four things must arrive together</h2>
@@ -1316,14 +1441,14 @@ E=P_{\mathrm{IT}}\,\mathrm{PUE}\,t
 =1\,\mathrm{MW}\times1.3\times8\,\mathrm{h}
 =10.4\,\mathrm{MWh}.
 </annotation></semantics></math></p>
-<p>The battery's nameplate capacity must also cover unusable capacity and delivery losses. At a stipulated 80 percent usable fraction and 90 percent delivery efficiency, supplying that energy would require a nameplate capacity of approximately <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>0.8</mn><mo>×</mo><mn>0.9</mn><mo stretchy="false">)</mo><mo>=</mo><mn>14.44</mn></mrow><annotation encoding="application/x-tex">10.4/(0.8\times0.9)=14.44</annotation></semantics></math> MWh. Discharge power, reserve, degradation and the actual load profile still have to be designed. A large energy store that cannot supply the required power does not solve the interval.</p>
+<p>The battery's nameplate capacity must also cover unusable capacity and delivery losses. Take 80 percent of the battery as usable and 90 percent delivery efficiency: supplying that energy then needs a nameplate capacity of about <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>0.8</mn><mo>×</mo><mn>0.9</mn><mo stretchy="false">)</mo><mo>=</mo><mn>14.44</mn></mrow><annotation encoding="application/x-tex">10.4/(0.8\times0.9)=14.44</annotation></semantics></math> MWh. Discharge power, reserve, degradation and the actual load profile still have to be designed. A large energy store that cannot supply the required power does not solve the interval.</p>
 <p>For a sense of the national scale, CEA projected total storage requirements of 82.37 GWh for 2026–27 and 411.4 GWh for 2031–32, combining batteries and pumped storage.<sup class="footnote-ref"><a href="#fn-note-6365612d73746f72616765" id="fnref-note-6365612d73746f72616765" data-footnote-ref>1</a></sup> Those are projections for the grid. By July 2026 the government's two battery-support schemes, for 43.8 GWh between them, had letters of award for 35.13 GWh, and the earlier scheme had commissioned 0.5 GWh. On 4 November 2026 the Cabinet approved support for a further 92 GWh of storage, 30 GWh of it batteries.<sup class="footnote-ref"><a href="#fn-note-7667662d32303236" id="fnref-note-7667662d32303236" data-footnote-ref>2</a></sup> An AI campus needs its own supply specification, followed through tenders, awards, construction and commissioning.</p>
 <p>A country can meet its aggregate peak demand while a particular campus lacks a firm connection. A renewable contract can be economical while leaving an evening gap. My preference is to attach incentives to the supply arrangement that closes the relevant gap, with its losses and failure conditions visible.</p>
 <h3 id="fibre-has-several-jobs">Fibre has several jobs</h3>
 <p>A campus needs connections to an internet exchange or cable landing station as well as a network inside its training cluster. The public path carries requests and responses. The data path supplies training or application data. The interconnect coordinates distributed computation. A splendid speed-test result on one does not repair congestion on another.</p>
 <p>Training often needs large contiguous allocations and sustained communication among devices. Inference additionally asks how long a user waits, including the slow end of the response-time distribution. An internet exchange helps only through the routes and peers actually used. Two carriers can share a duct, bridge or landing station; two contracts do not necessarily create two independent paths.</p>
 <p>NIXI's 2021–22 annual report records the inauguration of seven exchanges in Uttar Pradesh.<sup class="footnote-ref"><a href="#fn-note-6e697869" id="fnref-note-6e697869" data-footnote-ref>3</a></sup> A proposed campus still needs to establish its routes to those exchanges and measure the latency from its own site. In November 2026 PeeringDB listed three networks present at the NIXI Lucknow facility and no exchange recorded there.<sup class="footnote-ref"><a href="#fn-note-70656572696e676462" id="fnref-note-70656572696e676462" data-footnote-ref>4</a></sup></p>
-<p>For a substantial training service, my September proposal called for a specified high-bandwidth fabric, very low oversubscription and enough sustained storage throughput to avoid starving the accelerators. Oversubscription compares the aggregate bandwidth offered to connected devices with the shared network capacity carrying it onward; at 1.2:1, those devices can collectively ask for 20 percent more bandwidth than that shared path can carry. Checkpoint writes save the training state needed to resume a run, so their speed affects both interruptions to training and recoverability. Illustrative requirements included an 800 Gbit/s-class fabric, oversubscription no worse than 1.2:1, and, per thousand GPUs, roughly 1–3 TB/s reads and 200–400 GB/s checkpoint writes. I would test those targets against the workload the service intends to support. The 800 Gbit/s figure specifies the proposed link rate; commissioning still has to establish the sustained throughput available to the connected workload.</p>
+<p>For a substantial training service, my September proposal called for a specified high-bandwidth fabric, very low oversubscription and enough sustained storage throughput to avoid starving the accelerators. Oversubscription compares the aggregate bandwidth offered to connected devices with the shared network capacity carrying it onward; at 1.2:1, those devices can collectively ask for 20 percent more bandwidth than that shared path can carry. Checkpoint writes save the training state needed to resume a run, so their speed affects both interruptions to training and recoverability. Illustrative requirements included an 800 Gbit/s-class fabric, oversubscription no worse than 1.2:1, and, per thousand GPUs, roughly 1–3 TB/s reads and 200–400 GB/s checkpoint writes. I would test those targets against the workload the service intends to support. The 800 Gbit/s figure is the proposed link rate; commissioning still has to establish how much of it the connected workload actually sustains.</p>
 <h3 id="water-and-heat-belong-in-the-same-design">Water and heat belong in the same design</h3>
 <p>Densities in the tens of kilowatts per rack, potentially reaching around 120 kW in a proposed high-density configuration, change the cooling question. Liquid-cooling readiness, piping, heat rejection, serviceability and the local climate become part of the workload's home. They are not options to discover after the equipment arrives.</p>
 <p>Water usage effectiveness, WUE, expresses water consumption relative to IT energy under a declared measurement boundary. ISO/IEC 30134-9 defines the indicator and its reporting categories.<sup class="footnote-ref"><a href="#fn-note-7775652d7374616e64617264" id="fnref-note-7775652d7374616e64617264" data-footnote-ref>5</a></sup> Comparing two numbers without the category, period and climate can reward moving a burden outside the reported boundary rather than reducing it.</p>
@@ -1335,7 +1460,7 @@ E=P_{\mathrm{IT}}\,\mathrm{PUE}\,t
 <p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mi>F</mi><mrow><mi>n</mi><mi>P</mi><mi>u</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
 T=\frac{F}{nPu}.
 </annotation></semantics></math></p>
-<p>Holding the workload, devices and arithmetic convention fixed, moving from a stipulated 30 percent MFU to 50 percent makes the run take <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mi mathvariant="normal">/</mi><mn>0.50</mn><mo>=</mo><mn>0.60</mn></mrow><annotation encoding="application/x-tex">0.30/0.50=0.60</annotation></semantics></math> of its former time. GPU-hours and their charge at a constant hourly rate fall by 40 percent. Useful throughput rises by <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.50</mn><mi mathvariant="normal">/</mi><mn>0.30</mn><mo>−</mo><mn>1</mn><mo>≈</mo><mn>66.7</mn></mrow><annotation encoding="application/x-tex">0.50/0.30-1\approx66.7</annotation></semantics></math> percent. The percentages differ because one measures work per unit of time and the other measures time and cost for the same work.</p>
+<p>Hold the workload, devices and arithmetic convention fixed, and say MFU rises from 30 percent to 50 percent: the run takes <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mi mathvariant="normal">/</mi><mn>0.50</mn><mo>=</mo><mn>0.60</mn></mrow><annotation encoding="application/x-tex">0.30/0.50=0.60</annotation></semantics></math> of its former time. GPU-hours and their charge at a constant hourly rate fall by 40 percent. Useful throughput rises by <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.50</mn><mi mathvariant="normal">/</mi><mn>0.30</mn><mo>−</mo><mn>1</mn><mo>≈</mo><mn>66.7</mn></mrow><annotation encoding="application/x-tex">0.50/0.30-1\approx66.7</annotation></semantics></math> percent. The percentages differ because one measures work per unit of time and the other measures time and cost for the same work.</p>
 <p>The comparison holds the accepted model work and quality target fixed. Changing precision, sparsity conventions, the model or the accepted result requires a new comparison. This estimate excludes fixed project costs and interruptions.</p>
 <p>To give that comparison a scale, take the published Chinchilla dimensions of 70 billion parameters and 1.4 trillion training tokens, and use the approximate dense-training work <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>6</mn><mi>N</mi><mi>D</mi><mo>=</mo><mn>5.88</mn><mo>×</mo><msup><mn>10</mn><mn>23</mn></msup></mrow><annotation encoding="application/x-tex">F=6ND=5.88\times10^{23}</annotation></semantics></math> FLOPs.<sup class="footnote-ref"><a href="#fn-note-6368696e6368696c6c61" id="fnref-note-6368696e6368696c6c61" data-footnote-ref>7</a></sup> For the following calculation, assign that work to a hypothetical allocation of 1,024 A100 GPUs at the datasheet's dense BF16 peak of 312 TFLOP/s per device.<sup class="footnote-ref"><a href="#fn-note-61313030" id="fnref-note-61313030" data-footnote-ref>8</a></sup></p>
 <div data-gazette-table>
@@ -1371,8 +1496,8 @@ T=\frac{F}{nPu}.
 <p>The practical consequence is substantial. Before subsidising another room full of accelerators, find out whether better scheduling, checkpointing, communication overlap and operator training can make the existing room deliver more. Efficiency is productive capacity too.</p>
 <h2 id="a-national-mission-and-a-city-policy-need-an-operating-layer">A national mission and a city policy need an operating layer</h2>
 <p>The Cabinet approved the IndiaAI Mission in March 2024 with an outlay of ₹10,371.92 crore over five years.<sup class="footnote-ref"><a href="#fn-note-636162696e6574" id="fnref-note-636162696e6574" data-footnote-ref>9</a></sup> By June 2026 its shared compute capacity had passed 45,000 GPUs, and in August 2026 the government reported 93.18 lakh GPU-hours sanctioned for 237 projects.<sup class="footnote-ref"><a href="#fn-note-696e64696161692d32303236" id="fnref-note-696e64696161692d32303236" data-footnote-ref>10</a></sup> Neither count records hours used. Compute, foundational models, datasets, applications, skills, startup finance and safe and trusted AI belong in the same programme because machines alone do not supply an ecosystem. A marketplace can make access more affordable while leaving a startup uncertain about when a connected allocation will begin.</p>
-<p>Uttar Pradesh's original 2021 data-centre policy targeted 250 MW and three parks, with financial and infrastructure incentives. The amended policy and subsequent project approvals have their own scope and dates; establishing usable AI-training capacity requires commissioning and workload measurements.<sup class="footnote-ref"><a href="#fn-note-75702d706f6c696379" id="fnref-note-75702d706f6c696379" data-footnote-ref>11</a></sup> The 2021 policy's successor, notified in July 2026, aims at more than 2 GW of additional capacity. It raises a park's interest-subsidy ceiling for installing at least 700 double-precision AI compute units, for a PUE at or below 1.35, 1.45 or 1.60, and for a renewable share above 20, 50 or 70 percent.<sup class="footnote-ref"><a href="#fn-note-75702d706f6c6963792d32303236" id="fnref-note-75702d706f6c6963792d32303236" data-footnote-ref>12</a></sup> Those conditions count installed devices and facility efficiency. My procurement conditions ask for a start window and training efficiency. The enduring question for Lucknow is which actual service its incentives are meant to create.</p>
-<p>I would begin with regional inference, application engineering and GCC-linked demand, then add larger training allocations when power, firming, fibre and the operating team can support them. Noida's established data-centre cluster offers an operating ecosystem to learn from. Lucknow needs its own customer, route and commissioning tests.</p>
+<p>Uttar Pradesh's original 2021 data-centre policy targeted 250 MW and three parks, with financial and infrastructure incentives. The amended policy and later project approvals have their own scope and dates, and usable AI-training capacity can be established only once a facility is commissioned and a workload is measured on it.<sup class="footnote-ref"><a href="#fn-note-75702d706f6c696379" id="fnref-note-75702d706f6c696379" data-footnote-ref>11</a></sup> The 2021 policy's successor, notified in July 2026, aims at more than 2 GW of additional capacity. It raises a park's interest-subsidy ceiling for installing at least 700 double-precision AI compute units, for a PUE at or below 1.35, 1.45 or 1.60, and for a renewable share above 20, 50 or 70 percent.<sup class="footnote-ref"><a href="#fn-note-75702d706f6c6963792d32303236" id="fnref-note-75702d706f6c6963792d32303236" data-footnote-ref>12</a></sup> Those conditions count installed devices and facility efficiency. My procurement conditions ask for a start window and training efficiency. The enduring question for Lucknow is which actual service its incentives are meant to create.</p>
+<p>I would begin with regional inference, application engineering and demand linked to global capability centres (GCCs), then add larger training allocations when power, firming, fibre and the operating team can support them. Noida's established data-centre cluster offers an operating ecosystem to learn from. Lucknow needs its own customer, route and commissioning tests.</p>
 <p>I would decide that sequence from the workload: the power and fabric available for an inland training run, or the measured latency of a more distant inference service. Those measurements determine where the service can run.</p>
 <h2 id="put-the-promise-on-a-calendar">Put the promise on a calendar</h2>
 <p>Public-compute access should be bookable as an allocation with a topology and a start window. In September 2025 I proposed connected blocks of at least 256 GPUs for one to fourteen days as a useful training offer, alongside smaller allocations.</p>
@@ -1431,7 +1556,7 @@ T=\frac{F}{nPu}.
 <p>A certificate needs a defined scope. <a href="https://www.iso.org/standard/78550.html" data-gazette-link="content:rawthoughts-posters-throughput#link-2" data-gazette-destination-kind="external">ISO/IEC 22237</a> addresses data-centre facilities and infrastructure, including availability, security and energy efficiency. The selected computing equipment and software are outside that scope. The buyer therefore needs both facility certification and workload acceptance tests. A “Tier-ish” label would tell the buyer too little about what was checked.</p>
 <p>I would make measured training efficiency a condition of public support. Its reference workload is essential. A median pooled across incomparable models, precisions and device generations would not test the stated condition. The sample must also disclose failed runs and measurement exclusions so the threshold cannot be satisfied simply by omitting inconvenient work. An inference service needs its own latency-and-load acceptance test. The MFU condition applies to the training service being purchased.</p>
 <p>Some obligations already have a legal source. CERT-In's April 2022 directions require covered entities to report the specified cyber incidents within six hours of noticing them or being informed, maintain relevant ICT logs securely in India for a rolling 180 days and synchronise clocks to NIC/NPL or qualifying traceable sources.<sup class="footnote-ref"><a href="#fn-note-636572742d696e" id="fnref-note-636572742d696e" data-footnote-ref>14</a></sup> Alongside those duties, I would require a fifteen-minute operational response and quarterly drills.</p>
-<p>Permits need a clock too. I proposed a sixty-day right-of-way handling target and coordinated commissioning rather than serial surprises across agencies. That is a delivery proposal; the legal process for an actual route must use the applicable rules and authority. Since January 2025 the applicable rules are the Telecommunications (Right of Way) Rules, 2024, which set a decision timeline of up to 67 days and treat permission as granted when that timeline is missed.<sup class="footnote-ref"><a href="#fn-note-726f772d72756c6573" id="fnref-note-726f772d72756c6573" data-footnote-ref>15</a></sup> A subsidy agreement should specify its obligations plainly instead of borrowing a policy slogan as though it were a completed permission.</p>
+<p>Permits need a clock too. I proposed a sixty-day right-of-way handling target and coordinated commissioning rather than serial surprises across agencies. The legal process for an actual route must use the applicable rules and authority: since January 2025 those are the Telecommunications (Right of Way) Rules, 2024, which set a decision timeline of up to 67 days and treat permission as granted when that timeline is missed.<sup class="footnote-ref"><a href="#fn-note-726f772d72756c6573" id="fnref-note-726f772d72756c6573" data-footnote-ref>15</a></sup> A subsidy agreement should specify its obligations plainly instead of borrowing a policy slogan as though it were a completed permission.</p>
 <h2 id="three-customers-three-acceptance-tests">Three customers, three acceptance tests</h2>
 <p>A team doing a large training run may ask for at least 256 connected GPUs, sustained step throughput and a recoverable multi-day interval. Its test should include communication, reading data, writing checkpoints and restarting from one. A GPU count alone leaves the job unspecified.</p>
 <p>A smaller team fine-tuning a model with LoRA might need 64 or fewer devices. Its bottleneck could be memory, data preparation or how quickly several short experiments can start. Making it wait for a giant cluster-shaped product can be as wasteful as giving a giant run disconnected fragments.</p>
@@ -1439,8 +1564,8 @@ T=\frac{F}{nPu}.
 <p>A campus needs to say which of these jobs it can actually sell and support.</p>
 <h2 id="what-would-make-the-plan-change">What would make the plan change?</h2>
 <p>My proposed timetable began in September 2025: publish allocation windows and queue behaviour within ninety days; secure the route and firm-power arrangements over the following six to nine months; then judge commissioned capability against the FY27 horizon. In May 2026 the compute portal promised allocation within two days for requests under 100 compute-hours and within seven days above that, and by June an approval lapsed unless use began within 30 days.<sup class="footnote-ref"><a href="#fn-note-706f7274616c2d736c61" id="fnref-note-706f7274616c2d736c61" data-footnote-ref>16</a></sup></p>
-<p>Storage slipping by two quarters should force a review of incentives and sequencing. Operational IT load below the proposed 1.5 GW floor in 2027 should weaken the assumed pace of the national buildout, using a consistent capacity definition. The government reported 1.57 GW of installed data-centre power capacity for August 2026.<sup class="footnote-ref"><a href="#fn-note-64632d32303236" id="fnref-note-64632d32303236" data-footnote-ref>17</a></sup> Sustained household stress should pull applications and employment capability back into the centre of the programme. <a href="https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/bubble-or-bridge/" data-gazette-link="content:rawthoughts-posters-throughput#link-3" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:rawthoughts-bubble-bridge" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">The buyer matters as much as the campus</a>.</p>
-<p>Those tests prevent every announcement from counting as success. <a href="https://rawthoughts.in/collections/ideas/india-ai/what-the-compute-numbers-count/" data-gazette-link="content:rawthoughts-posters-throughput#link-4" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:rawthoughts-indiaai-evidence" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">The later IndiaAI reporting investigation</a> asks a complementary question: can we connect approved and accessed hours to consumed hours and identifiable outcomes? An honest answer can recognise useful models already produced while leaving a programme-wide conversion rate unresolved.</p>
+<p>Storage slipping by two quarters should force a review of incentives and sequencing. Operational IT load below the proposed 1.5 GW floor in 2027 should weaken the assumed pace of the national buildout, using a consistent capacity definition. The government reported 1.57 GW of installed data-centre power capacity for August 2026;<sup class="footnote-ref"><a href="#fn-note-64632d32303236" id="fnref-note-64632d32303236" data-footnote-ref>17</a></sup> that counts power capacity, and the floor counts operational IT load. Sustained household stress should pull applications and employment capability back into the centre of the programme. <a href="https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/bubble-or-bridge/" data-gazette-link="content:rawthoughts-posters-throughput#link-3" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:rawthoughts-bubble-bridge" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">The buyer matters as much as the campus</a>.</p>
+<p>Those tests prevent every announcement from counting as success. <a href="https://rawthoughts.in/collections/ideas/india-ai/what-the-compute-numbers-count/" data-gazette-link="content:rawthoughts-posters-throughput#link-4" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:rawthoughts-indiaai-evidence" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">The later IndiaAI reporting investigation</a> asks a complementary question: can we connect approved and accessed hours to consumed hours and identifiable outcomes? An honest answer can recognise the useful models already produced while leaving the conversion rate for the whole programme unresolved.</p>
 <p>I want India's AI capacity to be credible enough that a team can plan its work around it. Put the power, water, routes, connected allocation, operating efficiency and response obligation into the same promise. Then let a real job run through it. That is when an AI city stops being a poster and starts being a place where work gets done.</p>
 <section class="footnotes" data-footnotes>
 <ol>
@@ -1497,6 +1622,10 @@ T=\frac{F}{nPu}.
 </li>
 </ol>
 </section>
+
+  <span class="publication-depth" aria-hidden="true">
+    <span data-reading-depth="25"></span><span data-reading-depth="50"></span><span data-reading-depth="75"></span><span data-reading-depth="100"></span>
+  </span>
 </div>
 
       
@@ -1518,7 +1647,7 @@ T=\frac{F}{nPu}.
 
 <dl class="reading-credit">
   <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" 
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
 
 
   
@@ -1538,7 +1667,9 @@ T=\frac{F}{nPu}.
  data-gazette-destination-theme="theme:chronicle"
  
 
+
  rel="author"
+
 
 
  aria-describedby=" crossing-description"
@@ -1546,7 +1677,7 @@ T=\frac{F}{nPu}.
 </dd></div>
   
   <div class="reading-date"><dt>Published</dt> <dd><time datetime="2025-09-19T10:27:50.385Z">19 September 2025</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-23T09:00:00+05:30">23 November 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
 </dl>
 
 
@@ -1584,6 +1715,8 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >AI data centres</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=IndiaAI%20Mission" 
@@ -1605,6 +1738,8 @@ T=\frac{F}{nPu}.
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1636,6 +1771,8 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >Lucknow AI city</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=firm%20power" 
@@ -1657,6 +1794,8 @@ T=\frac{F}{nPu}.
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1688,6 +1827,8 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >model FLOPs utilisation</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=procurement%20conditions" 
@@ -1709,6 +1850,8 @@ T=\frac{F}{nPu}.
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1778,6 +1921,8 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >What the IndiaAI compute numbers count</a></h3>
       <p>A dated investigation follows approved and accessed GPU-hours towards the work they produced.</p>
       
@@ -1808,6 +1953,8 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >A capacity promise needs a clock</a></h3>
       <p>Measure usable starts, not just allocation messages or uptime after the job begins.</p>
       
@@ -1833,6 +1980,8 @@ T=\frac{F}{nPu}.
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1896,6 +2045,8 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >Learn More</a>
 </div>
 </section>
@@ -1908,8 +2059,10 @@ T=\frac{F}{nPu}.
   
 
 
+
 <span id="crossing-description" hidden>Opens another publication</span>
 <span id="external-description" hidden>Leaves this site</span>
+<span id="new-tab-description" hidden>Opens in a new tab</span>
 
 
   
@@ -1925,7 +2078,7 @@ T=\frac{F}{nPu}.
     
     
     
-    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Display settings" hidden>
+    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Settings" hidden>
       <fieldset class="shell__setting" data-setting="color-mode">
         <legend>Colour mode</legend>
         <div class="shell__setting-options">
@@ -1953,6 +2106,8 @@ T=\frac{F}{nPu}.
 
   
 
+  
+
 
 
 
@@ -1980,6 +2135,52 @@ T=\frac{F}{nPu}.
 
   
 
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+<fieldset class="shell__setting" data-analytics-consent aria-describedby="analytics-description"
+  data-status-off="Analytics is off."
+  data-status-loading="Turning analytics on…"
+  data-status-on="Analytics is on for this site. Choose Keep analytics off to stop."
+  data-status-failed="Analytics could not start. It remains off."
+  data-status-reload="Analytics is on for this site. Reload this page to resume measurement here." hidden>
+  <legend>Google Analytics</legend>
+  <p id="analytics-description">May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it.</p>
+  <div class="shell__setting-options">
+    <label><input type="radio" name="analytics-consent" value="allow">Allow analytics</label>
+    <label><input type="radio" name="analytics-consent" value="decline" checked>Keep analytics off</label>
+  </div>
+  <p class="shell__status" role="status" data-analytics-status>Analytics is off.</p>
+  <p class="shell__status" role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+  <button type="button" class="control control--secondary" data-analytics-reload hidden>Reload page</button>
+  <script type="application/json" data-analytics-binding>{"binding":{"contract":"publication-analytics-v1","measurement_id":"G-ZNG4MF79EH"},"consentVersion":"six-site-funnel-v3","publicPageUrl":"https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/","campaigns":"youtube/social/rawthoughts-ecosystem/getharsh-channel, youtube/social/rawthoughts-ecosystem/rawthoughts-channel, youtube/social/rawthoughts-ecosystem/sleepwalker-channel, linkedin/social/rawthoughts-ecosystem/rawthoughts-page","coordinates":{"site":"site:rawthoughts","content":"content:rawthoughts-posters-throughput"}}</script>
+</fieldset>
+<div class="analytics-banner-anchor">
+<aside class="analytics-banner" data-analytics-banner aria-labelledby="analytics-banner-title" hidden>
+  <h2 id="analytics-banner-title">Optional analytics</h2>
+  <p>May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it. You can change your choice in <a href="#analytics-description" data-command-trigger="settings" aria-haspopup="dialog" hidden>Settings</a>.</p>
+  <div class="analytics-banner__choices">
+    <button class="control control--secondary" type="button" data-analytics-choice="allow">Allow analytics</button>
+    <button class="control control--secondary" type="button" data-analytics-choice="decline">Keep analytics off</button>
+  </div>
+  <p role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+</aside>
+</div>
 
 
       
@@ -2020,6 +2221,8 @@ T=\frac{F}{nPu}.
 
 
 
+
+
   <footer class="frame__footer" aria-label="Site footer">
     <div class="frame__footer-main">
       <div class="frame__footer-profile">
@@ -2041,6 +2244,8 @@ T=\frac{F}{nPu}.
         
           
         
+          
+        
       
         <a class="frame__brand frame__footer-brand" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
 
@@ -2050,6 +2255,8 @@ T=\frac{F}{nPu}.
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
+
+
 
 
 
@@ -2086,6 +2293,8 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >Gazette</a> · <a class="frame__footer-theme" href="https:&#x2F;&#x2F;github.com&#x2F;getHarshOnline&#x2F;gazette-theme-carrier" 
 
 
@@ -2097,7 +2306,9 @@ T=\frac{F}{nPu}.
 
 
 
+
  rel=" external"
+
 
 
  aria-describedby=" external-description"
@@ -2124,13 +2335,18 @@ T=\frac{F}{nPu}.
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->Email</a></li>
+ class="frame__footer-icon" aria-label="Email"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Email</span></a></li>
         
         
+          
+          
           
           
           
@@ -2145,11 +2361,41 @@ T=\frac{F}{nPu}.
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->GitHub</a></li>
+ class="frame__footer-icon" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">GitHub</span></a></li>
+          
+          
+          
+          
+          
+          
+          <li><a href="https:&#x2F;&#x2F;linkedin.rawthoughts.in&#x2F;" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+ class="frame__footer-icon" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">LinkedIn</span></a></li>
+          
+          
           
           
           
@@ -2165,11 +2411,16 @@ T=\frac{F}{nPu}.
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->X</a></li>
+ class="frame__footer-icon" aria-label="X"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">X</span></a></li>
+          
+          
           
           
           
@@ -2185,11 +2436,14 @@ T=\frac{F}{nPu}.
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->YouTube</a></li>
+ class="frame__footer-icon" aria-label="YouTube"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">YouTube</span></a></li>
           
           
         
@@ -2243,7 +2497,31 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >Services</a></li>
+    
+      
+      
+      <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-footer" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+      
     
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;" 
 
@@ -2260,6 +2538,8 @@ T=\frac{F}{nPu}.
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2287,9 +2567,12 @@ T=\frac{F}{nPu}.
 
 
 
+
+
 >Terms</a></li>
     
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;sitemap.xml" 
 
 
@@ -2305,8 +2588,11 @@ T=\frac{F}{nPu}.
 
 
 
+
+
  type="application&#x2F;xml">Sitemap</a></li>
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;llms.txt" 
 
 
@@ -2322,10 +2608,17 @@ T=\frac{F}{nPu}.
 
 
 
- type="text&#x2F;plain">llms.txt</a></li>
+
+
+ type="text&#x2F;plain" class="frame__footer-icon" aria-label="llms.txt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+  <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">llms.txt</span></a></li>
     
     
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.xml" 
 
 
@@ -2338,11 +2631,22 @@ T=\frac{F}{nPu}.
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;atom+xml" rel="alternate">Atom</a></li>
+
+ type="application&#x2F;atom+xml" class="frame__footer-icon" aria-label="Atom"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">
+    <ellipse cx="8" cy="8" rx="7.25" ry="3"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(60 8 8)"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(120 8 8)"/>
+  </g>
+  <circle cx="8" cy="8" r="1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Atom</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.json" 
 
 
@@ -2355,11 +2659,17 @@ T=\frac{F}{nPu}.
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;feed+json" rel="alternate">JSON Feed</a></li>
+
+ type="application&#x2F;feed+json" class="frame__footer-icon" aria-label="JSON Feed"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.114 8.063V7.9c1.005-.102 1.497-.615 1.497-1.6V4.503c0-1.094.39-1.538 1.354-1.538h.273V2h-.376C3.25 2 2.49 2.759 2.49 4.352v1.524c0 1.094-.376 1.456-1.49 1.456v1.299c1.114 0 1.49.362 1.49 1.456v1.524c0 1.593.759 2.352 2.372 2.352h.376v-.964h-.273c-.964 0-1.354-.444-1.354-1.538V9.663c0-.984-.492-1.497-1.497-1.6M13.886 7.9v.163c-1.005.103-1.497.616-1.497 1.6v1.798c0 1.094-.39 1.538-1.354 1.538h-.273v.964h.376c1.613 0 2.372-.759 2.372-2.352v-1.524c0-1.094.376-1.456 1.49-1.456V7.332c-1.114 0-1.49-.362-1.49-1.456V4.352C13.51 2.759 12.75 2 11.138 2h-.376v.964h.273c.964 0 1.354.444 1.354 1.538V6.3c0 .984.492 1.497 1.497 1.6"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">JSON Feed</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;rss.xml" 
 
 
@@ -2372,10 +2682,14 @@ T=\frac{F}{nPu}.
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;rss+xml" rel="alternate">RSS</a></li>
+
+ type="application&#x2F;rss+xml" class="frame__footer-icon" aria-label="RSS"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+  <path d="M5.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-3-8.5a1 1 0 0 1 1-1c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1 6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1-1-1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">RSS</span></a></li>
     
     
     </ul>

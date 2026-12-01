@@ -12,7 +12,7 @@ You want a repository to use a security-review role, and need to know what else 
 
 **Important**
 
-**Use your existing workspace.** The [repository guidance starter](https://rawthoughts.in/pale/materialize-repository-guidance/) is enough to try the role comparison. The runtime checks also need a Package distribution and machine paths set up.
+**Start from a workspace you have already set up.** The [repository guidance starter](https://rawthoughts.in/pale/materialize-repository-guidance/) is enough to try the role comparison. The runtime checks also need a Package distribution and machine paths set up.
 
 <a id="choose-the-configuration-you-mean"></a>
 

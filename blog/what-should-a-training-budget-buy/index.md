@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 A training budget does not buy model size alone. It buys a combination of the model being trained and the amount of training it receives. Making the model larger spends more of the budget on each token, leaving fewer tokens available within the same computational limit. This is a different question from making an existing run execute efficiently. Before asking how quickly a cluster can perform the work, we have to decide which work should occupy the budget. A well-executed experiment can still be an unhelpful allocation between size and training exposure.
 
-This is one technical question within [Beyond the Mirage’s wider argument about intelligence](https://causality.in/blog/beyond-the-mirage/) (on Causality). That essay asks what scaling can and cannot establish about causal understanding. Here the question is narrower: given a fixed budget and a specified objective, how should we divide the training work? A result about that allocation does not settle the wider architectural proposal.
+This is one technical question within [Beyond the Mirage’s wider argument about intelligence](https://causality.in/blog/beyond-the-mirage/) (on Causality). That essay asks what scaling can and cannot establish about causal understanding. Here the question is how to divide training work under a fixed budget and a specified objective.
 
 <a id="the-important-comparison-holds-compute-fixed"></a>
 
@@ -32,11 +32,9 @@ $$
 
 Here C is a count of floating-point operations, N is the parameter count and D is the number of training tokens processed. This common approximation is compared with a more detailed operation count in the [paper's Appendix F](https://arxiv.org/html/2203.15556v1).
 
-**Note**
+The approximation counts model arithmetic for this dense transformer. Measuring energy and elapsed time also takes the hardware and the way it runs the model into account.
 
-**This approximation is not a universal formula for every architecture or a measurement of hardware energy and elapsed time.**
-
-For an illustrative budget of $3.6\times10^{21}$ operations, ignoring the differences the approximation leaves out, these three allocations fit it:
+Under that approximation, three allocations fit a budget of $3.6\times10^{21}$ operations:
 
 | Illustrative allocation | Parameters | Training tokens processed | Approximate training work |
 | --- | --: | --: | --: |
@@ -68,9 +66,9 @@ D counts exposure in this simplified account. It does not tell us how many disti
 
 ## Equal model work does not mean equal wall-clock cost
 
-The three illustrative rows may fit the same operation budget while interacting differently with memory, communication and scheduling. One model may require a different division across devices. One configuration may run its operations more efficiently. Setup, checkpointing and recovery can change the time needed to complete the experiment.
+The three rows fit the same operation budget and may interact differently with memory, communication and scheduling. One model may require a different division across devices. One configuration may run its operations more efficiently. Setup, checkpointing and recovery can change the time needed to complete the experiment.
 
-[Model FLOPs utilisation](https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/a-busy-gpu-is-not-an-efficient-model/) measures the rate of defined model work against a stated capacity benchmark. The allocation question concerns which model work is worth executing. An improvement in the first can enlarge what fits a time window, but it does not by itself establish the best answer to the second. A budget expressed as money or a booked period therefore needs another translation. The nominal operations the hardware could perform are not the operations the completed experiment will actually obtain. That translation should be measured rather than hidden inside the word "compute".
+[Model FLOPs utilisation](https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/a-busy-gpu-is-not-an-efficient-model/) measures the rate of defined model work against a stated capacity benchmark. The allocation question concerns which model work is worth executing. An improvement in the first can enlarge what fits a time window. Which work to put in that window is the second question, and it needs its own answer. A budget expressed as money or a booked period therefore needs another translation. The nominal operations the hardware could perform are not the operations the completed experiment will actually obtain. That translation should be measured rather than hidden inside the word "compute".
 
 <a id="the-deployed-model-has-a-different-budget"></a>
 

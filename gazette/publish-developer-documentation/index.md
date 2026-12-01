@@ -39,7 +39,7 @@ Open the `directory` printed in the result and start [Mintlify’s CLI](https://
 
 ```sh
 cd /directory/printed/in/the/result
-npx mint dev --classic --port 3909 --no-open --telemetry=false
+npx mint dev --port 3909 --no-open --no-telemetry
 ```
 
 Open the address Mintlify prints. In the sidebar, choose **Build an integration → Notes tooling**. If you edit the original guide, assemble again and start Mintlify from the new output folder.

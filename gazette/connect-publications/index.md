@@ -100,7 +100,7 @@ Use the two URLs Gazette reports. Open the first note, follow the workbook link 
 
 **The `.example` hosts are placeholders.** The preview resolves them to the two local sites. A regular build uses the public addresses in `gazette.toml`. Set and verify your own addresses before delivery.
 
-Field Notes shows the change of address and a different reading template. A theme can style cross-site links using the [destination information Gazette supplies](https://docs.rawthoughts.in/gazette/links-and-crossings). To link to a separate Mintlify site, see [Publish developer documentation](https://rawthoughts.in/gazette/publish-developer-documentation/).
+In Field Notes, crossing to the workbook shows up as a change of address and a different reading template. A theme can style cross-site links using the [destination information Gazette supplies](https://docs.rawthoughts.in/gazette/links-and-crossings). To link to a separate Mintlify site, see [Publish developer documentation](https://rawthoughts.in/gazette/publish-developer-documentation/).
 
 [From one site to many](https://rawthoughts.in/gazette/from-one-site-to-many/) connects this starter to the publications you are reading, with writing, configuration and each site’s design kept distinct.
 

@@ -8,9 +8,9 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # Work with an agent
 
-An agent arrives at Gazette over a local MCP server, and one call gives it the same account of your publication that the command line and the editor use: its pages, their addresses, how they belong to collections or journeys and where each one is edited. The [VS Code extension](https://rawthoughts.in/gazette/write-with-feedback/) gives you that account as you type.
+Ask an agent why a note appears where it does in [Field Notes](https://rawthoughts.in/gazette/first-publication/). Then ask it to change the title and see that the new title appears in the same reading path at the same address.
 
-Ask your agent why a note appears where it does, then have it rename the note and check the result. Use the publication folder from [Your first publication](https://rawthoughts.in/gazette/first-publication/).
+One review through Gazette’s local MCP server returns the pages, their addresses, the collections or journeys they belong to and the files you edit. The command line and [VS Code extension](https://rawthoughts.in/gazette/write-with-feedback/) read the same publication.
 
 <a id="connect-the-local-server"></a>
 
@@ -48,13 +48,13 @@ If the agent needs a tool name, ask for `review_publication`. Check that the ans
 
 <a id="make-a-bounded-change"></a>
 
-## Make a change
+## Ask the agent to make a change
 
 > Rename the first note to “Record the context” in its declaration and heading. Keep its identity, current address, body and reading relationships. Save the change in the existing source, then inspect the publication again.
 
 If you already chose that title in [Write in VS Code](https://rawthoughts.in/gazette/write-with-feedback/), ask for another and use it below.
 
-A title change is safe because the identity and address stay put; a change to an identity, slug or route is not, and Gazette's check does not say what else points at the old one. Ask the agent to list the references to it with `authoring_references` before it edits. The agent edits the file and asks Gazette to check it. Review the edit, then refresh after the preview rebuilds. The new title should appear in the article and its collection or journey at the same address.
+The agent edits the file and asks Gazette to check it. Review the edit, then refresh after the preview rebuilds. The new title should appear in the article and its collection or journey at the same address. A title change is safe because the identity and address stay put. A change to an identity, slug or route is not: Gazette's check does not say what else points at the old one, so before that kind of edit ask the agent to list the references to the page with `authoring_references`.
 
 <a id="use-the-current-editor-context-when-it-matters"></a>
 

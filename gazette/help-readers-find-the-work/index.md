@@ -37,7 +37,7 @@ llms = { enabled = true, coverage = 'all-pages', description_from = 'content:fie
 
 `description_from` uses the collection's description to introduce `llms.txt`. `all-pages` lists all eligible pages from the build. Give each included article a description a reader can use.
 
-The `lexical` search profile indexes the listed fields without reducing words to English stems. Use `english` if you want English stemming. Choose the profile yourself. Neither detects the language.
+The `lexical` search profile indexes the listed fields without reducing words to English stems. Use `english` if you want English stemming. Neither profile detects the language, so choose one yourself.
 
 <a id="inspect-the-result-in-your-preview"></a>
 
@@ -95,7 +95,7 @@ Open an article directly and check that its title, description and opening expla
 
 Try a missing page such as `/a-note-that-does-not-exist/` in the local preview. Gazette returns a 404 recovery page with a link home when the Home page was built, and a Search link when that page was built. Field Notes has no Search page. This lets you check the local recovery experience; the eventual host needs its own missing-page handling.
 
-A theme can compose the publication’s home-page sharing card from its landing visual and H1, using an existing image or a frame from its film. Base includes the generated image in the page’s initial sharing metadata. Follow the [theme recipe](https://docs.rawthoughts.in/gazette/theme-reference#publication-home-social-card-recipe) and [local renderer setup](https://docs.rawthoughts.in/gazette/workspace#social-card-renderer); capture must be explicitly enabled when building.
+A theme can build the publication’s sharing card, the picture that appears when someone shares its home page. It makes the card from the home page’s landing visual and H1, using an existing image or a frame from the publication’s film. Base, Gazette's shared theme, includes the generated image in the page’s initial sharing metadata. Follow the [theme recipe](https://docs.rawthoughts.in/gazette/theme-reference#publication-home-social-card-recipe) and [local renderer setup](https://docs.rawthoughts.in/gazette/workspace#social-card-renderer); capture must be explicitly enabled when building.
 
 An existing PNG or JPEG selected through `identity_assets.link_preview` takes precedence over generation. Keep that resource selected for the site. The generated recipe covers the publication’s home, not every article. The Field Notes starter has no sharing-card recipe; use a theme that supplies one, or configure an [existing preview image](https://docs.rawthoughts.in/gazette/workspace-discovery#machine-readable-publication-outputs) with a theme that presents it.
 

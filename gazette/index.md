@@ -14,7 +14,7 @@ The writing, research and documentation stay with the projects that own them. Ga
 
 ## One structure, followed by readers and machines
 
-Give a reader a way into the work. Group articles around a question, put a series in reading order, or link from one publication to another. The theme shapes each page. Search, feeds and machine-readable files use the same titles, descriptions, addresses and declared relationships.
+Readers follow that structure through pages the theme shapes. Search, feeds and machine-readable files use the same titles, descriptions, addresses and declared relationships.
 
 Among [the products](https://rawthoughts.in/products/), Gazette publishes a body of thought: it is the act that goes out once its publisher has approved the work. It publishes for a person directly today and takes its sources from their owners; [Pale](https://rawthoughts.in/pale/) calling it and [Weave](https://rawthoughts.in/weave/) supplying an organisation's facts are the two connections in front.
 
@@ -68,7 +68,9 @@ Each publication's theme gives it a world, a visual language: this site uses Car
    
    ### Cross into another inquiry
    
-   A link can leave for another publication. Gazette knows it is a crossing, so the reader stays on the essay while the theme borrows the destination's look. When you are ready to see the result, preview it as you save with [your first publication](https://rawthoughts.in/gazette/first-publication/), follow your links in the preview to check that the article and its search entry agree, and [export a copy of the build](https://rawthoughts.in/gazette/review-and-deliver/) from the command line or through your agent for review.
+   A link can leave for another publication. Gazette knows it is a crossing, so the reader stays on the essay while the theme borrows the destination's look.
+   
+   When you are ready to see the result, preview it as you save with [your first publication](https://rawthoughts.in/gazette/first-publication/), follow your links in the preview to check that the article and its search entry agree, and [export a copy of the build](https://rawthoughts.in/gazette/review-and-deliver/) from the command line or through your agent for review.
 
 <a id="what-a-publication-needs-to-preserve"></a>
 
@@ -140,7 +142,7 @@ Readers arrive with different questions, so Gazette lets several discussions lea
 
 Gazette carries the structure of a body of thought, which a static-site generator leaves to the author. [Astro's content collections](https://docs.astro.build/en/guides/content-collections/) supply loaders, schemas and queries for structured content. [Hugo](https://gohugo.io/content-management/organization/) organizes pages through sections and page bundles. Gazette makes the relationships between publications part of its publishing model: an article's home, an ordered journey and a link into another site have declared meanings that it checks and carries into navigation and machine-readable outputs. The workspace chooses the sources and publications; themes give them their appearance. [From one site to many](https://rawthoughts.in/gazette/from-one-site-to-many/) follows one small writing project as it grows into connected publications.
 
-**Where should I start?**
+**Where should I start with Gazette?**
 
 Start on your own machine. Gazette builds a publication from the sources you choose and rebuilds its local preview as you save. [Create your first publication](https://rawthoughts.in/gazette/first-publication/) takes you from an article to a browser preview. When it is ready, [export the build](https://rawthoughts.in/gazette/review-and-deliver/) for your publishing destination.
 

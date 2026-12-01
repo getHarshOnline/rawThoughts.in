@@ -20,11 +20,11 @@ The fund's name fits the story. Its holdings need not. A convincing account of A
 
 Households pay rent, buy insurance, service loans and decide whether another application is useful enough to purchase. Their income is part of the infrastructure thesis because somebody eventually has to buy what the infrastructure makes possible. Savings inflows and formal payroll can help investigate that capacity, provided their definitions survive the journey into the argument.
 
-My proposed buyer test joined a SIP stoppage ratio of at least 75 percent for three months with weakening EPFO additions in Maharashtra, Karnataka and Tamil Nadu. This was a research trigger, not an observed recession or an instruction that a particular investment must fall. A same-month ratio of completed or terminated SIP registrations to new registrations is not a cohort failure rate; EPFO net additions include exits and returning subscribers. A reconciliation can move the first series without a change in household distress. [The household argument](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/bubble-or-bridge/) keeps the historical numbers and their denominators together.
+My proposed buyer test joined a stoppage ratio for systematic investment plans (SIPs) of at least 75 percent for three months with weakening net member additions at the Employees’ Provident Fund Organisation (EPFO) in Maharashtra, Karnataka and Tamil Nadu. It was a trigger to investigate household income and demand. The SIP figure divides completed or terminated registrations by new registrations in the same month, so it tracks that month's flows and does not follow one group of investors over time; EPFO net additions include exits and returning subscribers. A reconciliation can move the first series without a change in household distress. [The household argument](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/bubble-or-bridge/) keeps the historical numbers and their denominators together.
 
 The physical test is different. Watch tenders become awards and awards become commissioned supply. CEA's projected 82.37 GWh of system storage in 2026–27 and 411.4 GWh in 2031–32 describe a requirement, not a completed conveyor. The June 2025 announcement of support for another 30 GWh of batteries mattered because it could help finance that conversion. By July 2026 that tranche had letters of award for 22.43 GWh and financial closure for 5 GWh.<sup><a id="fnref-note-7667662d32303236"></a>[1](#fn-note-7667662d32303236)</sup> The applicable transmission-waiver category, connection and operating arrangement still decide whether an individual project benefits. [The operating requirements](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/) follow those distinctions.
 
-The third test is inside the data centre. My proposed floor was 1.5 GW of operational IT load in India by 2027. It was a way to challenge an assumed pace of adoption, not an official target. Campus power, IT load, announced capacity and an operator's development pipeline must not be pooled into one progress line. An operator's projected capacity is also not the national total. A revised forecast for another fiscal year or market segment cannot silently replace the denominator. The government reported 1.57 GW of installed data-centre power capacity for August 2026.<sup><a id="fnref-note-64632d32303236"></a>[2](#fn-note-64632d32303236)</sup> The 1.5 GW floor counts operational IT load in 2027.
+The third test is inside the data centre. My proposed floor was 1.5 GW of operational IT load in India by 2027. It was a way to challenge an assumed pace of adoption, not an official target. The government reported 1.57 GW of installed data-centre power capacity for August 2026.<sup><a id="fnref-note-64632d32303236"></a>[2](#fn-note-64632d32303236)</sup> That is installed power; the 1.5 GW floor counts one thing, operational IT load in 2027. Campus power, announced capacity and an operator's development pipeline are each a different measure, and they must not be pooled into the floor's progress line. An operator's projected capacity is not the national total, and a revised forecast for another fiscal year or market segment cannot silently replace the denominator.
 
 <a id="scarcity-elsewhere-creates-an-opportunity-not-a-destination"></a>
 
@@ -36,7 +36,7 @@ Ireland's 2025 consultation tied new large-user connections to security of suppl
 
 India gains an option if it can deliver power, routes, approvals and a useful service on a schedule. It does not inherit the demand merely because another country has a queue. The customer may accept the delay, change its workload or choose another location.
 
-Training and inference also pull on different parts of the map. Large training runs may favour firm power and connected blocks. Interactive inference may value proximity to users and data. GCC tenancy can support offices and local services without making the landlord an owner of the tenant's computing revenue. Geography suggests a relationship to investigate; the contract tells us what the relationship pays.
+Training and inference also pull on different parts of the map. Large training runs may favour firm power and connected blocks. Interactive inference may value proximity to users and data. Tenancy by global capability centres (GCCs) can support offices and local services without making the landlord an owner of the tenant's computing revenue. Geography suggests a relationship to investigate; the contract tells us what the relationship pays.
 
 <a id="the-shelf-does-not-match-the-blueprint"></a>
 
@@ -61,7 +61,7 @@ A better product could narrow the mismatch. Until then, measuring the mismatch i
 
 ## A holdings percentage is not a revenue percentage
 
-Consider a hypothetical, fully invested fund with four holdings. These are invented businesses and weights, not recommendations or observations of an actual product. The revenue-share column gives the stipulated share of each business’s revenue from the stated relationship.
+Consider a fully invested fund with four holdings. The businesses and weights are invented, and they are not recommendations. The last column is the share of each business’s revenue assumed to come from the stated relationship.
 
 | Holding | Weight in fund | Relevant operating relationship | Relevant revenue share |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Consider a hypothetical, fully invested fund with four holdings. These are inven
 | Network provider | 20% | Sells a declared class of computing-site connections | 40% |
 | Office-property owner | 25% | Owns nearby offices, with no established campus-computing claim | No exposure assigned |
 
-The first three holdings constitute 75 percent of the fund. That is a broad holdings classification, not 75 percent exposure to AI revenue. If $w_i$ is a holding's fund weight and $r_i$ its stipulated relevant revenue fraction, the descriptive look-through proxy is:
+The first three holdings constitute 75 percent of the fund. That is a broad holdings classification, not 75 percent exposure to AI revenue. If $w_i$ is a holding's fund weight and $r_i$ the share of its revenue from the stated relationship, looking through the holdings to their revenue gives a descriptive proxy for that exposure:
 
 $$
 L=\sum_i w_i r_i
@@ -78,9 +78,9 @@ L=\sum_i w_i r_i
 =0.165.
 $$
 
-The result is 16.5 percent under the chosen classifications. It is not an estimate of the fund's return sensitivity: revenue mix, margins, debt, valuation and the timing of each contract can produce different sensitivities. The office holding contributes no assigned exposure to this calculation; its absence is a classification boundary, not proof that its business can never change.
+The result is 16.5 percent under the chosen classifications. It is not an estimate of the fund's return sensitivity: revenue mix, margins, debt, valuation and the timing of each contract can produce different sensitivities. The office holding adds nothing here because no exposure was assigned to it, and that classification can change if its business does.
 
-Nor does the office holding become an AI asset because it is geographically close to one. Missing exposure evidence can remain unassigned. If the businesses do not disclose a useful revenue breakdown, the honest map may have ranges or unknowns rather than an invented precise percentage. The infrastructure thesis can survive while its proposed investment proxy becomes much less convincing.
+Sitting near an AI asset does not make the office holding one. Where the evidence is missing, the exposure can stay unassigned. If the businesses do not disclose a useful revenue breakdown, the honest map may have ranges or unknowns rather than an invented precise percentage. The infrastructure thesis can survive while its proposed investment proxy becomes much less convincing.
 
 <a id="two-wrappers-can-hold-one-business"></a>
 
@@ -104,7 +104,7 @@ A portfolio is a hypothesis with a stopwatch. The useful part of the original ru
 
 **Note**
 
-**These thresholds date from September 2025.** They are neither back-tested trading rules nor proof of causality. The observation window, comparable series and explanation for a revision should be recorded before a favourable later event tempts us to rewrite the test.
+**These thresholds date from September 2025.** They are research triggers, not back-tested trading rules, and a gate that fires shows which link to investigate without proving what moved it. The observation window, comparable series and explanation for a revision should be recorded before a favourable later event tempts us to rewrite the test.
 
 The sequencing matters. Equipment suppliers can receive orders before a campus starts producing; commissioning can arrive after a security's price has already anticipated it. Being early to an actual dependency and being early to a fashionable label are different things. Conversely, a bad quarter may be temporary without making every delay harmless. The gate asks which part of the expected sequence moved and whether that changes the claim being held.
 
@@ -116,9 +116,9 @@ The favourable case needs discipline too. Suppose inference expands faster than 
 
 A fund can rebalance, a company can change its business mix, and a relevant contract can end. The thesis may be unchanged while the selected instrument drifts away from it. Conversely, a stable holding can acquire a more direct exposure as a new activity grows. The snapshot therefore has a date. Comparing like-for-like snapshots reveals that movement without assuming that every change in the fund's price came from the AI story.
 
-The original method called for a scheduled review each September and after material methodology or holdings changes. Pull the current factsheets, classify the holdings against the intended economic activity, preserve the classification reasons and recompute the look-through. Review overlap at the same time. A range or an unassigned share is preferable to invented certainty when disclosures do not support a narrower estimate.
+The original method called for a scheduled review each September and after material methodology or holdings changes. Pull the current factsheets, classify the holdings against the intended economic activity, preserve the classification reasons and recompute the look-through. Review overlap at the same time. Where disclosures do not support a narrower estimate, keep the range or the unassigned share, as with the office holding above.
 
-There are two different calculations to keep apart. The share of fund holdings classified into target industries measures broad thesis capture. Weighting those holdings again by their relevant revenue fractions, as in the 16.5 percent example, gives a narrower descriptive proxy. Neither is a model of return sensitivity, and the second is only as good as the revenue classifications.
+There are two different calculations to keep apart. The share of fund holdings classified into target industries measures broad thesis capture. Weighting those holdings again by their relevant revenue fractions, as in the 16.5 percent example, gives a narrower descriptive proxy. As I said above, neither measures return sensitivity, and the second is only as good as the revenue classifications.
 
 Cash-flow planning sits beside this method. A long investment horizon does not prevent a household from needing money before a project matures. A separate liquidity reserve can prevent a temporary funding need from forcing a sale, but its size and instrument belong to that household's circumstances. A projection with regular contributions and occasional withdrawals is a scenario, not a promised compounding path. Calendar discipline cannot manufacture income when the payslip stops.
 

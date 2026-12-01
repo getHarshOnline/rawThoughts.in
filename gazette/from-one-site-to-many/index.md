@@ -24,7 +24,7 @@ Field Notes puts a small example of each job in one folder. A larger workspace c
 
 **Design.** Field Notes has a small theme of its own, `theme:field-notes`. A larger publication can use shared reading and navigation behaviour while its world supplies the visual language. These publications share Base through their world themes.
 
-For example, Pale's product guides stay with Pale, but readers encounter them at [RawThoughts' Pale entrance](https://rawthoughts.in/pale/). A standalone Pale essay belongs to RawThoughts' Blog. The source owner, the article's place in the publication and its address answer different questions; selecting the source supplies no reason to duplicate it.
+For example, Pale's product guides stay with Pale, but readers encounter them at [RawThoughts' Pale entrance](https://rawthoughts.in/pale/). A standalone Pale essay belongs to RawThoughts' Blog. Who owns the source, where the article sits in the publication and what address readers use are separate questions, and selecting the source gives no reason to copy it.
 
 <a id="follow-an-idea-across-publications"></a>
 

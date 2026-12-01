@@ -18,9 +18,9 @@ Each arrangement makes a different resource available. It also creates a differe
 
 In ordinary data-parallel training, workers process different portions of the data with copies of the model, then coordinate the updates. That can increase the amount of data processed per step. It does not, by itself, make a model fit when the state of each full copy exceeds a device's memory. The state matters. Parameters are not the whole training footprint: gradients, optimiser state and activations also consume memory. A model-size comparison that counts only parameter bytes can therefore predict a feasible run that cannot actually start.
 
-The [ZeRO paper](https://arxiv.org/abs/1910.02054) addresses redundant model state through partitioning across workers. That provides a different route from simply keeping full copies everywhere. Its value comes from the memory and communication trade, not from a general promise that sharding removes every bottleneck.
+The [ZeRO paper](https://arxiv.org/abs/1910.02054) addresses redundant model state through partitioning across workers. Partitioning reduces repeated storage and changes what workers need to exchange.
 
-Consider a stipulated mixed-precision training layout for one billion parameters: two bytes each for working parameters and gradients, four for a master parameter copy, and four each for two optimiser moments. That is 16 billion bytes, or about 14.9 GiB, before activations, buffers and temporary workspace. Ordinary data parallelism retains that state on each worker. Ideally partitioning just the master copy and optimiser moments across four workers reduces this part of each worker's accounting to 4 + 12/4 = 7 billion bytes. It does not divide every byte of the actual peak by four. State must still be exchanged when needed, and the activations have not disappeared. The example describes an accounting layout, not the memory guarantee of a particular framework.
+Take an assumed mixed-precision training layout for one billion parameters: two bytes each for working parameters and gradients, four for a master parameter copy, and four each for two optimiser moments. That is 16 billion bytes, or about 14.9 GiB, before activations, buffers and temporary workspace. Ordinary data parallelism retains that state on each worker. Ideally partitioning just the master copy and optimiser moments across four workers reduces this part of each worker's accounting to 4 + 12/4 = 7 billion bytes. That figure covers the listed state. Activations, buffers and temporary workspace still add to the peak, and workers must exchange state when they need it.
 
 <a id="splitting-a-layer-makes-communication-more-frequent"></a>
 
@@ -43,7 +43,7 @@ The occupancy is visible in the schedule. Each number identifies a microbatch; a
 
 The twelve dots are not slow kernels. They come from the order in which work becomes available and leaves the pipeline. With m microbatches and the same four-stage assumptions, the occupied fraction is $m/(m+3)$. Sixteen microbatches would give 16/19, about 84%, but sending more pieces through this forward-only sketch does not settle the activation storage, backward schedule or batch-size consequences of real training. It reveals which loss the schedule creates before those other costs enter.
 
-The [Megatron-LM large-scale training study](https://arxiv.org/abs/2104.04473) examines combinations of data, tensor and pipeline parallelism rather than treating them as interchangeable. Its reported system is evidence that a deliberate combination can scale. It is not a guarantee that a chosen combination will scale on another topology or workload.
+The [Megatron-LM large-scale training study](https://arxiv.org/abs/2104.04473) examines combinations of data, tensor and pipeline parallelism rather than treating them as interchangeable. Its reported system shows that a deliberate combination can scale on the topology and workload its authors used.
 
 | Division of work | What each worker holds or does | Coordination introduced |
 | --- | --- | --- |
@@ -58,15 +58,15 @@ These descriptions expose why the choices can be combined. They divide different
 
 ## The constraint determines the useful division
 
-Suppose a job fails because optimiser state exhausts memory. A state-sharding approach directly addresses that constraint. Suppose instead that activations dominate at the required sequence length. The same change may leave the main problem intact; recomputation, activation handling or another division of the work might need investigation. Now suppose a fitting model spends much of each step waiting for communication. Increasing the number of workers can make the situation worse. A memory solution can become a communication problem, just as a communication-saving choice can retain more memory. These are illustrative diagnoses, not recommended configurations for a particular model.
+Suppose a job fails because optimiser state exhausts memory. A state-sharding approach directly addresses that constraint. Suppose instead that activations dominate at the required sequence length. The same change may leave the main problem intact; recomputation, activation handling or another division of the work might need investigation. Now suppose a model that fits spends much of each step waiting for communication. Increasing the number of workers can make the situation worse. A memory solution can become a communication problem, just as a communication-saving choice can retain more memory.
 
-An experiment can isolate the constraint by holding the model, data and acceptance conditions stable while changing the division. Memory, step time and the full run then reveal different consequences of that change. A successful first step makes a fitting arrangement worth investigating further, including the checkpoint and recovery costs that appear later.
+Test the suspected constraint by holding the model, data and acceptance conditions stable while changing the division. Memory, step time and the full run then reveal different consequences of that change. When an arrangement fits and its first step succeeds, it is worth investigating further, including the checkpoint and recovery costs that appear later.
 
 <a id="from-fast-steps-to-learning"></a>
 
 ## From fast steps to learning
 
-Changing batch sizes and schedules can change how training progresses. A comparison based only on step time can reward a configuration that needs more steps or reaches a different quality result. The relevant endpoint is the agreed experiment, not the fastest isolated loop. There are two legitimate measurements here. A controlled systems comparison can hold a workload fixed and measure execution. An end-to-end training comparison can ask how long each configuration takes to reach a quality condition. Neither should borrow the other's conclusion without the missing evidence.
+Changing batch sizes and schedules can change how training progresses. A comparison based only on step time can reward a configuration that needs more steps or reaches a different quality result. The relevant endpoint is the agreed experiment, not the fastest isolated loop. There are two legitimate measurements here. A controlled systems comparison can hold a workload fixed and measure execution. An end-to-end training comparison can ask how long each configuration takes to reach a quality condition. Each answers its own question, and neither should borrow the other's conclusion without the missing evidence.
 
 <a id="recovery-is-part-of-the-design"></a>
 

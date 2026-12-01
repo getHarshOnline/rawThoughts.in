@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 The cheaper GPU hour can produce the more expensive job.
 
-Imagine two offers for eight accelerators. Offer A charges 2 currency units per accelerator-hour and needs twenty hours to complete a job. Its accelerator bill is 320. Offer B charges 2.5 and completes the same job in twelve hours. Its bill is 240. These are illustrative offers, not provider measurements. Their purpose is to expose the comparison hidden by the hourly price: the buyer pays for a duration and needs a result. Device name and rate describe only part of that purchase.
+Imagine two offers for eight accelerators. Offer A charges 2 currency units per accelerator-hour and needs twenty hours to complete a job. Its accelerator bill is 320. Offer B charges 2.5 and completes the same job in twelve hours. Its bill is 240. The buyer pays for the hours it takes to get the result. The device name and hourly rate describe one part of that purchase.
 
 <a id="the-job-gives-the-price-its-meaning"></a>
 
@@ -18,9 +18,9 @@ Imagine two offers for eight accelerators. Offer A charges 2 currency units per 
 
 For a training experiment, a usable result can include the required evaluation, configuration and retained checkpoint. For an inference service, it can mean requests meeting quality and latency conditions. For a simulation campaign, it can mean a valid set of completed scenarios. GPU-hours are inputs to those results. They are not equivalent results in their own right.
 
-This is why a faster run can still be a bad comparison if it changes the experiment. Lower precision may reduce cost but alter the quality. Shorter requests can make an inference benchmark look cheap while carrying a different service from the one the buyer needs. A procurement comparison starts to become informative once it refers to equivalent useful work.
+This is why a faster run can still be a bad comparison if it changes the experiment. Lower precision may reduce cost but alter the quality. Shorter requests can make an inference benchmark look cheap while carrying a different service from the one the buyer needs. A procurement comparison means something once it compares equivalent useful work.
 
-The illustrative bills also leave out storage, transfer, supporting instances, licences and engineering effort. A week spent porting to Offer B could reverse its apparent advantage. So could a second run after Offer A loses its progress. The accelerator rate remains real in both cases; it is simply incomplete.
+The illustrative bills also leave out storage, transfer, supporting instances, licences and engineering effort. A week spent porting to Offer B could reverse its apparent advantage. A restart after Offer A loses its progress could widen the difference.
 
 Under the original assumptions, B saves 80 currency units per equivalent job. If a one-time port to B costs 400 of the same units and recurring non-accelerator costs remain equal, five jobs repay the port exactly. The sixth starts to create a net saving:
 
@@ -28,17 +28,17 @@ $$
 K_A(n)=320n,\qquad K_B(n)=400+240n,\qquad K_B(n)<K_A(n)\iff n>5.
 $$
 
-That calculation deliberately prices the engineering work in the same declared unit. A real comparison should keep the human effort visible before valuing it, and account for maintenance when the port needs repeating. For a one-off experiment, the lower accelerator bill can easily be the dearer path.
+That calculation deliberately prices the engineering work in the same currency units. A real comparison should keep the human effort visible before valuing it, and account for maintenance when the port needs repeating. For a one-off experiment, the lower accelerator bill can easily be the dearer path.
 
 <a id="certainty-can-be-purchased-and-wasted"></a>
 
 ## Certainty can be purchased and wasted
 
-A team may pay more to know that a connected allocation will be available during an experimental window. That certainty can save coordination time across engineers, data preparation and evaluation. It can also create paid idle time. If the data are not ready, the environment does not work or the experiment changes, the reserved window continues to pass. Flexible capacity transfers some of that scheduling risk back to the availability of the service.
+A team may pay more to know that a connected allocation will be available during an experimental window. That certainty can save coordination time across engineers, data preparation and evaluation. It can also create paid idle time. If the data are not ready, the environment does not work or the experiment changes, the reserved window continues to pass. Flexible capacity trades some of that scheduling risk for another: whether the service has capacity when the team is ready.
 
 The commercial vocabulary does not settle the trade. AWS distinguishes regional Reserved Instances, which do not reserve capacity, from zonal Reserved Instances, which reserve it in the specified Availability Zone.<sup><a id="fnref-note-6177732d73636f7065"></a>[1](#fn-note-6177732d73636f7065)</sup> A discounted billing commitment and a capacity guarantee are different properties.
 
-Interruptible capacity creates yet another trade. A job that resumes cheaply can use it differently from one whose useful state is expensive to reconstruct. There is no universal ordering of flexible, committed and interruptible offers independent of the workload.
+Interruptible capacity creates yet another trade. A job that resumes cheaply can use it differently from one whose useful state is expensive to reconstruct. Which of the flexible, committed and interruptible offers is the best buy depends on the workload.
 
 <a id="a-delay-can-be-costly-without-being-billed"></a>
 

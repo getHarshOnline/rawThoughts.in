@@ -54,7 +54,7 @@ That arrangement gives an integration a small job. A repository editor need not 
 
 ## A world a person can inspect
 
-The compiled structure also gives the person a way to inspect their own arrangements. PaleUniverse connects the written Source with its World, shows the full arrangement of organisations and responsibilities, and compares a current world with a proposed Change. A relation, its meaning and its evidence come from the underlying system; the spatial view makes the structure easier to explore. An accessible presentation supplies the same answers.
+The compiled structure also gives the person a way to inspect their own arrangements. PaleUniverse connects the written Source with its World, shows the full arrangement of organisations and responsibilities, and compares a current world with a proposed Change. A relation, its meaning and its evidence come from the underlying system; the spatial view makes the structure easier to explore. An accessible presentation gives the same answers as the spatial view.
 
 That is a different job from showing a task card. A card helps someone continue one responsibility. A world view helps them notice that several responsibilities depend on a role, that a service crosses an account boundary or that a proposed change leaves a result without anyone responsible for accepting it. Stable structure makes the consequences of a change visible across scales.
 
@@ -68,7 +68,7 @@ That is a different job from showing a task card. A card helps someone continue 
 
 ## Work that survives an interrupted session
 
-Suppose a provider performs an action but its reply is lost. The caller cannot safely treat silence as either success or failure. It needs a way to read back the effect, identify the original request and decide whether another action is permitted. Recording that uncertainty is part of the system's job, not an exception to hide.
+Go back to the ticket whose reply was lost. The caller cannot safely treat silence as either success or failure. It needs a way to read back the effect, identify the original request and decide whether another action is permitted. Recording that uncertainty is part of the system's job, not an exception to hide.
 
 Asking for an action, performing it, confirming what happened and accepting the result are separate steps. Pale saves its own permission decisions and unfinished commitments in a durable journal before acting on them. After an interruption, it uses that journal to recover what it may do and what it still has to settle, then checks the application's records for what happened there. Recovery can mean waiting or asking for a decision; replaying the journal is not permission to repeat the actions it records.
 
@@ -78,7 +78,7 @@ Asking for an action, performing it, confirming what happened and accepting the 
 
 Work also produces evidence about what could improve. A procedure may repeatedly miss a distinction; a different model may handle an exception better while costing more. [Comparing those changes apart and together](https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/improving-the-system-between-runs/) can distinguish the contribution of each from their interaction. The comparison asks whether a candidate actually improves the work. Once a successor is accepted and activated, new sessions can use it while existing sessions retain the conditions under which they began.
 
-Some changes reach the description itself. A workspace that records who owns a repository may still lack the relation needed to say who can accept a particular result. Adding that distinction changes which questions the world can answer. Pale can compile a revised declaration while keeping the language's meaning fixed; changing that meaning raises a different problem. Either change still needs its grounds and authorisation.
+Some changes reach the description itself. A workspace that records who owns a repository may still lack the relation needed to say who can accept a particular result. Adding that distinction changes which questions the world can answer. Pale can compile a revised declaration while keeping the language's meaning fixed; changing that meaning raises a different problem. Either change still needs a reason and approval from someone with the authority to give it.
 
 <a id="when-the-organising-architecture-changes"></a>
 

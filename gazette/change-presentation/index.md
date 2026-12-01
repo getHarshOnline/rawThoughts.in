@@ -42,7 +42,7 @@ Open **Review a note** from its collection or journey, then return to the collec
 
 <a id="choose-the-publication-s-theme-separately"></a>
 
-## Choose the publication's Theme separately
+## Choose the publication's theme separately
 
 The theme supplies the reading form; the workspace selects it for the article. [From one site to many](https://rawthoughts.in/gazette/from-one-site-to-many/#keep-the-four-jobs-clear) explains how the writing, workspace, compiler and theme share the work.
 
@@ -73,7 +73,7 @@ Gazette resolves the destination and gives those facts to the theme. Base's shar
 
 <a id="know-when-you-need-theme-development"></a>
 
-## Know when you need Theme development
+## Know when you need theme development
 
 If Gazette reports a missing `reading.html`, check which templates your package includes or update an older starter. To create a template or component, see the [theme contract](https://docs.rawthoughts.in/gazette/theme-reference) and [Tera guide](https://docs.rawthoughts.in/gazette/tera). A search box also needs a theme that supplies it, even after you [generate search data](https://rawthoughts.in/gazette/help-readers-find-the-work/).
 

@@ -14,7 +14,7 @@ In Weave’s design, a customer’s failed export stays linked to its investigat
 
 Those records are the reason Weave exists. Whoever comes next, whether a person, an agent or both, picks up the story from what was kept rather than from a long conversation. That matters most for agents, which decide far more often than people: by the time one writes, what it read has usually changed, so the story it picks up has to be the current one. A customer relationship can include several agreements and many jobs, and Weave lets people and agents return to the original request, the work they agreed to do and the decisions made along the way. Each organisation keeps its own records. Something new enters through Radar, the part of Weave that brings in an observation or a proposed direction for review; it becomes work only when someone takes responsibility for it.
 
-Weave is the part of [the products](https://rawthoughts.in/products/) that keeps the records, and it also stands on its own: alone it is a headless Jira and Salesforce, a database of the organisation's records behind a capable interface. No Weave service runs yet; the design is written and the first build, one account taken through to accepted work, is the work in front.
+Weave is the part of [the products](https://rawthoughts.in/products/) that keeps the records, and it also stands on its own: alone it is a headless alternative to Jira and Salesforce, a database of the organisation's records behind a capable interface. No Weave service runs yet; the design is written and the first build, one account taken through to accepted work, is the work in front.
 
 As in [Radio became Spotify](https://rawthoughts.in/blog/radio-became-spotify/), the need persists while the way of meeting it changes: agreeing work and seeing it through can now happen in a conversation, while Weave keeps the responsibility, result and acceptance clear for whoever returns to it next.
 
@@ -85,17 +85,17 @@ Yes. Weave keeps acceptance with the person allowed to give it, so the message n
 
 **Does Weave depend on Pale?**
 
-Weave keeps the records and stands on its own. When both are present, Weave holds the organisational records while [Pale](https://rawthoughts.in/pale/) coordinates execution and its evidence, and together they let people and agents work inside one organisation and across several, each instance kept separate.
+Weave keeps the records and stands on its own. When both are present, Weave holds the organisational records, and [Pale](https://rawthoughts.in/pale/) coordinates the work and keeps the history of what it relied on and what followed; together they let people and agents work inside one organisation and across several, each instance kept separate.
 
-**Can separate organisations work together?**
+**Can separate organisations work together in Weave?**
 
 Yes. Weave is built for work across organisations, and each keeps its own instance, records and decisions. A client can offer work and a provider can take it on, with each side deciding what to accept and what the other may see. Weave also serves teams that work without agents.
 
-**Is there an app?**
+**Is there a Weave app?**
 
-Weave has no app of its own; it meets people where they already work: it describes each card and view, and the surface a team already uses renders it: a chat room, an assistant or a browser client built on the public interfaces. A card shows the current record, says when it is stale and leaves out what the reader may not see, wherever it appears.
+Weave has no app of its own. It meets people where they already work: it describes each card and view, and the surface a team already uses renders it, whether a chat room, an assistant or a browser client built on the public interfaces. A card shows the current record, says when it is stale and leaves out what the reader may not see, wherever it appears.
 
-**Where should I start?**
+**Where should I start with Weave?**
 
 Start with [the Weave guide](https://rawthoughts.in/weave/from-request-to-accepted-work/), since Weave is for keeping a commitment clear from request to acceptance. It follows one failed export from the customer's message into two jobs, and shows who takes each one on and who accepts the result.
 

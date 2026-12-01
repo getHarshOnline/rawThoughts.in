@@ -18,11 +18,11 @@ A log saying "timeout" tells us what happened to the connection, not what happen
 
 ## An identity helps only if the provider honours it
 
-A stable request identity can let a provider recognise repeated delivery of the same request, under a contract stating what is deduplicated, for how long and in which scope. Where the outcome remains ambiguous, a read-only lookup of that original request can turn the caller's uncertainty into a useful observation. It may confirm the effect, establish that it was not applied or leave the case open for another form of reconciliation.
+A stable request identity can let a provider recognise repeated delivery of the same request, under a contract stating what is deduplicated, for how long and in which scope. When the outcome is ambiguous, a read-only lookup of that original request can turn the caller's uncertainty into a useful observation: it confirms the effect, shows it was not applied or leaves the case open for another kind of reconciliation.
 
 Suppose the caller records request `create-42` before sending it. The provider creates ticket `T-19`, but the reply is lost. Reading back `create-42` can reveal `T-19` if the provider supports that lookup. The useful next step is now to inspect that ticket, not to create `T-20`. If lookup is unavailable or inconclusive, the caller still has an unresolved request; a fresh identifier would conceal rather than settle it.
 
-Give this fictional provider a more precise contract: it retains a create request's deduplication record for twenty-four hours, within the same account, and requires the same semantic body for a repeated key. Its ticket index is eventually updated. Those stipulations produce three different recovery observations:
+Give this fictional provider a more precise contract: it retains a create request's deduplication record for twenty-four hours, within the same account, and requires the same semantic body for a repeated key. Its ticket index is eventually updated. Under those terms, the caller can come back with one of three observations:
 
 | Observation about `create-42` | What it establishes | Where that leaves the work |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Give this fictional provider a more precise contract: it retains a create reques
 
 **An expired key can allow a duplicate.** The third row is particularly easy to misread. Expiry removes a recovery guarantee; it does not undo `T-19` or prove it never existed. A retry with the same key can create a second ticket after the provider forgets the first request. Changing accounts can lose the guarantee even earlier. The recovery record therefore needs the account, original request and body, the provider's promised horizon and the observation that was actually obtained.
 
-[Pale’s](https://rawthoughts.in/pale/) effect path records the intention to dispatch before calling the provider. If the reply is lost, it keeps the outcome unresolved while the owner’s read-only check investigates what happened within its allowed scope and deadline. An inconclusive lookup leaves the case open. Evidence that the effect was not applied can support another course. A further change must stay within the owner’s existing permission or receive a new decision; changing the target or business action is not merely repairing the connection. Pale’s records for effects and reconciliation exist, but this complete path has not yet been proved against a real provider.
+[Pale’s](https://rawthoughts.in/pale/) effect path records the intention to dispatch before calling the provider. If the reply is lost, it keeps the outcome unresolved while the owner’s read-only check investigates what happened within its allowed scope and deadline. An inconclusive lookup leaves the case open. Evidence that the effect was not applied can support another course. A further change must stay within the owner’s existing permission or receive a new decision; changing the target or business action is not merely repairing the connection. Pale already keeps records for effects and reconciliation, and this complete path has yet to be proved against a real provider.
 
 <a id="recovery-is-still-work"></a>
 

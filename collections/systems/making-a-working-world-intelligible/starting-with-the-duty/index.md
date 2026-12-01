@@ -18,7 +18,7 @@ Start there: prepare a comparison of the agreed accounts for this review, show t
 
 Suppose you prepare the comparison today. If this were a one-off request, assigning it to you might be enough. A monthly review asks for more: somebody must make sure the comparison arrives each time, resolve exceptions and arrange a replacement when you are away. That continuing responsibility gives us a reason to name a role. You fill it for a time; the duty needs to survive your absence.
 
-Changing the occupant should preserve what the duty means without implying that every detail of the former person's authority transfers. Preparing the figures, resolving an accounting interpretation and authorising a payment are different acts. A handover can transfer the first while leaving the others with their existing decision-makers. One title cannot safely stand in for all three.
+When the occupant changes, the duty should keep its meaning, without implying that every detail of the former person's authority transfers. Preparing the figures, resolving an accounting interpretation and authorising a payment are different acts. A handover can transfer the first while leaving the others with their existing decision-makers. One title cannot safely stand in for all three.
 
 <a id="a-crossing-needs-a-consequence-at-each-end"></a>
 
@@ -36,7 +36,7 @@ The service also runs in a particular direction. Preparing a comparison for the 
 
 Does this duty need a new application? If the existing accounting system already owns the transactions and can reproduce the relevant period, perhaps the report needs only references and a reusable preparation procedure. Copying the ledger into a coordinating tool would create another place to reconcile without adding a new source of truth.
 
-An application becomes necessary when the duty has its own state or effects that must transact and replay. A reconciliation queue, for example, might need to remember which discrepancy was raised, what revision resolved it and which result was accepted after an interruption. That record belongs with the system responsible for it. The source ledger still owns its entries. A view can connect the two without holding either.
+An application becomes necessary when the duty has state or effects of its own that must be recorded as one complete step and replayed. A reconciliation queue, for example, might need to remember which discrepancy was raised, what revision resolved it and which result was accepted after an interruption. That record belongs with the system responsible for it. The source ledger still owns its entries. A view can connect the two without holding either.
 
 The reusable procedure says how to prepare the comparison. An agreed rule says which period or criterion applies. The application records the actual episode. Keeping these separate lets the next review reuse the method without accidentally reusing last month's facts or acceptance.
 

@@ -20,7 +20,7 @@ An AI application might confidently recommend a staffing change from that dashbo
 
 Consider a service team trying to reduce late orders. These questions sound related, but ask for different answers. "Which orders are likely to be late?" asks for a prediction under the observed conditions. "Would adding another worker reduce lateness?" asks about the effect of a change. "Would this particular late order have arrived on time if another worker had been assigned?" asks about a counterfactual for one event. The output format might be identical: a probability, a short explanation and a recommendation. That does not make the evidential requirements identical. A useful forecast may exploit a pattern that would disappear when the operation changes. An average effect need not resolve what would have happened to a particular order.
 
-The causal-inference literature formalises distinctions between observational, interventional and counterfactual questions. It also explains why identifying an effect from observations depends on the available information and assumptions about the causal structure.<sup><a id="fnref-note-686965726172636879"></a>[1](#fn-note-686965726172636879)</sup> Observational data can sometimes support an identified effect; the assumptions must do real work rather than remain implicit.
+The causal-inference literature formalises distinctions between observational, interventional and counterfactual questions. It also explains why identifying an effect from observations depends on the available information and assumptions about the causal structure.<sup><a id="fnref-note-686965726172636879"></a>[1](#fn-note-686965726172636879)</sup> Observational data can sometimes pin down, or identify, the effect of a change; the assumptions must then be stated and actually carry the argument.
 
 The staffing team needs to choose which of these questions its decision depends on, then test whether the application can answer it under the stated assumptions.
 
@@ -54,9 +54,9 @@ Imagine a read-only application given an explicit causal model of a small queuei
 
 Now imagine a bot that can add a worker to the rota through an API. It may execute a straightforward rule correctly while having no demonstrated ability to estimate the change's effect on lateness. The operation succeeded; the causal question remains unanswered.
 
-These countercases are enough to reject a shortcut: counting tool calls does not measure causal competence, and withholding write access does not imply an inability to analyse interventions. Tools can extend a system's information or computation, but their contribution must appear in the evaluated system rather than be attributed automatically to the language model alone.
+These countercases are enough to reject a shortcut: counting tool calls does not measure causal competence, and a system without write access can still analyse interventions. Tools can extend a system's information or computation, but their contribution must appear in the evaluated system rather than be attributed automatically to the language model alone.
 
-A combined application may use a language model to translate the request, a retrieved source to supply assumptions and a solver to calculate an answer. Its performance is a property of that composition under those conditions. An ablation that removes the solver answers a different question from one that tests the full workflow. Both can be useful if their objects are named.
+A combined application may use a language model to translate the request, a retrieved source to supply assumptions and a solver to calculate an answer. Its performance is a property of that composition under those conditions. Re-running the test with the solver removed (an ablation) answers a different question from testing the full workflow. Both can be useful when each names what it is testing.
 
 <a id="an-evaluation-should-survive-a-change-of-story"></a>
 

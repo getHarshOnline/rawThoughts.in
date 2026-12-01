@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 Twenty requests reach a model at once. Another twenty arrive evenly over the same period. The machine can finish the same amount of work in both cases, yet the people waiting experience very different services.
 
-That difference is where inference becomes interesting to me as an operating problem. Learned parameters and fast token generation are necessary ingredients, but the service also has an arrival pattern, a queue, live memory and people expecting a result. A steady base load can justify one capacity arrangement while unpredictable peaks justify another. Long documents, short conversational turns and overnight processing need different schedules even when they use the same model. The economics follows that larger object: what the held-ready capacity can deliver to the work arriving.
+That difference is where inference becomes interesting to me as an operating problem. Learned parameters and fast token generation are necessary ingredients, but the service also has an arrival pattern, a queue, live memory and people expecting a result. A steady base load can justify one capacity arrangement while unpredictable peaks justify another. Long documents, short conversational turns and overnight processing need different schedules even when they use the same model. The economics follows the whole service: what the capacity held ready can deliver to the work that arrives.
 
 <a id="the-same-throughput-can-feel-very-different"></a>
 
@@ -55,7 +55,7 @@ The resource model can change too. An attention cache, recurrent state and a hyb
 
 <a id="the-accepted-result-is-the-economic-denominator"></a>
 
-## The accepted result is the economic denominator
+## What does each accepted result cost?
 
 Suppose an illustrative service spends 10 currency units carrying one hundred attempted requests. Ninety meet both the quality and latency condition; ten do not. Cost per attempted request is 0.10. Cost per accepted request is about 0.111, before any correction work outside the service.
 

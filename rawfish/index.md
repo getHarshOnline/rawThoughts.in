@@ -34,7 +34,7 @@ Build a setting, follow the simulated interactions and investigate what produced
    
    ### Frame the world
    
-   Bring the decision, source text and what would change your mind. Inspect the graph, affected cohorts and their activity or influence assumptions before accepting the setting.
+   Bring the decision, source text and what would change your mind. Inspect the graph, the affected cohorts and their activity or influence assumptions before accepting the setting.
 
 2. 
    
@@ -105,25 +105,25 @@ Creator scenarios explore how posts and announcements might reach loyal follower
 
 The scenario, settings, risks and questions for field investigation. Read, Ask and Analysis help you tell what came from source material, what agents did during the run and what the report inferred. A generated persona cannot speak for a real person or population. The [findings guide](https://rawthoughts.in/rawfish/read-the-findings/) explains how to distinguish a report’s claims from their supporting evidence.
 
-**Can I use a local model?**
+**Can I use a local model with RawFish?**
 
 Choose a local model or explicitly select an external provider. Before running, read Preflight’s model-readiness result, scale, latency and available cost estimate. Choose graph memory separately; a local report model alone does not tell you where memory sends data.
 
 **How can I compare runs?**
 
-Keep the conditions aligned, change the proposal or random seed, and compare the separate runs. A saved run retains its own settings and report. The [findings guide](https://rawthoughts.in/rawfish/read-the-findings/) explains how to compare the evidence behind a difference.
+To test a change to the proposal, keep the other settings fixed and use the same sequence of random seeds. To see how results vary under one proposal, keep the proposal fixed and change the seeds. In the rebuild's design, each run keeps its settings and report. The [findings guide](https://rawthoughts.in/rawfish/read-the-findings/) shows how to compare reports from the reference prototype.
 
 **What could follow if a decision were taken?**
 
-A rehearsal tries a direction before it is taken, so that you can see what could follow if the decision were taken: a reaction you did not expect, a constraint the plan neglected, a question for the people affected. These are questions to investigate, not predictions, and a generated persona cannot speak for a real person. Comparing a direction taken with one not taken is what RawFish is designed around: it varies one thing you declare in the same simulated world and compares what follows. Today a second version of a proposal gets its own scenario and report beside the first, and the comparison is the next piece to build. The findings go back to the people deciding. [Weave can link a rehearsal to the proposal it tested](https://rawthoughts.in/weave/review-an-observation/) as evidence while the run and its report stay with RawFish, and the reviewer still decides.
+A rehearsal tries a direction before it is taken, so you can see what could follow: a reaction you did not expect, a constraint the plan neglected, a question for the people affected. These are questions to investigate, not predictions, and remember that a generated persona cannot speak for a real person. Comparing a direction taken with one not taken is what RawFish is designed around: it varies one thing you declare in the same simulated world and compares what follows. Today a second version of a proposal gets its own scenario and report beside the first, and the comparison is the next piece to build. The findings go back to the people deciding. [Weave can link a rehearsal to the proposal it tested](https://rawthoughts.in/weave/review-an-observation/) as evidence while the run and its report stay with RawFish, and the reviewer still decides.
 
 **Where can I explore the underlying questions?**
 
 [Rehearsal and evidence](https://rawthoughts.in/collections/systems/rehearsal-and-evidence/) develops the interaction mechanisms, quiet audiences and kinds of variation a simulation needs to make understandable.
 
-**Where should I start?**
+**Where should I start with RawFish?**
 
-Start with the [rehearsal guide](https://rawthoughts.in/rawfish/rehearse-a-decision/). It follows a workplace decision from proposal to findings and needs nothing installed, because the rehearsal it describes is the rebuild's design and the retained prototype covers only part of it. The prototype guides also read without its code. Only running the reference prototype needs a source checkout, and its developer walkthrough covers that.
+Start with the [rehearsal guide](https://rawthoughts.in/rawfish/rehearse-a-decision/). It follows a workplace decision from proposal to findings and needs nothing installed: it describes the rehearsal the rebuild is designed to run, and the reference prototype covers only part of it. The prototype guides also read without its code. Only running the reference prototype needs a source checkout, and its developer walkthrough covers that.
 
 **What does the reference prototype do?**
 

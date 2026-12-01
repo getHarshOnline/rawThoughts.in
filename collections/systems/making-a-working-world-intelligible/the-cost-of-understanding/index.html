@@ -14,11 +14,19 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1eee6">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1513">
   
+  
+  
+  
+    
+    
+  
   <title>The cost of understanding</title>
   
     
       
   <meta name="generator" content="Gazette">
+      
+    
       
     
       
@@ -203,6 +211,13 @@
   
   
   
+  
+  
+    
+  
+  
+  
+    
     
     
     
@@ -210,15 +225,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -226,15 +235,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -242,15 +245,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -258,15 +255,49 @@
     
     
     
-  
-    
-    
     
   
     
     
     
+    
   
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
     
     
     
@@ -286,6 +317,7 @@
   
   
   <script type="importmap">{"imports":{"@base/analytics":"https://rawthoughts.in/assets/analytics-sdk.js","@base/cinematic-film":"https://rawthoughts.in/assets/cinematic-film.js","@base/film-surface":"https://rawthoughts.in/assets/film-surface.js","@base/search":"https://rawthoughts.in/assets/search.js","@base/search-sdk":"https://rawthoughts.in/assets/search-sdk.js","@base/settings":"https://rawthoughts.in/assets/settings.js","@base/video-reveal":"https://rawthoughts.in/assets/video-reveal.js","@base/webmcp":"https://rawthoughts.in/assets/webmcp-sdk.js"}}</script>
+    
     
     
     
@@ -362,7 +394,7 @@
   
 
 
-<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"The cost of understanding\nReturning to a project can cost more than doing its next task. The relevant conversation is somewhere, a decision appears in three documents, and the implementation has moved since the explanation was written. Before acting, a person or agent has to reconstruct what belongs together and which version still matters. The next session may repeat most of that reconstruction.\nThe bet behind Pale is that some of this work can be done once, represented explicitly and reused. A declared world would name the relationships and capabilities through which work proceeds; a connected history would preserve what happened and the grounds used. The question is whether that structure makes understanding cheaper without making the answer less faithful.\nThere is a concrete starting point in the work behind this system. On 14 August 2026, one reconstruction task took about 1.63 million tokens and 69 minutes in Codex\u0027s counters: reading conversations, source files and configuration, comparing the applications involved and developing an architectural account. Those are one task\u0027s counters, not a bill, and no matched run has been scored against them. They show the scale of the reconstruction that declared structure would have to reduce.\nRepeated excavation has a shape\nImagine a hypothetical equipment purchase. A message asks for a comparison, a document contains a proposal, a later approval changes the budget and the supplier confirms only part of the delivery. Asked “what remains to be done?”, a fresh agent must discover all four sources, establish their order and understand what each event completed.\nA shorter summary could answer quickly, but it may erase the partial delivery or mistake the original proposal for the current approval. An explicit account instead connects the proposal, its approving record and the particular delivery observation. It need not include every sentence from every conversation. It needs enough structure to recover the unresolved obligation and reach the sources that establish it.\nThat is a different kind of compression from merely shortening prose. Some detail can remain in its source while a typed relationship makes it easier to find. The gain comes from not having to rediscover the relationship, not from pretending the source no longer matters.\nA publication gives another concrete case. An essay has its own argument, a product guide explains how to use the system it discusses, and a collection gives a reader a path through both. Gazette can carry declared relationships into navigation and machine-readable output. The writer still has to understand why those pieces belong together. If a product capability changes, the useful account should lead back to the claim and the explanations that depend on it.\nThat is part of the motivation for Pale: making the next investigation begin with the right connections. These publications, built with Gazette, give Pale a real task to be tested against.\nPreparation has to be repaid\nStructure is not free. Someone has to identify the real objects, resolve ambiguous relationships and maintain the account as they change. A compiler can check declared structure; it cannot magically supply all the missing facts or decisions needed to declare it.\nFor a deliberately simple cost model, let B be preparation cost, E the cost of excavating one task from raw sources, R the cost of resolving it through the structure, and M(n) the maintenance cost incurred over n tasks. Structure saves resources when:\n\n\\underbrace{B+nR+M(n)}_{\\text{structured route}} \u003c \\underbrace{nE}_{\\text{repeated excavation}},\n\\qquad n(E-R)\u003eB+M(n).\n\nAssume, for illustration, that preparation costs 3,000 units of effort, excavation costs 600 per question and structured resolution costs 100. With five questions, the structured route costs 3,500 units before maintenance, against 3,000 for excavation. With ten, it costs 4,000 against 6,000; even 800 units of maintenance would leave a saving.\nThree curves compare cumulative effort for repeated excavation and reuse, with and without maintenance.\nAdding 80 units of maintenance per question moves the break-even point from six questions to just over seven. Counting whole questions, savings begin with the seventh without maintenance and the eighth with it.\nA frequently reused relationship can repay careful preparation. A one-off question may not. A fast-changing source may consume the saving through maintenance. Different kinds of effort also need different measurements: fewer machine tokens can accompany more human work, and lower latency can require more background computation. A single cost figure should not conceal who paid it.\nThe comparison can keep those costs separate instead of inventing a common unit. Human preparation minutes, machine tokens, elapsed task time and consequential answer errors are four measurements. A structure that cuts machine consumption while requiring frequent human repair has redistributed effort; whether it is worthwhile depends on the people using it.\nDiscovery and understanding can move in opposite directions too. In the purchase example, one indexed lookup might return all four sources at once. That saves calls compared with finding each source separately, but leaves the agent to interpret the proposal, budget revision and partial delivery inside one larger result. A smaller response with the relevant relation and references might require a second lookup yet reduce the unresolved context. Count the calls, the material returned and the work needed to distinguish the events separately. None alone measures whether the agent understood what remained to be done.\nA cheaper mistake is still a mistake\nThe real comparison is stricter than this arithmetic. Both routes have to answer the same questions from appropriately available evidence. If the structured route saves effort by leaving more facts unresolved, omitting a qualification or leaking another relationship\u0027s information, it has changed the quality of the answer rather than simply lowering its cost.\nThe purchase example makes a useful test. Can both routes identify the incomplete delivery, distinguish it from the accepted comparison and recover the changed budget? Can they find the relevant originals? What happens when the supplier corrects its record, when an authority changes or when a necessary source is absent? The structure earns its place through those cases as well as the ordinary answer.\nThis also makes room for a simpler competitor. A carefully maintained index and ordinary versioned links might solve the task adequately. The compiled world should be compared with that route, not only with a deliberately chaotic folder. A sophisticated structure is interesting if the typed relationships add a measurable advantage on the difficult cases, rather than merely making the easy ones look organised.\nThe useful boundary of a compiled world\nA compiled world is fixed as one version, so a session has a definite configuration. It does not freeze the supplier\u0027s current state, prove every declaration true or prevent a source from changing. The relation between a stable configuration and moving evidence is part of the system\u0027s design. A changed premise must become visible at the point where the work relies on it.\nThis is why the bet matters beyond speed. Useful structure should reduce rediscovery and reveal contradictions: the delivery is partial, the budget moved, nobody accepted the next task. It can make the remaining uncertainty smaller and more actionable without claiming to have eliminated it.\nThe purchase is one recurring shape inside a larger world. The same person may also work across several companies, research projects and household responsibilities. Reusable structure can connect those pursuits while keeping their different relationships legible. The desired experience is being able to return anywhere in that world and continue from its present position, rather than reconstructing a new miniature world for every session.\nAn explicit representation is one way to make that understanding affordable. HENA asks a further question about intelligence whose organisation can itself emerge and evolve. If such an architecture learns a better way to organise the problem, it may reduce work that today has to be described manually. The present comparison still matters: naturalness must come from a more useful representation, with enough fidelity to reveal what it has missed.\n","content":{"attributions":[{"principal":"person:harsh","role":"author"}],"description":"A declared world can reduce repeated reconstruction, but its preparation, maintenance and errors belong in the comparison.","id":"content:pale-understanding-cost","keywords":["cost of understanding","context reconstruction","typed relationships","reusable structure","break-even point","maintenance cost"],"language":"en","lifecycle":"published","modified":"2026-11-21T09:00:00+05:30","presentation":{"theme":"theme:carrier"},"published":"2026-09-30","resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","mirrors":[],"output":"collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/index.html","public_url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"},"route":{"aliases":[],"mirrors":[],"path":"/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"},"schema_type":"Article","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"The cost of understanding"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","mirrors":[],"output":"collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/index.html","public_url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
+<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"The cost of understanding\nReturning to a project can cost more than doing its next task. The relevant conversation is somewhere, a decision appears in three documents, and the implementation has moved since the explanation was written. Before acting, a person or agent has to reconstruct what belongs together and which version still matters. The next session may repeat most of that reconstruction.\nThe bet behind Pale is that some of this work can be done once, represented explicitly and reused. A declared world would name the relationships and capabilities through which work proceeds; a connected history would preserve what happened and the grounds used. The question is whether that structure makes understanding cheaper without making the answer less faithful.\nThere is a concrete starting point in the work behind this system. On 14 August 2026, one reconstruction task took about 1.63 million tokens and 69 minutes in Codex\u0027s counters: reading conversations, source files and configuration, comparing the applications involved and developing an architectural account. Those are one task\u0027s counters, not a bill, and no matched run has been scored against them. They show the scale of the reconstruction that declared structure would have to reduce.\nRepeated excavation has a shape\nImagine a hypothetical equipment purchase. A message asks for a comparison, a document contains a proposal, a later approval changes the budget and the supplier confirms only part of the delivery. Asked “what remains to be done?”, a fresh agent must discover all four sources, establish their order and understand what each event completed.\nA shorter summary could answer quickly, but it may erase the partial delivery or mistake the original proposal for the current approval. An explicit account instead connects the proposal, its approving record and the particular delivery observation. It need not include every sentence from every conversation. It needs enough structure to recover the unresolved obligation and reach the sources that establish it.\nThat is a different kind of compression from shortening prose. Some detail can remain in its source while a typed relationship makes it easier to find. The gain comes from not having to rediscover the relationship; the source still matters.\nA publication gives another concrete case. An essay has its own argument, a product guide explains how to use the system it discusses, and a collection gives a reader a path through both. Gazette can carry declared relationships into navigation and machine-readable output. The writer still has to understand why those pieces belong together. If a product capability changes, the useful account should lead back to the claim and the explanations that depend on it.\nThat is part of the motivation for Pale: making the next investigation begin with the right connections. These publications, built with Gazette, give Pale a real task to be tested against.\nPreparation has to be repaid\nStructure is not free. Someone has to identify the real objects, resolve ambiguous relationships and maintain the account as they change. A compiler can check declared structure; it cannot magically supply all the missing facts or decisions needed to declare it.\nFor a deliberately simple cost model, let B be preparation cost, E the cost of excavating one task from raw sources, R the cost of resolving it through the structure, and M(n) the maintenance cost incurred over n tasks. Structure saves resources when:\n\n\\underbrace{B+nR+M(n)}_{\\text{structured route}} \u003c \\underbrace{nE}_{\\text{repeated excavation}},\n\\qquad n(E-R)\u003eB+M(n).\n\nAssume, for illustration, that preparation costs 3,000 units of effort, excavation costs 600 per question and structured resolution costs 100. With five questions, the structured route costs 3,500 units before maintenance, against 3,000 for excavation. With ten, it costs 4,000 against 6,000; even 800 units of maintenance would leave a saving.\nThree curves compare cumulative effort for repeated excavation and reuse, with and without maintenance.\nAdding 80 units of maintenance per question moves the break-even point from six questions to just over seven. Counting whole questions, savings begin with the seventh without maintenance and the eighth with it.\nA frequently reused relationship can repay careful preparation. A one-off question may not. A fast-changing source may consume the saving through maintenance. Different kinds of effort also need different measurements: fewer machine tokens can accompany more human work, and lower latency can require more background computation. A single cost figure should not conceal who paid it.\nThe comparison can keep those costs separate instead of inventing a common unit. Human preparation minutes, machine tokens, elapsed task time and consequential answer errors are four measurements. A structure that cuts machine consumption while requiring frequent human repair has redistributed effort; whether it is worthwhile depends on the people using it.\nDiscovery and understanding can move in opposite directions too. In the purchase example, one indexed lookup might return all four sources at once. That saves calls compared with finding each source separately, but leaves the agent to interpret the proposal, budget revision and partial delivery inside one larger result. A smaller response with the relevant relation and references might require a second lookup yet reduce the unresolved context. Count the calls, the material returned and the work needed to distinguish the events separately. None alone measures whether the agent understood what remained to be done.\nA cheaper mistake is still a mistake\nThe real comparison is stricter than this arithmetic. Both routes have to answer the same questions from appropriately available evidence. If the structured route saves effort by leaving more facts unresolved, omitting a qualification or leaking another relationship\u0027s information, it has changed the quality of the answer rather than simply lowering its cost.\nThe purchase example makes a useful test. Can both routes identify the incomplete delivery, distinguish it from the accepted comparison and recover the changed budget? Can they find the relevant originals? What happens when the supplier corrects its record, when an authority changes or when a necessary source is absent? The structure earns its place through those cases as well as the ordinary answer.\nThis also makes room for a simpler competitor. A carefully maintained index and ordinary versioned links might solve the task adequately. The compiled world should be compared with that route, not only with a deliberately chaotic folder. A sophisticated structure is interesting if the typed relationships add a measurable advantage on the difficult cases, rather than merely making the easy ones look organised.\nWhat a compiled world holds still, and what keeps moving\nA compiled world is fixed as one version, so a session has a definite configuration. Around that version the supplier\u0027s state keeps moving, a declaration can turn out wrong and a source can change. How a stable configuration meets that moving evidence is part of the system\u0027s design. A changed premise must become visible at the point where the work relies on it.\nThis is why the bet matters beyond speed. Useful structure should reduce rediscovery and reveal contradictions: the delivery is partial, the budget moved, nobody accepted the next task. It can make the remaining uncertainty smaller and more actionable without claiming to have eliminated it.\nThe purchase is one recurring shape inside a larger world. The same person may also work across several companies, research projects and household responsibilities. Reusable structure can connect those pursuits while keeping their different relationships legible. The desired experience is being able to return anywhere in that world and continue from its present position, rather than reconstructing a new miniature world for every session.\nAn explicit representation is one way to make that understanding affordable. HENA asks a further question about intelligence whose organisation can itself emerge and evolve. If such an architecture learns a better way to organise the problem, it may reduce work that today has to be described manually. The present comparison still matters: naturalness must come from a more useful representation, with enough fidelity to reveal what it has missed.\n","content":{"attributions":[{"principal":"person:harsh","role":"author"}],"description":"A declared world can reduce repeated reconstruction, but its preparation, maintenance and errors belong in the comparison.","id":"content:pale-understanding-cost","keywords":["Pale","cost of understanding","context reconstruction","typed relationships","reusable structure","break-even point","maintenance cost"],"language":"en","lifecycle":"published","modified":"2026-11-28T10:32:50+05:30","presentation":{"theme":"theme:carrier"},"published":"2026-09-30","resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","mirrors":[],"output":"collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/index.html","public_url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"},"route":{"aliases":[],"mirrors":[],"path":"/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"},"schema_type":"Article","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"The cost of understanding"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","mirrors":[],"output":"collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/index.html","public_url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
 
 
 
@@ -371,9 +403,6 @@
   
     
   
-  
-    
-    
   
   
   
@@ -401,6 +430,8 @@
   
     
   
+    
+  <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;analytics-consent.js" async fetchpriority="low"></script>
     
   
     
@@ -431,7 +462,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/#article","@type":"Article","about":[{"@id":"https://rawthoughts.in/pale/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"See which review instructions apply in a repository and what would change before you install them. Pale compiles those instructions and permissions from one workspace.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/pale","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person"},"citation":{"@id":"https://github.com/getHarshOnline/pale/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/pale","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/pale/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/pale/#entity"}},"identifier":"project:pale","name":"Pale","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/pale/","@type":"CollectionPage","identifier":"content:pale-project","name":"Pale","url":"https://rawthoughts.in/pale/"},{"@id":"https://rawthoughts.in/pale/understand-your-world/#article","identifier":"content:pale-docs","name":"Introduction to Pale","url":"https://rawthoughts.in/pale/understand-your-world/"},{"@id":"https://rawthoughts.in/pale/mentions/","@type":"CollectionPage","identifier":"content:pale-mentions","name":"Pale mentions","url":"https://rawthoughts.in/pale/mentions/"},{"@id":"https://docs.rawthoughts.in/pale/overview","@type":"WebPage","name":"Pale","url":"https://docs.rawthoughts.in/pale/overview"}]}],"author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.linkedin.com/in/getharsh/"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-21T09:00:00+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-09-30"},"description":"A declared world can reduce repeated reconstruction, but its preparation, maintenance and errors belong in the comparison.","headline":"The cost of understanding","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:pale-understanding-cost","image":[{"@type":"ImageObject","caption":"Adding 80 units of maintenance per question moves the break-even point from six questions to just over seven. Counting whole questions, savings begin with the seventh without maintenance and the eighth with it.\n","contentUrl":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/preparation-and-reuse.svg","description":"Three curves compare cumulative effort for repeated excavation and reuse, with and without maintenance."}],"inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/","@type":"CollectionPage","identifier":"journey:pale-working-world","name":"Making a working world intelligible","url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/"}],"keywords":["cost of understanding","context reconstruction","typed relationships","reusable structure","break-even point","maintenance cost"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/"},"name":"Systems","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/"},"name":"Making a working world intelligible","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"},"name":"The cost of understanding","position":3}],"numberOfItems":3}],"name":"The cost of understanding","relatedLink":["https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/architecture/","https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/records-and-context/","https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/","https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-helps/"],"url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"},"mentions":[{"@id":"https://causality.in/hena/#entity","@type":"ResearchProject","description":"A research project on how small reasoning units learn to solve a task together, the collective that the Causality programme works towards.","http://purl.org/dc/terms/isPartOf":[{"@id":"https://causality.in/#entity"},{"@id":"https://causality.in/#brand"}],"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/HENA","@type":"SoftwareSourceCode","about":{"@id":"https://causality.in/hena/#entity"},"author":{"@id":"https://getharsh.in/#person"},"citation":{"@id":"https://github.com/getHarshOnline/HENA/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/HENA","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/HENA/blob/main/LICENSE"}},"identifier":"project:hena","name":"HENA","subjectOf":[{"@id":"https://causality.in/hena/","@type":"CollectionPage","identifier":"content:causality-project-hena","name":"HENA","url":"https://causality.in/hena/"},{"@id":"https://causality.in/hena/how-units-form-a-collective/#article","identifier":"content:hena-docs","name":"How units form a collective","url":"https://causality.in/hena/how-units-form-a-collective/"},{"@id":"https://causality.in/hena/mentions/","@type":"CollectionPage","identifier":"content:hena-mentions","name":"HENA mentions","url":"https://causality.in/hena/mentions/"},{"@id":"https://github.com/getHarshOnline/HENA/blob/main/paper/HENA.tex","@type":"ScholarlyArticle","about":{"@id":"https://causality.in/hena/#entity"},"name":"HENA: Hierarchically Evolving Neural Automata","url":"https://github.com/getHarshOnline/HENA/blob/main/paper/HENA.tex"},{"@id":"https://docs.causality.in/hena/overview"}]}],"name":"The cost of understanding","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"The cost of understanding\nReturning to a project can cost more than doing its next task. The relevant conversation is somewhere, a decision appears in three documents, and the implementation has moved since the explanation was written. Before acting, a person or agent has to reconstruct what belongs together and which version still matters. The next session may repeat most of that reconstruction.\nThe bet behind Pale is that some of this work can be done once, represented explicitly and reused. A declared world would name the relationships and capabilities through which work proceeds; a connected history would preserve what happened and the grounds used. The question is whether that structure makes understanding cheaper without making the answer less faithful.\nThere is a concrete starting point in the work behind this system. On 14 August 2026, one reconstruction task took about 1.63 million tokens and 69 minutes in Codex\u0027s counters: reading conversations, source files and configuration, comparing the applications involved and developing an architectural account. Those are one task\u0027s counters, not a bill, and no matched run has been scored against them. They show the scale of the reconstruction that declared structure would have to reduce.\nRepeated excavation has a shape\nImagine a hypothetical equipment purchase. A message asks for a comparison, a document contains a proposal, a later approval changes the budget and the supplier confirms only part of the delivery. Asked “what remains to be done?”, a fresh agent must discover all four sources, establish their order and understand what each event completed.\nA shorter summary could answer quickly, but it may erase the partial delivery or mistake the original proposal for the current approval. An explicit account instead connects the proposal, its approving record and the particular delivery observation. It need not include every sentence from every conversation. It needs enough structure to recover the unresolved obligation and reach the sources that establish it.\nThat is a different kind of compression from merely shortening prose. Some detail can remain in its source while a typed relationship makes it easier to find. The gain comes from not having to rediscover the relationship, not from pretending the source no longer matters.\nA publication gives another concrete case. An essay has its own argument, a product guide explains how to use the system it discusses, and a collection gives a reader a path through both. Gazette can carry declared relationships into navigation and machine-readable output. The writer still has to understand why those pieces belong together. If a product capability changes, the useful account should lead back to the claim and the explanations that depend on it.\nThat is part of the motivation for Pale: making the next investigation begin with the right connections. These publications, built with Gazette, give Pale a real task to be tested against.\nPreparation has to be repaid\nStructure is not free. Someone has to identify the real objects, resolve ambiguous relationships and maintain the account as they change. A compiler can check declared structure; it cannot magically supply all the missing facts or decisions needed to declare it.\nFor a deliberately simple cost model, let B be preparation cost, E the cost of excavating one task from raw sources, R the cost of resolving it through the structure, and M(n) the maintenance cost incurred over n tasks. Structure saves resources when:\n\n\\underbrace{B+nR+M(n)}_{\\text{structured route}} \u003c \\underbrace{nE}_{\\text{repeated excavation}},\n\\qquad n(E-R)\u003eB+M(n).\n\nAssume, for illustration, that preparation costs 3,000 units of effort, excavation costs 600 per question and structured resolution costs 100. With five questions, the structured route costs 3,500 units before maintenance, against 3,000 for excavation. With ten, it costs 4,000 against 6,000; even 800 units of maintenance would leave a saving.\nThree curves compare cumulative effort for repeated excavation and reuse, with and without maintenance.\nAdding 80 units of maintenance per question moves the break-even point from six questions to just over seven. Counting whole questions, savings begin with the seventh without maintenance and the eighth with it.\nA frequently reused relationship can repay careful preparation. A one-off question may not. A fast-changing source may consume the saving through maintenance. Different kinds of effort also need different measurements: fewer machine tokens can accompany more human work, and lower latency can require more background computation. A single cost figure should not conceal who paid it.\nThe comparison can keep those costs separate instead of inventing a common unit. Human preparation minutes, machine tokens, elapsed task time and consequential answer errors are four measurements. A structure that cuts machine consumption while requiring frequent human repair has redistributed effort; whether it is worthwhile depends on the people using it.\nDiscovery and understanding can move in opposite directions too. In the purchase example, one indexed lookup might return all four sources at once. That saves calls compared with finding each source separately, but leaves the agent to interpret the proposal, budget revision and partial delivery inside one larger result. A smaller response with the relevant relation and references might require a second lookup yet reduce the unresolved context. Count the calls, the material returned and the work needed to distinguish the events separately. None alone measures whether the agent understood what remained to be done.\nA cheaper mistake is still a mistake\nThe real comparison is stricter than this arithmetic. Both routes have to answer the same questions from appropriately available evidence. If the structured route saves effort by leaving more facts unresolved, omitting a qualification or leaking another relationship\u0027s information, it has changed the quality of the answer rather than simply lowering its cost.\nThe purchase example makes a useful test. Can both routes identify the incomplete delivery, distinguish it from the accepted comparison and recover the changed budget? Can they find the relevant originals? What happens when the supplier corrects its record, when an authority changes or when a necessary source is absent? The structure earns its place through those cases as well as the ordinary answer.\nThis also makes room for a simpler competitor. A carefully maintained index and ordinary versioned links might solve the task adequately. The compiled world should be compared with that route, not only with a deliberately chaotic folder. A sophisticated structure is interesting if the typed relationships add a measurable advantage on the difficult cases, rather than merely making the easy ones look organised.\nThe useful boundary of a compiled world\nA compiled world is fixed as one version, so a session has a definite configuration. It does not freeze the supplier\u0027s current state, prove every declaration true or prevent a source from changing. The relation between a stable configuration and moving evidence is part of the system\u0027s design. A changed premise must become visible at the point where the work relies on it.\nThis is why the bet matters beyond speed. Useful structure should reduce rediscovery and reveal contradictions: the delivery is partial, the budget moved, nobody accepted the next task. It can make the remaining uncertainty smaller and more actionable without claiming to have eliminated it.\nThe purchase is one recurring shape inside a larger world. The same person may also work across several companies, research projects and household responsibilities. Reusable structure can connect those pursuits while keeping their different relationships legible. The desired experience is being able to return anywhere in that world and continue from its present position, rather than reconstructing a new miniature world for every session.\nAn explicit representation is one way to make that understanding affordable. HENA asks a further question about intelligence whose organisation can itself emerge and evolve. If such an architecture learns a better way to organise the problem, it may reduce work that today has to be described manually. The present comparison still matters: naturalness must come from a more useful representation, with enough fidelity to reveal what it has missed.\n","url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/#article","@type":"Article","about":[{"@id":"https://rawthoughts.in/pale/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"See which review instructions apply in a repository and what would change before you install them. Pale is open source and compiles those instructions and permissions from one workspace.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/pale","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person"},"citation":{"@id":"https://github.com/getHarshOnline/pale/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/pale","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/pale/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/pale/#entity"}},"identifier":"project:pale","name":"Pale","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/pale/","@type":"CollectionPage","identifier":"content:pale-project","name":"Pale","url":"https://rawthoughts.in/pale/"},{"@id":"https://rawthoughts.in/pale/understand-your-world/#article","identifier":"content:pale-docs","name":"Introduction to Pale","url":"https://rawthoughts.in/pale/understand-your-world/"},{"@id":"https://rawthoughts.in/pale/mentions/","@type":"CollectionPage","identifier":"content:pale-mentions","name":"Pale mentions","url":"https://rawthoughts.in/pale/mentions/"},{"@id":"https://docs.rawthoughts.in/pale/overview","@type":"WebPage","name":"Pale","url":"https://docs.rawthoughts.in/pale/overview"}]}],"author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-09-30"},"description":"A declared world can reduce repeated reconstruction, but its preparation, maintenance and errors belong in the comparison.","headline":"The cost of understanding","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:pale-understanding-cost","image":[{"@type":"ImageObject","caption":"Adding 80 units of maintenance per question moves the break-even point from six questions to just over seven. Counting whole questions, savings begin with the seventh without maintenance and the eighth with it.\n","contentUrl":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/preparation-and-reuse.svg","description":"Three curves compare cumulative effort for repeated excavation and reuse, with and without maintenance."}],"inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/","@type":"CollectionPage","identifier":"journey:pale-working-world","name":"Making a working world intelligible","url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/"}],"keywords":["Pale","cost of understanding","context reconstruction","typed relationships","reusable structure","break-even point","maintenance cost"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/"},"name":"Systems","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/"},"name":"Making a working world intelligible","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"},"name":"The cost of understanding","position":3}],"numberOfItems":3}],"name":"The cost of understanding","relatedLink":["https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/architecture/","https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/records-and-context/","https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/","https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-helps/"],"url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/"},"mentions":[{"@id":"https://causality.in/hena/#entity","@type":"ResearchProject","description":"A research project on how small reasoning units learn to solve a task together, the collective that the Causality programme works towards.","http://purl.org/dc/terms/isPartOf":[{"@id":"https://causality.in/#entity"},{"@id":"https://causality.in/#brand"}],"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/HENA","@type":"SoftwareSourceCode","about":{"@id":"https://causality.in/hena/#entity"},"author":{"@id":"https://getharsh.in/#person"},"citation":{"@id":"https://github.com/getHarshOnline/HENA/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/HENA","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/HENA/blob/main/LICENSE"}},"identifier":"project:hena","name":"HENA","subjectOf":[{"@id":"https://causality.in/hena/","@type":"CollectionPage","identifier":"content:causality-project-hena","name":"HENA","url":"https://causality.in/hena/"},{"@id":"https://causality.in/hena/how-units-form-a-collective/#article","identifier":"content:hena-docs","name":"How units form a collective","url":"https://causality.in/hena/how-units-form-a-collective/"},{"@id":"https://causality.in/hena/mentions/","@type":"CollectionPage","identifier":"content:hena-mentions","name":"HENA mentions","url":"https://causality.in/hena/mentions/"},{"@id":"https://github.com/getHarshOnline/HENA/blob/main/paper/HENA.tex","@type":"ScholarlyArticle","about":{"@id":"https://causality.in/hena/#entity"},"name":"HENA: Hierarchically Evolving Neural Automata","url":"https://github.com/getHarshOnline/HENA/blob/main/paper/HENA.tex"},{"@id":"https://docs.causality.in/hena/overview"}]}],"name":"The cost of understanding","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"The cost of understanding\nReturning to a project can cost more than doing its next task. The relevant conversation is somewhere, a decision appears in three documents, and the implementation has moved since the explanation was written. Before acting, a person or agent has to reconstruct what belongs together and which version still matters. The next session may repeat most of that reconstruction.\nThe bet behind Pale is that some of this work can be done once, represented explicitly and reused. A declared world would name the relationships and capabilities through which work proceeds; a connected history would preserve what happened and the grounds used. The question is whether that structure makes understanding cheaper without making the answer less faithful.\nThere is a concrete starting point in the work behind this system. On 14 August 2026, one reconstruction task took about 1.63 million tokens and 69 minutes in Codex\u0027s counters: reading conversations, source files and configuration, comparing the applications involved and developing an architectural account. Those are one task\u0027s counters, not a bill, and no matched run has been scored against them. They show the scale of the reconstruction that declared structure would have to reduce.\nRepeated excavation has a shape\nImagine a hypothetical equipment purchase. A message asks for a comparison, a document contains a proposal, a later approval changes the budget and the supplier confirms only part of the delivery. Asked “what remains to be done?”, a fresh agent must discover all four sources, establish their order and understand what each event completed.\nA shorter summary could answer quickly, but it may erase the partial delivery or mistake the original proposal for the current approval. An explicit account instead connects the proposal, its approving record and the particular delivery observation. It need not include every sentence from every conversation. It needs enough structure to recover the unresolved obligation and reach the sources that establish it.\nThat is a different kind of compression from shortening prose. Some detail can remain in its source while a typed relationship makes it easier to find. The gain comes from not having to rediscover the relationship; the source still matters.\nA publication gives another concrete case. An essay has its own argument, a product guide explains how to use the system it discusses, and a collection gives a reader a path through both. Gazette can carry declared relationships into navigation and machine-readable output. The writer still has to understand why those pieces belong together. If a product capability changes, the useful account should lead back to the claim and the explanations that depend on it.\nThat is part of the motivation for Pale: making the next investigation begin with the right connections. These publications, built with Gazette, give Pale a real task to be tested against.\nPreparation has to be repaid\nStructure is not free. Someone has to identify the real objects, resolve ambiguous relationships and maintain the account as they change. A compiler can check declared structure; it cannot magically supply all the missing facts or decisions needed to declare it.\nFor a deliberately simple cost model, let B be preparation cost, E the cost of excavating one task from raw sources, R the cost of resolving it through the structure, and M(n) the maintenance cost incurred over n tasks. Structure saves resources when:\n\n\\underbrace{B+nR+M(n)}_{\\text{structured route}} \u003c \\underbrace{nE}_{\\text{repeated excavation}},\n\\qquad n(E-R)\u003eB+M(n).\n\nAssume, for illustration, that preparation costs 3,000 units of effort, excavation costs 600 per question and structured resolution costs 100. With five questions, the structured route costs 3,500 units before maintenance, against 3,000 for excavation. With ten, it costs 4,000 against 6,000; even 800 units of maintenance would leave a saving.\nThree curves compare cumulative effort for repeated excavation and reuse, with and without maintenance.\nAdding 80 units of maintenance per question moves the break-even point from six questions to just over seven. Counting whole questions, savings begin with the seventh without maintenance and the eighth with it.\nA frequently reused relationship can repay careful preparation. A one-off question may not. A fast-changing source may consume the saving through maintenance. Different kinds of effort also need different measurements: fewer machine tokens can accompany more human work, and lower latency can require more background computation. A single cost figure should not conceal who paid it.\nThe comparison can keep those costs separate instead of inventing a common unit. Human preparation minutes, machine tokens, elapsed task time and consequential answer errors are four measurements. A structure that cuts machine consumption while requiring frequent human repair has redistributed effort; whether it is worthwhile depends on the people using it.\nDiscovery and understanding can move in opposite directions too. In the purchase example, one indexed lookup might return all four sources at once. That saves calls compared with finding each source separately, but leaves the agent to interpret the proposal, budget revision and partial delivery inside one larger result. A smaller response with the relevant relation and references might require a second lookup yet reduce the unresolved context. Count the calls, the material returned and the work needed to distinguish the events separately. None alone measures whether the agent understood what remained to be done.\nA cheaper mistake is still a mistake\nThe real comparison is stricter than this arithmetic. Both routes have to answer the same questions from appropriately available evidence. If the structured route saves effort by leaving more facts unresolved, omitting a qualification or leaking another relationship\u0027s information, it has changed the quality of the answer rather than simply lowering its cost.\nThe purchase example makes a useful test. Can both routes identify the incomplete delivery, distinguish it from the accepted comparison and recover the changed budget? Can they find the relevant originals? What happens when the supplier corrects its record, when an authority changes or when a necessary source is absent? The structure earns its place through those cases as well as the ordinary answer.\nThis also makes room for a simpler competitor. A carefully maintained index and ordinary versioned links might solve the task adequately. The compiled world should be compared with that route, not only with a deliberately chaotic folder. A sophisticated structure is interesting if the typed relationships add a measurable advantage on the difficult cases, rather than merely making the easy ones look organised.\nWhat a compiled world holds still, and what keeps moving\nA compiled world is fixed as one version, so a session has a definite configuration. Around that version the supplier\u0027s state keeps moving, a declaration can turn out wrong and a source can change. How a stable configuration meets that moving evidence is part of the system\u0027s design. A changed premise must become visible at the point where the work relies on it.\nThis is why the bet matters beyond speed. Useful structure should reduce rediscovery and reveal contradictions: the delivery is partial, the budget moved, nobody accepted the next task. It can make the remaining uncertainty smaller and more actionable without claiming to have eliminated it.\nThe purchase is one recurring shape inside a larger world. The same person may also work across several companies, research projects and household responsibilities. Reusable structure can connect those pursuits while keeping their different relationships legible. The desired experience is being able to return anywhere in that world and continue from its present position, rather than reconstructing a new miniature world for every session.\nAn explicit representation is one way to make that understanding affordable. HENA asks a further question about intelligence whose organisation can itself emerge and evolve. If such an architecture learns a better way to organise the problem, it may reduce work that today has to be described manually. The present comparison still matters: naturalness must come from a more useful representation, with enough fidelity to reveal what it has missed.\n","url":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -525,6 +556,8 @@
 
 
 
+
+
 >RawThoughts</a>
     
 
@@ -551,6 +584,8 @@
 
 
 
+
+
 ><span class="shell__icon shell__icon--search" aria-hidden="true"></span><kbd data-search-shortcut aria-hidden="true">⌘ K</kbd></a>
   
 
@@ -565,6 +600,7 @@
     <nav class="frame__nav" id="publication-navigation" aria-label="Primary navigation">
       <ul>
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
@@ -587,8 +623,12 @@
 
 
 
+
+
 >Home</a><p class="frame__destination-description">Software, research and consulting that follow one question: how a person, a model, an organisation or a society with limited knowledge and resources forms a workable picture of reality, acts through it, learns from what follows and keeps agency and accountability as scale and capability grow.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
@@ -611,8 +651,12 @@
 
 
 
+
+
 >Services</a><p class="frame__destination-description">Improve one business workflow through a paid audit, an agreed build and support where needed, with product judgement and hands-on engineering.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;products&#x2F;" 
@@ -635,8 +679,12 @@
 
 
 
+
+
 >Products</a><p class="frame__destination-description">Together the products form one system a person runs, with people deciding, and each part except Scope, which brings context from Pale, Weave or both, can also be used alone.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;" 
@@ -659,8 +707,12 @@
 
 
 
+
+
  aria-current="location">Thoughts</a><p class="frame__destination-description">Each collection follows one question into what decides whether a capability becomes useful work: reaching people, the work AI capacity completes, responsibility in everyday practice and the design behind the products. Single arguments are on the Blog.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;blog&#x2F;" 
@@ -683,8 +735,34 @@
 
 
 
+
+
 >Blog</a><p class="frame__destination-description">Independent arguments about workflows, useful compute, evaluation and the work around a capability.</p></li>
+        
       
+        
+        
+        <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+        
+      
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;about&#x2F;" 
@@ -707,7 +785,10 @@
 
 
 
+
+
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
+        
       
       </ul>
     </nav>
@@ -740,6 +821,11 @@
   <script>try{var h=document.currentScript.previousElementSibling,u=h&&h.querySelector(".frame__menu"),n=h&&h.querySelector(".frame__nav");if(u&&n){u.hidden=false;var c=getComputedStyle(u).display!=="none";h.setAttribute("data-navigation-mode",c?"compact":"direct");u.setAttribute("aria-expanded",String(!c));n.setAttribute("data-collapsed",String(c))}if(h){var s=h.getBoundingClientRect().height,d=document.documentElement;d.style.setProperty("--frame-header-height",s+"px");d.style.setProperty("--frame-chrome",(["fixed","sticky"].includes(getComputedStyle(h).position)?s:0)+"px")}}catch(x){}</script>
 
   <main id="main" tabindex="-1" data-structure="page" data-family="article" data-selection-scope>
+    
+    
+    
+    
+    <p hidden data-reading-cache-status>Showing a saved copy. Reload when you’re back online.</p>
     
     
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
@@ -807,6 +893,8 @@
 
 
 
+
+
 >Systems</a></li><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;systems&#x2F;making-a-working-world-intelligible&#x2F;" 
 
   
@@ -826,6 +914,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -905,7 +995,9 @@
  data-gazette-destination-theme="theme:carrier"
  
 
+
  rel="next"
+
 
 
 
@@ -932,6 +1024,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -965,6 +1059,8 @@
 
 
 
+
+
 >The structure a responsibility needs</a></li>
         
           
@@ -988,6 +1084,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1021,6 +1119,8 @@
 
 
 
+
+
 >Would you carry another control layer?</a></li>
         
         </ol>
@@ -1043,6 +1143,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1114,6 +1216,8 @@
 
 
 
+
+
 >Repeated excavation has a shape</a></li>
         
       
@@ -1131,6 +1235,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1158,11 +1264,13 @@
 
 
 
+
+
 >A cheaper mistake is still a mistake</a></li>
         
       
         
-        <li data-heading-level="2"><a href="#the-useful-boundary-of-a-compiled-world" 
+        <li data-heading-level="2"><a href="#what-a-compiled-world-holds-still-and-what-keeps-moving" 
 
 
 
@@ -1180,7 +1288,9 @@
 
 
 
->The useful boundary of a compiled world</a></li>
+
+
+>What a compiled world holds still, and what keeps moving</a></li>
         
       
       </ol>
@@ -1200,13 +1310,18 @@
 
       </div>
       
-      <div class="publication-body"><p>Returning to a project can cost more than doing its next task. The relevant conversation is somewhere, a decision appears in three documents, and the implementation has moved since the explanation was written. Before acting, a person or agent has to reconstruct what belongs together and which version still matters. The next session may repeat most of that reconstruction.</p>
+      
+
+  
+  
+
+<div class="publication-body"><p>Returning to a project can cost more than doing its next task. The relevant conversation is somewhere, a decision appears in three documents, and the implementation has moved since the explanation was written. Before acting, a person or agent has to reconstruct what belongs together and which version still matters. The next session may repeat most of that reconstruction.</p>
 <p>The bet behind <a href="https://rawthoughts.in/pale/" data-gazette-link="content:pale-understanding-cost#link-1" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:pale-project" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Pale</a> is that some of this work can be done once, represented explicitly and reused. A declared world would name the relationships and capabilities through which work proceeds; a connected history would preserve what happened and the grounds used. The question is whether that structure makes understanding cheaper without making the answer less faithful.</p>
 <p>There is a concrete starting point in the work behind this system. On 14 August 2026, one reconstruction task took about 1.63 million tokens and 69 minutes in Codex's counters: reading conversations, source files and configuration, comparing the applications involved and developing an architectural account. Those are one task's counters, not a bill, and no matched run has been scored against them. They show the scale of the reconstruction that declared structure would have to reduce.</p>
 <h2 id="repeated-excavation-has-a-shape">Repeated excavation has a shape</h2>
 <p>Imagine a hypothetical equipment purchase. A message asks for a comparison, a document contains a proposal, a later approval changes the budget and the supplier confirms only part of the delivery. Asked “what remains to be done?”, a fresh agent must discover all four sources, establish their order and understand what each event completed.</p>
 <p>A shorter summary could answer quickly, but it may erase the partial delivery or mistake the original proposal for the current approval. An explicit account instead connects the proposal, its approving record and the particular delivery observation. It need not include every sentence from every conversation. It needs enough structure to recover the unresolved obligation and reach the sources that establish it.</p>
-<p>That is a different kind of compression from merely shortening prose. Some detail can remain in its source while a typed relationship makes it easier to find. The gain comes from not having to rediscover the relationship, not from pretending the source no longer matters.</p>
+<p>That is a different kind of compression from shortening prose. Some detail can remain in its source while a typed relationship makes it easier to find. The gain comes from not having to rediscover the relationship; the source still matters.</p>
 <p>A publication gives another concrete case. An essay has its own argument, a product guide explains how to use the system it discusses, and a collection gives a reader a path through both. <a href="https://rawthoughts.in/gazette/" data-gazette-link="content:pale-understanding-cost#link-2" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-introduction" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Gazette</a> can carry declared relationships into navigation and machine-readable output. The writer still has to understand why those pieces belong together. If a product capability changes, the useful account should lead back to the claim and the explanations that depend on it.</p>
 <p>That is part of the motivation for Pale: making the next investigation begin with the right connections. These publications, built with Gazette, give Pale a real task to be tested against.</p>
 <h2 id="preparation-has-to-be-repaid">Preparation has to be repaid</h2>
@@ -1265,11 +1380,15 @@
 <p>The real comparison is stricter than this arithmetic. Both routes have to answer the same questions from appropriately available evidence. If the structured route saves effort by leaving more facts unresolved, omitting a qualification or leaking another relationship's information, it has changed the quality of the answer rather than simply lowering its cost.</p>
 <p>The purchase example makes a useful test. Can both routes identify the incomplete delivery, distinguish it from the accepted comparison and recover the changed budget? Can they find the relevant originals? What happens when the supplier corrects its record, when an authority changes or when a necessary source is absent? The structure earns its place through those cases as well as the ordinary answer.</p>
 <p>This also makes room for a simpler competitor. A carefully maintained index and ordinary versioned links might solve the task adequately. The compiled world should be compared with that route, not only with a deliberately chaotic folder. A sophisticated structure is interesting if the typed relationships add a measurable advantage on the difficult cases, rather than merely making the easy ones look organised.</p>
-<h2 id="the-useful-boundary-of-a-compiled-world">The useful boundary of a compiled world</h2>
-<p>A compiled world is fixed as one version, so a session has a definite configuration. It does not freeze the supplier's current state, prove every declaration true or prevent a source from changing. The relation between a stable configuration and moving evidence is part of the system's design. <a href="https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/" data-gazette-link="content:pale-understanding-cost#link-3" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:scope-context-change" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-relationships="related" data-gazette-destination-theme="theme:carrier">A changed premise</a> must become visible at the point where the work relies on it.</p>
+<h2 id="what-a-compiled-world-holds-still-and-what-keeps-moving">What a compiled world holds still, and what keeps moving</h2>
+<p>A compiled world is fixed as one version, so a session has a definite configuration. Around that version the supplier's state keeps moving, a declaration can turn out wrong and a source can change. How a stable configuration meets that moving evidence is part of the system's design. <a href="https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/" data-gazette-link="content:pale-understanding-cost#link-3" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:scope-context-change" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-relationships="related" data-gazette-destination-theme="theme:carrier">A changed premise</a> must become visible at the point where the work relies on it.</p>
 <p>This is why the bet matters beyond speed. Useful structure should reduce rediscovery and reveal contradictions: the delivery is partial, the budget moved, nobody accepted the next task. It can make the remaining uncertainty smaller and more actionable without claiming to have eliminated it.</p>
 <p>The purchase is one recurring shape inside a larger world. The same person may also work across several companies, research projects and household responsibilities. Reusable structure can connect those pursuits while keeping their different relationships legible. The desired experience is being able to return anywhere in that world and continue from its present position, rather than reconstructing a new miniature world for every session.</p>
 <p>An explicit representation is one way to make that understanding affordable. <a href="https://causality.in/hena/" data-gazette-link="content:pale-understanding-cost#link-4" data-gazette-destination-kind="cross-site" data-gazette-destination-content="content:causality-project-hena" data-gazette-destination-site="site:causality" data-gazette-destination-site-name="Causality" data-gazette-destination-theme="theme:lattice">HENA</a> asks a further question about intelligence whose organisation can itself emerge and evolve. If such an architecture learns a better way to organise the problem, it may reduce work that today has to be described manually. The present comparison still matters: naturalness must come from a more useful representation, with enough fidelity to reveal what it has missed.</p>
+
+  <span class="publication-depth" aria-hidden="true">
+    <span data-reading-depth="25"></span><span data-reading-depth="50"></span><span data-reading-depth="75"></span><span data-reading-depth="100"></span>
+  </span>
 </div>
 
       
@@ -1291,7 +1410,7 @@
 
 <dl class="reading-credit">
   <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" 
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
 
 
   
@@ -1311,7 +1430,9 @@
  data-gazette-destination-theme="theme:chronicle"
  
 
+
  rel="author"
+
 
 
  aria-describedby=" crossing-description"
@@ -1341,9 +1462,11 @@
 
 
 
+
+
 >Pale</a></li></ul></dd></div>
   <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-09-30">30 September 2026</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-21T09:00:00+05:30">21 November 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
 </dl>
 
 
@@ -1355,7 +1478,35 @@
 
 
 
-<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
+<details class="reading-keywords"><summary><span>Keywords</span> <span>7</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=Pale" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Pale</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=cost%20of%20understanding" 
 
@@ -1376,6 +1527,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1407,6 +1560,8 @@
 
 
 
+
+
 >context reconstruction</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=typed%20relationships" 
@@ -1428,6 +1583,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1459,6 +1616,8 @@
 
 
 
+
+
 >reusable structure</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=break-even%20point" 
@@ -1485,6 +1644,8 @@
 
 
 
+
+
 >break-even point</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=maintenance%20cost" 
@@ -1506,6 +1667,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1575,6 +1738,8 @@
 
 
 
+
+
 >Records, context and decisions</a></h3>
       <p>The source that owns a fact is different from the context used to reason about it.</p>
       
@@ -1600,6 +1765,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1635,13 +1802,15 @@
 
 
 
+
+
 >When an agent&#x27;s context changes underneath it</a></h3>
       <p>One agent changes a service decision while another drafts from the old one. Scope asks how to catch that dependency without stopping unrelated work.</p>
       
     </li>
   
     <li class="reading-card card-surface">
-      <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;systems&#x2F;making-a-working-world-intelligible&#x2F;starting-with-the-duty&#x2F;" 
+      <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;systems&#x2F;making-a-working-world-intelligible&#x2F;improving-the-system-between-runs&#x2F;" 
 
 
   
@@ -1655,7 +1824,7 @@
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:pale-duty-construction"
+ data-gazette-destination-content="content:pale-learning-comparison"
 
 
  data-gazette-destination-theme="theme:carrier"
@@ -1665,8 +1834,10 @@
 
 
 
->The structure a responsibility needs</a></h3>
-      <p>A report-preparation duty reveals when a role, service or application is actually needed.</p>
+
+
+>Improving the system between runs</a></h3>
+      <p>Procedure changes and model changes can help separately, interfere together or move errors elsewhere; a fixed comparison makes those effects visible.</p>
       
     </li>
   
@@ -1723,6 +1894,8 @@
 
 
 
+
+
 >Learn More</a>
 </div>
 </section>
@@ -1735,8 +1908,10 @@
   
 
 
+
 <span id="crossing-description" hidden>Opens another publication</span>
 <span id="external-description" hidden>Leaves this site</span>
+<span id="new-tab-description" hidden>Opens in a new tab</span>
 
 
   
@@ -1761,7 +1936,7 @@
       <figure class="media-viewer"><div class="media-viewer__viewport"></div><figcaption hidden></figcaption></figure>
     </section>
     
-    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Display settings" hidden>
+    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Settings" hidden>
       <fieldset class="shell__setting" data-setting="color-mode">
         <legend>Colour mode</legend>
         <div class="shell__setting-options">
@@ -1789,6 +1964,8 @@
 
   
 
+  
+
 
 
 
@@ -1816,6 +1993,52 @@
 
   
 
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+<fieldset class="shell__setting" data-analytics-consent aria-describedby="analytics-description"
+  data-status-off="Analytics is off."
+  data-status-loading="Turning analytics on…"
+  data-status-on="Analytics is on for this site. Choose Keep analytics off to stop."
+  data-status-failed="Analytics could not start. It remains off."
+  data-status-reload="Analytics is on for this site. Reload this page to resume measurement here." hidden>
+  <legend>Google Analytics</legend>
+  <p id="analytics-description">May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it.</p>
+  <div class="shell__setting-options">
+    <label><input type="radio" name="analytics-consent" value="allow">Allow analytics</label>
+    <label><input type="radio" name="analytics-consent" value="decline" checked>Keep analytics off</label>
+  </div>
+  <p class="shell__status" role="status" data-analytics-status>Analytics is off.</p>
+  <p class="shell__status" role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+  <button type="button" class="control control--secondary" data-analytics-reload hidden>Reload page</button>
+  <script type="application/json" data-analytics-binding>{"binding":{"contract":"publication-analytics-v1","measurement_id":"G-ZNG4MF79EH"},"consentVersion":"six-site-funnel-v3","publicPageUrl":"https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/the-cost-of-understanding/","campaigns":"youtube/social/rawthoughts-ecosystem/getharsh-channel, youtube/social/rawthoughts-ecosystem/rawthoughts-channel, youtube/social/rawthoughts-ecosystem/sleepwalker-channel, linkedin/social/rawthoughts-ecosystem/rawthoughts-page","coordinates":{"site":"site:rawthoughts","content":"content:pale-understanding-cost"}}</script>
+</fieldset>
+<div class="analytics-banner-anchor">
+<aside class="analytics-banner" data-analytics-banner aria-labelledby="analytics-banner-title" hidden>
+  <h2 id="analytics-banner-title">Optional analytics</h2>
+  <p>May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it. You can change your choice in <a href="#analytics-description" data-command-trigger="settings" aria-haspopup="dialog" hidden>Settings</a>.</p>
+  <div class="analytics-banner__choices">
+    <button class="control control--secondary" type="button" data-analytics-choice="allow">Allow analytics</button>
+    <button class="control control--secondary" type="button" data-analytics-choice="decline">Keep analytics off</button>
+  </div>
+  <p role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+</aside>
+</div>
 
 
       
@@ -1856,6 +2079,8 @@
 
 
 
+
+
   <footer class="frame__footer" aria-label="Site footer">
     <div class="frame__footer-main">
       <div class="frame__footer-profile">
@@ -1877,6 +2102,8 @@
         
           
         
+          
+        
       
         <a class="frame__brand frame__footer-brand" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
 
@@ -1886,6 +2113,8 @@
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
+
+
 
 
 
@@ -1922,6 +2151,8 @@
 
 
 
+
+
 >Gazette</a> · <a class="frame__footer-theme" href="https:&#x2F;&#x2F;github.com&#x2F;getHarshOnline&#x2F;gazette-theme-carrier" 
 
 
@@ -1933,7 +2164,9 @@
 
 
 
+
  rel=" external"
+
 
 
  aria-describedby=" external-description"
@@ -1960,13 +2193,18 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->Email</a></li>
+ class="frame__footer-icon" aria-label="Email"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Email</span></a></li>
         
         
+          
+          
           
           
           
@@ -1981,11 +2219,41 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->GitHub</a></li>
+ class="frame__footer-icon" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">GitHub</span></a></li>
+          
+          
+          
+          
+          
+          
+          <li><a href="https:&#x2F;&#x2F;linkedin.rawthoughts.in&#x2F;" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+ class="frame__footer-icon" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">LinkedIn</span></a></li>
+          
+          
           
           
           
@@ -2001,11 +2269,16 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->X</a></li>
+ class="frame__footer-icon" aria-label="X"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">X</span></a></li>
+          
+          
           
           
           
@@ -2021,11 +2294,14 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->YouTube</a></li>
+ class="frame__footer-icon" aria-label="YouTube"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">YouTube</span></a></li>
           
           
         
@@ -2079,7 +2355,31 @@
 
 
 
+
+
 >Services</a></li>
+    
+      
+      
+      <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-footer" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+      
     
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;" 
 
@@ -2096,6 +2396,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2123,9 +2425,12 @@
 
 
 
+
+
 >Terms</a></li>
     
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;sitemap.xml" 
 
 
@@ -2141,8 +2446,11 @@
 
 
 
+
+
  type="application&#x2F;xml">Sitemap</a></li>
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;llms.txt" 
 
 
@@ -2158,10 +2466,17 @@
 
 
 
- type="text&#x2F;plain">llms.txt</a></li>
+
+
+ type="text&#x2F;plain" class="frame__footer-icon" aria-label="llms.txt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+  <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">llms.txt</span></a></li>
     
     
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.xml" 
 
 
@@ -2174,11 +2489,22 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;atom+xml" rel="alternate">Atom</a></li>
+
+ type="application&#x2F;atom+xml" class="frame__footer-icon" aria-label="Atom"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">
+    <ellipse cx="8" cy="8" rx="7.25" ry="3"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(60 8 8)"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(120 8 8)"/>
+  </g>
+  <circle cx="8" cy="8" r="1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Atom</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.json" 
 
 
@@ -2191,11 +2517,17 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;feed+json" rel="alternate">JSON Feed</a></li>
+
+ type="application&#x2F;feed+json" class="frame__footer-icon" aria-label="JSON Feed"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.114 8.063V7.9c1.005-.102 1.497-.615 1.497-1.6V4.503c0-1.094.39-1.538 1.354-1.538h.273V2h-.376C3.25 2 2.49 2.759 2.49 4.352v1.524c0 1.094-.376 1.456-1.49 1.456v1.299c1.114 0 1.49.362 1.49 1.456v1.524c0 1.593.759 2.352 2.372 2.352h.376v-.964h-.273c-.964 0-1.354-.444-1.354-1.538V9.663c0-.984-.492-1.497-1.497-1.6M13.886 7.9v.163c-1.005.103-1.497.616-1.497 1.6v1.798c0 1.094-.39 1.538-1.354 1.538h-.273v.964h.376c1.613 0 2.372-.759 2.372-2.352v-1.524c0-1.094.376-1.456 1.49-1.456V7.332c-1.114 0-1.49-.362-1.49-1.456V4.352C13.51 2.759 12.75 2 11.138 2h-.376v.964h.273c.964 0 1.354.444 1.354 1.538V6.3c0 .984.492 1.497 1.497 1.6"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">JSON Feed</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;rss.xml" 
 
 
@@ -2208,10 +2540,14 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;rss+xml" rel="alternate">RSS</a></li>
+
+ type="application&#x2F;rss+xml" class="frame__footer-icon" aria-label="RSS"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+  <path d="M5.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-3-8.5a1 1 0 0 1 1-1c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1 6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1-1-1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">RSS</span></a></li>
     
     
     </ul>

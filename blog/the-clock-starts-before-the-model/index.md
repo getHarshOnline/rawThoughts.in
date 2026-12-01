@@ -16,11 +16,11 @@ Imagine an on-device voice interface that must follow a short command through ba
 
 ## Where the clock begins
 
-Suppose a hypothetical recogniser collects 320 milliseconds of audio before processing a chunk. Its computation takes 150 milliseconds. Those numbers describe different intervals. Measuring only the second makes the recogniser look faster than the experience that includes waiting for the first. Continuous processing can overlap collection and computation after the pipeline starts. That does not erase the initial wait or a final decision to hold an unstable transcript until more speech arrives. A timer starting at the beginning of a command will also include the command's duration; a timer starting at the end asks a different question.
+Suppose the recogniser collects 320 milliseconds of audio before processing a chunk. Its computation takes 150 milliseconds. Those numbers describe different intervals. Measuring only the second makes the recogniser look faster than the experience that includes waiting for the first. Continuous processing can overlap collection and computation after the pipeline starts. That does not erase the initial wait or a final decision to hold an unstable transcript until more speech arrives. A timer starting at the beginning of a command will also include the command's duration; a timer starting at the end asks a different question.
 
-These stipulated timings expose different interface questions. Time to first partial text tells us when a person begins to see recognition; time from the end of speech to a committed response tells us when they can expect the command to proceed. The design may need both. A single “latency” figure becomes useful only when the events it measures are clear.
+These two timings raise different interface questions. Time to first partial text tells us when a person begins to see recognition; time from the end of speech to a committed response tells us when they can expect the command to proceed. The design may need both. A single “latency” figure becomes useful only when the events it measures are clear.
 
-| Interval in the illustrative first chunk | Starts | Ends | Duration |
+| Interval in the first chunk | Starts | Ends | Duration |
 | --- | --- | --- | --: |
 | Audio collection | First sample | Complete chunk available | 320 ms |
 | Chunk computation | Complete chunk available | Chunk result available | 150 ms |
@@ -28,7 +28,7 @@ These stipulated timings expose different interface questions. Time to first par
 
 **Note**
 
-**This is a timing sketch, not a benchmark or the final command-response time.** In a pipeline, later collection and computation may overlap. Endpoint detection, lookahead and committing the transcript add their own intervals. They need positions on the same clock rather than disappearing into an average processing rate.
+**This sketch covers the first chunk.** In a pipeline, later collection and computation may overlap. Endpoint detection, lookahead and committing the transcript add their own intervals. They need positions on the same clock rather than disappearing into an average processing rate.
 
 <a id="a-model-file-is-only-part-of-memory"></a>
 
@@ -46,11 +46,11 @@ A cold start, a long utterance and several active streams stress different parts
 
 ## The language task has to stay the same
 
-A command can cross languages inside a sentence. A recogniser tested separately on clean English and Hindi has not thereby been tested on that switch, particularly when names and place names carry the meaning of the request.
+A command can cross languages inside a sentence. Testing a recogniser separately on clean English and Hindi does not test that switch, least of all when names and place names carry the meaning of the request.
 
-Consider “Rajesh ko call karo.” A transcript might preserve most ordinary words while getting the person's name wrong. Average word error is useful, but the contact error matters differently to the intended task. That does not justify abandoning the transcript metric. It means pairing it with the consequences the interface is supposed to handle.
+Consider “Rajesh ko call karo.” A transcript might preserve most ordinary words while getting the person's name wrong. Average word error is useful, but the contact error matters differently to the intended task. Measure transcript errors alongside the failures the interface needs to catch.
 
-Evaluation also needs consistent transcription and tokenisation rules. Apparent differences can reflect spelling or segmentation conventions rather than recognition alone. Comparing different systems on different audio cannot establish a winner for the same on-device task.
+Evaluation also needs consistent transcription and tokenisation rules. Apparent differences can reflect spelling or segmentation conventions rather than recognition alone. Comparing different systems on different audio cannot pick a winner for the same on-device task.
 
 The strongest test names its audio set, streaming policy and target device. It examines noise, switching and regional variation together, with enough detail to see which cases became worse after compression. A mean can improve while a particular group or command becomes harder to recognise.
 
@@ -58,11 +58,11 @@ The strongest test names its audio set, streaming policy and target device. It e
 
 ## One configuration has to carry the whole task
 
-Imagine one configuration meets the memory limit but loses important names, a second improves recognition but misses the response window, and a third runs quickly only on clean audio. Each result teaches something. None establishes a configuration that meets all the obligations together. An architecture proposal therefore needs a joint operating test. The report should identify the exact model, precision, compiler, device, stream and data conditions, then show latency, memory and recognition quality for that same configuration. Sustained behaviour matters when heat or accumulated state can change performance after the first successful command.
+Imagine one configuration meets the memory limit but loses important names, a second improves recognition but misses the response window, and a third runs quickly only on clean audio. Each result teaches something. None of them meets all the obligations together. An architecture proposal therefore needs a joint operating test. The report should identify the exact model, precision, compiler, device, stream and data conditions, then show latency, memory and recognition quality for that same configuration. Sustained behaviour matters when heat or accumulated state can change performance after the first successful command.
 
-Even that result would not establish safe action. A transcript is a candidate interpretation of speech. Choosing a contact, placing a call and handling ambiguity belong to the surrounding interface, with their own confirmation and failure behaviour.
+Even that result would not make the action safe. A transcript is a candidate interpretation of speech. Choosing a contact, placing a call and handling ambiguity belong to the surrounding interface, with their own confirmation and failure behaviour.
 
-Published architectures give us concrete choices to examine. [Conformer](https://arxiv.org/abs/2005.08100) combines convolution and attention to model local and wider relationships in audio. [Squeezeformer](https://arxiv.org/abs/2206.00888) revisits that design, reducing sequence-processing work and simplifying parts of the network. Those papers establish particular architecture and benchmark comparisons. Selecting either for this hypothetical interface would still require a streaming policy and a complete measurement on the intended device.
+Published architectures give us concrete choices to examine. [Conformer](https://arxiv.org/abs/2005.08100) combines convolution and attention to model local and wider relationships in audio. [Squeezeformer](https://arxiv.org/abs/2206.00888) revisits that design, reducing sequence-processing work and simplifying parts of the network. Those papers compare particular architectures on their benchmarks. Choosing either for this interface needs a streaming policy and a complete measurement on the intended device.
 
 The choice becomes clearer when the same command is carried through each design. Does a simpler encoder reduce CPU fallback enough to compensate for a recognition loss? Does keeping attention at higher precision preserve a switched-language name while exhausting the memory margin? Does a model that recognises the whole utterance well need too much future audio to answer at the intended moment? Each choice changes another part of the budget. Borrowing a small footprint from one model, an accuracy score from another and a speed figure from another chip would conceal that conflict rather than resolve it.
 

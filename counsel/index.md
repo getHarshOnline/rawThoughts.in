@@ -12,7 +12,7 @@ Counsel helps when rules establish what is allowed but cannot settle which choic
 
 ## Intelligence chosen for the work
 
-Among [the products](https://rawthoughts.in/products/), Counsel judges where rules leave a choice. It has two jobs and two callers. When an agent is about to act and Pale's rules allow several choices, Pale asks its Judgment Host which to try first; when Scope searches for context, the Memory host helps find passages by meaning, with Pale or, over Weave, without it. [Work through a recommendation](https://rawthoughts.in/counsel/frame-a-judgment/) to see what Counsel needs from Pale. [Find a maintenance procedure](https://rawthoughts.in/counsel/memory-artifacts/) to see how its separate memory service helps Scope. No host runs yet; the guide follows one recommendation through the design. Each recommendation is kept in Pale's history of the work, which Reckon later learns from. The person or system responsible for the decision still decides what to do.
+Among [the products](https://rawthoughts.in/products/), Counsel judges where rules leave a choice. It has two jobs and two callers. When an agent is about to act and Pale's rules allow several choices, Pale asks the Judgment Host which to try first; when Scope searches for context, the Memory host helps find passages by meaning, with Pale, or without it when Scope works over Weave alone. Each recommendation is kept in Pale's history of the work, which Reckon later learns from. The person or system responsible for the decision still decides what to do. No host runs yet, so the guide follows one recommendation through the design. [Work through a recommendation](https://rawthoughts.in/counsel/frame-a-judgment/) to see what Counsel needs from Pale. [Find a maintenance procedure](https://rawthoughts.in/counsel/memory-artifacts/) to see how its separate memory service helps Scope.
 
 - [Learn](https://rawthoughts.in/counsel/frame-a-judgment/ "Use-case guide and practical applications") 
 
@@ -92,6 +92,6 @@ Does a replacement do better on the same work before you rely on its answers?
 
 They are two services. The Judgment Host compares the choices Pale provides. The Memory host helps [Scope](https://rawthoughts.in/scope/) find, connect and summarise permitted records. Each has its own models, permissions and tests.
 
-**How is a model chosen?**
+**How is a model chosen for Counsel?**
 
 Start with the work and hardware the model will use. Compare answer quality, when it knows to abstain, how long it takes and how much memory it needs. [Understand a model and its improvement](https://rawthoughts.in/counsel/models-and-improvements/) explains that process. [MUON](https://causality.in/muon/) (on Causality) studies a possible adaptive successor to the local judge, while [HENA](https://causality.in/hena/) (on Causality) explores how many such units could work together. Either would still work inside Pale, which keeps governing permissions and resources.

@@ -44,10 +44,18 @@ The work changes the question. The question changes what gets built.
 
 A model’s answer becomes useful through the decisions and actions it makes possible. Understanding the customer’s day, the team’s responsibilities and the systems already in use can change the right intervention. Sometimes that calls for new software; sometimes it reveals a simpler change to what is already there.
 
-Building and inquiry keep informing one another. An operational difficulty can expose a research question; a better explanation can make a smaller, more useful product possible.
+An operational difficulty can expose a research question; a better explanation can make a smaller, more useful product possible.
 
 More capable systems change the work and the questions worth asking.
 
 RawThoughts itself is the applied work: the systems we build and the consulting we do. It carries beliefs about what AI changes in how organisations work and in the economy around them, and tests them against real problems. Two inquiries grow from those beliefs, each with its own publication, methods and questions. [Post-AGI Economics](https://post-agi-economics.org/about/) (on Post-AGI Economics) follows cheaper machine agency into the economy: what becomes scarce, who owns it and how the gains reach households. [Causality](https://causality.in/about/) (on Causality) asks what intelligence needs to represent and how its organisation can learn. Practical work gives them new problems to examine, and their ideas can change the next system we build.
 
 RawThoughts is RTEPL’s consulting and publishing brand. [Harsh Joshi](https://getharsh.in/about/) (on getHarsh) is its Principal Consultant and the author of this work.
+
+<a id="keep-up-with-rawthoughts"></a>
+
+## Keep up with RawThoughts.
+
+Notes on building useful AI and what people and agents need when work changes hands.
+
+[Sign up for RawThoughts newsletter](https://newsletter.rawthoughts.in/subscribe)

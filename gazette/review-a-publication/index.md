@@ -10,7 +10,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 Open the generated publication and follow the argument as a reader would. Are the words, figures and qualifications there? Can you reach the next part? Does the page reveal anything that should have stayed private? A successful build gives you something to review. The publisher decides whether that result is ready to release.
 
-This guide covers review and the checks after delivery. Gazette prepares the output for the publisher’s review and explicit confirmation before delivery to the configured Git destination. Set up hosting before the first public release so the host can serve the approved files. The [developer release guide](https://docs.rawthoughts.in/gazette/releasing) supplies the commands. You can keep writing and [previewing locally](https://rawthoughts.in/gazette/first-publication/) while preparing for release.
+Set up the host before release so it can serve the approved files. Gazette prepares the output for the publisher to review and confirm before delivery to the configured Git destination. The [developer release guide](https://docs.rawthoughts.in/gazette/releasing) gives the commands for that procedure, which has been exercised against local repositories. You can keep writing and [previewing locally](https://rawthoughts.in/gazette/first-publication/) while preparing for release.
 
 <a id="read-the-result-with-its-sources"></a>
 
@@ -44,11 +44,11 @@ The confirmation applies to the reviewed output, sites and destinations, and is 
 
 ## Check the destination, then the served page
 
-A successful push tells you that Git accepted a change. GitHub Pages or Mintlify may still need to build and serve it. Read back the destination, then open the public page and follow the changed reading path. Check every selected site; one working destination tells you nothing about whether another still serves an older result.
+A successful push tells you that Git accepted a change. GitHub Pages or Mintlify may still need to build and serve it. Check which commit the destination holds, then open the public page and follow the changed reading path. Do both for every selected site.
 
 Keep those observations separate. If the remote holds the expected commit but the page is old, investigate the hosting build and delivery. If the push response was lost, first establish what the remote received. Repeating the push on the assumption that nothing happened would make the uncertainty harder to resolve.
 
-The developer guide describes [reading back and settling a release](https://docs.rawthoughts.in/gazette/releasing#reading-back-and-settling), including the separate observations of the host build and served output. If those observations cannot settle what happened, stop and reconcile the recorded attempt before trying again.
+The developer guide explains [how to find out what a release actually did](https://docs.rawthoughts.in/gazette/releasing#reading-back-and-settling), and how to check the host build and the served page separately. If those checks still leave it unclear what happened, stop and reconcile the recorded attempt before trying again.
 
 <a id="continue-from-a-known-result"></a>
 

@@ -10,11 +10,11 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 A creator wants to replace a weekly long-form explainer with daily clips. Before announcing the change, they want to know what regular viewers might misunderstand and what a newcomer would need to find. RawFish's reference prototype explores how to carry that question from a scenario into a report, keeping the inputs and settings available for inspection.
 
-The prototype is an earlier implementation, separate from the [planned rebuild](https://rawthoughts.in/rawfish/rehearse-a-decision/). It is not available as a public application or hosted service. Developers with its source checkout have a [local walkthrough and configuration guide](https://docs.rawthoughts.in/rawfish/using). The account below explains the work it can represent without requiring that checkout.
+The prototype is an earlier implementation, separate from the [planned rebuild](https://rawthoughts.in/rawfish/rehearse-a-decision/). It is not available as a public application or hosted service. Developers with its source checkout have a [local walkthrough and configuration guide](https://docs.rawthoughts.in/rawfish/using). The account below follows what the prototype does, with no checkout needed.
 
 <a id="continue-through-the-six-cockpit-steps"></a>
 
-## Continue through the six cockpit steps
+## Follow an announcement through the six cockpit steps
 
 Consider this fictional announcement:
 
@@ -43,7 +43,7 @@ The cockpit gives that work six places:
 | Simulate | Execution of the configured rehearsal | Records a deterministic completion marker for Creator; it does not run an agent conversation |
 | Findings | The report, questions about it and supporting records | Makes a separate model call to generate a report, with Read, Ask and Analysis views |
 
-Build's graph describes the run and its configured groups. It is not a world or influence network inferred from the announcement. The initial Creator cohorts, **Long-time fans**, **Gen-Z skeptics** and **Casual viewers**, are authored archetypes rather than measured audience groups. Their names invite different questions about the clips, archive and future explainers; they do not establish how actual viewers divide into groups.
+Build's graph describes the run and its configured groups. It is not a world or influence network inferred from the announcement. The initial Creator cohorts, **Long-time fans**, **Gen-Z skeptics** and **Casual viewers**, are authored archetypes rather than measured audience groups. Their names invite different questions about the clips, archive and future explainers.
 
 The prototype also has Internal policy and Public policy lanes, with different scenario fields, report questions and a different runner. Creator's completion behaviour does not describe those runners. The [planned workflow](https://rawthoughts.in/rawfish/rehearse-a-decision/#choose-the-decision-context) explains the distinct decisions each lane is intended to serve.
 
@@ -57,9 +57,9 @@ Suppose the creator changes the Long-time fans' **Sentiment bias** from `0` to `
 
 **A saved setting is not an executed experiment.** Creator saves the changed setting in configuration and completion metadata, but its report prompt does not use that setting. Changing the sentiment value is therefore not a test of audience sentiment.
 
-Reseeding records the old and new settings in lineage and prepares the same run. It does not create a second executable run or report. Separate variant runs belong to the rebuild design. That difference matters when comparing results: an account of what changed in configuration cannot substitute for two executions under those conditions.
+Changing the random seeds records the old and new settings in the run’s history and prepares that same run again. The rebuild is designed to keep a separate run for the new settings. In the prototype, the history lets you compare the settings; comparing results takes two separate runs and reports.
 
-The scenario itself needs equal care. The prototype accepts pasted text; its other source markers do not connect an upload, cache, feed or graph import. An unsaved draft stays in page memory, whereas a saved run has an identifier and backend state. Keeping an address is not the same as preserving an unsaved draft or giving another person access to a saved one.
+The scenario itself needs equal care. The prototype accepts pasted text; its other source markers, for an upload, cache, feed or graph import, are not connected. An unsaved draft stays in page memory, whereas a saved run has an identifier and backend state. Keeping an address is not the same as preserving an unsaved draft or giving another person access to a saved one.
 
 <a id="read-what-the-run-actually-supports"></a>
 
@@ -77,13 +77,13 @@ The announcement says that new explainers will stop. A report may propose that l
 
 ## Compare settings before comparing reactions
 
-The prototype's Analysis view compares the latest settings with their parent snapshot. Its **present**, **missing** and **corrupted** categories describe settings subjects. They can expose a lost or changed input; they do not establish that two valid reports were compared.
+The prototype's Analysis view compares the latest settings with their parent snapshot. Its **present**, **missing** and **corrupted** categories describe those two sets of settings. They can show a lost or changed input; they say nothing about whether two valid reports were compared.
 
 A different announcement asks a different question. Replace “new explainers stop” with “one new long-form explainer will remain each month; daily clips replace the other weekly editions.” In the prototype, this requires a separate scenario and report, with the provider, cohorts and other settings kept aligned. The original draft, stress question and both run identifiers give the comparison a basis.
 
 Read the reports side by side. Does the monthly explanation change the proposed concern about abandonment? Does ambiguity about the archive remain? This is a manual comparison of separate scenarios, not an automatic paired experiment. Wording can vary between model calls, and a missing or invalid report leaves the comparison incomplete. Neither result estimates how many real viewers share a concern.
 
-The useful next step is a question the creator can take to viewers, or a clearer announcement they can try. RawFish's [planned rebuild](https://rawthoughts.in/rawfish/rehearse-a-decision/) would connect simulated events to findings and preserve separate variants. The reference prototype helps expose why those connections matter before a polished report makes them easy to overlook.
+The useful next step is a question the creator can take to viewers, or a clearer announcement they can try. RawFish's [rebuild](https://rawthoughts.in/rawfish/rehearse-a-decision/) is designed to connect simulated events to findings and keep separate variants. The reference prototype shows why those connections matter, before a polished report makes them easy to overlook.
 
 
 Reading path: [RawFish](https://rawthoughts.in/rawfish/) > [Understand the reference prototype](https://rawthoughts.in/rawfish/use-the-local-prototype/)

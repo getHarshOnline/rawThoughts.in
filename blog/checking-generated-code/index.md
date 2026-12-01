@@ -20,7 +20,7 @@ The missing property is preservation of the values being sorted. No dishonest ch
 
 Adding set equality is not enough either. The outputs `[-1, 3, 3]` and `[-1, -1, 3]` have the same set of values and the same length, but different multiplicities. The contract needs to preserve the count of each value, as well as establish order. Whether the input may be modified also needs an answer: returning a new list and sorting the caller's list in place are different promises.
 
-The gap fits in a few lines of Python. This example checks the output of a function intended to return a new list of integers; it does not execute an unknown generated program.
+The gap fits in a few lines of Python. This example checks the output of a function intended to return a new list of integers, without running any generated program.
 
 ```python
 from collections import Counter
@@ -46,7 +46,7 @@ The first assertion succeeds for the wrong reason: nothing in that check connect
 
 **What this check leaves open.** It does not check that the caller's list stayed unchanged or that a fresh list was allocated; those promises need observations of the call itself. Nor is it a termination argument or a proof about every execution of the function that produced it.
 
-The constructed example exposes a requirement problem before it becomes a tool choice. [Dafny's official guide](https://dafny.org/dafny/OnlineTutorial/guide) develops the same distinction through preconditions and postconditions: a nonnegative result alone does not sufficiently specify an absolute-value function. Verification establishes the written conditions, so those conditions have to capture the computation the caller actually needs.
+The constructed example shows a problem in the requirement before any tool is chosen. [Dafny's official guide](https://dafny.org/dafny/OnlineTutorial/guide) develops the same distinction through preconditions and postconditions: a nonnegative result alone does not sufficiently specify an absolute-value function. Verification establishes the written conditions, so those conditions have to capture the computation the caller actually needs.
 
 <a id="five-greens-with-different-meanings"></a>
 
@@ -74,7 +74,7 @@ The generator can help propose a specification. It can suggest an invariant, fin
 
 For the sorting example, fixing a failure by replacing "preserve every value's multiplicity" with "preserve the length" would change the problem. So would adding a precondition that the input contains only zeros, or weakening the allowed input to already sorted lists without the caller's agreement. A successful result after either change says nothing about the original request.
 
-Keeping the reviewed contract and the range of inputs it must handle outside the candidate's writable area preserves the question through repair. A repair attempt changes the candidate; a proposed contract change returns to requirement review and starts a different evaluation if accepted. Generated annotations can supply useful invariants, but unchecked assumptions or exemptions would remove the very property an independent judge is supposed to assess.
+When the reviewed contract and the range of inputs it must handle sit where the generator cannot change them, the question survives every repair. A repair attempt changes the candidate; a proposed contract change returns to requirement review and starts a different evaluation if accepted. Generated annotations can supply useful invariants, but unchecked assumptions or exemptions would remove the very property an independent judge is supposed to assess.
 
 The independent judge need not be a single magical oracle. It can combine a type checker, executable reference behaviour, property tests, a solver and human review. What matters is which claim each component decides, which assumptions it relies on and who can alter its inputs. Another model is useful for criticism, but agreement between generators does not become a proof simply because the critics have different names.
 
@@ -88,7 +88,7 @@ Mathematical integers and fixed-width machine integers obey different arithmetic
 
 Likewise, proving a return-value property does not automatically establish termination, a memory bound, an acceptable runtime or harmless behaviour in surrounding code. A precondition may rule out inputs that a real caller still supplies. An external library or unchecked escape hatch may sit outside the verified fragment. Those boundaries are part of the result, not footnotes to remove after the badge turns green.
 
-A small, explicitly supported fragment makes this approach testable. Its semantics can be stated, its failures inspected and its checks compared with ordinary development without executing unknown generated artifacts in an uncontrolled environment. Extending that fragment then becomes a concrete question about which new constructs the contract and checking system can faithfully handle.
+A small fragment of the language, one the checker explicitly supports, makes this approach testable. Its semantics can be stated, its failures inspected and its checks compared with ordinary development without executing unknown generated artifacts in an uncontrolled environment. Extending that fragment then becomes a concrete question about which new constructs the contract and checking system can faithfully handle.
 
 <a id="a-rejected-candidate-is-information"></a>
 

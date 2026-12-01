@@ -14,11 +14,19 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1eee6">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1513">
   
+  
+  
+  
+    
+    
+  
   <title>Search, feeds and discovery</title>
   
     
       
   <meta name="generator" content="Gazette">
+      
+    
       
     
       
@@ -197,6 +205,13 @@
   
   
   
+  
+  
+    
+  
+  
+  
+    
     
     
     
@@ -204,15 +219,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -220,15 +229,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -236,15 +239,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -252,15 +249,49 @@
     
     
     
-  
-    
-    
     
   
     
     
     
+    
   
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
     
     
     
@@ -280,6 +311,7 @@
   
   
   <script type="importmap">{"imports":{"@base/analytics":"https://rawthoughts.in/assets/analytics-sdk.js","@base/cinematic-film":"https://rawthoughts.in/assets/cinematic-film.js","@base/film-surface":"https://rawthoughts.in/assets/film-surface.js","@base/search":"https://rawthoughts.in/assets/search.js","@base/search-sdk":"https://rawthoughts.in/assets/search-sdk.js","@base/settings":"https://rawthoughts.in/assets/settings.js","@base/video-reveal":"https://rawthoughts.in/assets/video-reveal.js","@base/webmcp":"https://rawthoughts.in/assets/webmcp-sdk.js"}}</script>
+    
     
     
     
@@ -356,7 +388,7 @@
   
 
 
-<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"Search, feeds and discovery\nAn article reached through search should make the same claim as the page a reader opens. Gazette derives the page, search record and structured data from the same title, description and relationships, so you can correct the writing in one place. Each output still has its own selection: a feed of published articles can omit a draft that appears in your local preview.\nAdd a sitemap, search data and structured data to Field Notes, then check them against the article a reader sees. You can also add a feed for new articles. The starter theme has no search box. This guide builds the data a search interface would use.\nChoose the outputs\nIn gazette.toml, find the [[brands.publications]] block for site:field-notes. Add this table before the next brand or publication. If machine already exists for that site, add the entries to that table.\n[brands.publications.machine]\nsitemap = true\njson_ld = true\nsearch = { language = \u0027lexical\u0027, fields = [\u0027title\u0027, \u0027description\u0027, \u0027body\u0027, \u0027keywords\u0027] }\nmarkdown_alternates = { enabled = true, directory_page = \u0027index.md\u0027, file_page = \u0027append-md\u0027, media_type = \u0027text/markdown\u0027, discovery_rel = \u0027alternate\u0027 }\nllms = { enabled = true, coverage = \u0027all-pages\u0027, description_from = \u0027content:field-notes\u0027, representation = \u0027markdown-alternate\u0027, include_human_link = true }\n\nOutput\tWhat a reader or tool receives\t\nsitemap.xml\tThe publication\u0027s canonical page addresses\t\nsearch.json\tPage records and the text fields enabled for search\t\nsite.jsonld\tStructured descriptions of the pages and their declared relationships\t\nMarkdown counterparts\tA Markdown representation beside each canonical page\t\nllms.txt\tA reading guide linking to those Markdown counterparts and, here, their HTML pages\t\ndescription_from uses the collection\u0027s description to introduce llms.txt. all-pages lists all eligible pages from the build. Give each included article a description a reader can use.\nThe lexical search profile indexes the listed fields without reducing words to English stems. Use english if you want English stemming. Choose the profile yourself. Neither detects the language.\nInspect the result in your preview\nStop the preview with Ctrl+D and restart it to load gazette.toml. If your current request includes the workbook, keep --listen site:workbook=127.0.0.1:0 as well. Keep the math request if you enabled it.\ncat \"$GAZETTE_REQUEST\" - | \"$GAZETTE\" preview-sites \\\n  --local --allow-listeners --local-urls --watch \\\n  --listen site:field-notes=127.0.0.1:0\n\nUse the new Field Notes URL from the ready event.\nOpen /search.json and /llms.txt. Find the collection and both notes. For the first note\u0027s Markdown, open /keep-the-context/index.md or append index.md to its current journey address.\nOpen /sitemap.xml and follow one page address. --local-urls makes it open this preview. A regular build uses the configured public address. Replace https://field-notes.example/ before publishing your own site.\nOpen /site.jsonld for the site-wide data. In the first article\u0027s page source, find application/ld+json. It should describe the same article and title. The starter embeds this data when you enable json_ld.\nEdit the first note\u0027s description in content/keep-the-context/index.md. Save and refresh search.json after the rebuild. The entry should show the new description. An edit to the article body also changes its search text and Markdown counterpart.\nKeep one main heading for the article and make it agree with the declared title. Use second- and third-level headings to develop the argument. The title supplies the article’s name and headline in structured data; the description supplies its description. Author, publisher and dates come from their own declarations. A heading cannot supply a missing author or publication date. Inspect these fields beside the rendered page so a machine receives the same claim a person reads.\nWarning\nDiscovery settings do not make a page private. The local files include drafts. Check what your public build includes. Hiding a page from discovery leaves it accessible by URL if you still publish it.\nAdd a feed when there are updates to follow\nAdd a JSON Feed for dated, published articles. Put these tables in the Field Notes publication block before the next brand or publication:\n[brands.publications.machine.feeds]\nidentity_base = \u0027https://field-notes.example/\u0027\nselection = { kind = \u0027articles\u0027, residence = \u0027all\u0027, lifecycle = [\u0027published\u0027], require_published_date = true }\nomit_when_empty = true\n\n[[brands.publications.machine.feeds.channels]]\nid = \u0027feed:notes\u0027\nchannel = \u0027content:field-notes\u0027\npath = \u0027/updates.json\u0027\nformat = \u0027json\u0027\n\nRestart the preview. /updates.json stays absent while the starter\u0027s articles are undated drafts because omit_when_empty is on. To add an eligible article, set lifecycle to published and put its publication date inside [content]. For example, published = \u00272026-11-09\u0027 means November 9, 2026. Save and wait for the rebuild, then open /updates.json and check for that article. This change only affects the local build.\nUse a domain you control for identity_base and keep it stable. See the feed format requirements for Atom, RSS and JSON Feed. Atom needs named authors and modification timestamps. If you know only a calendar date, leave the time unspecified rather than using midnight as a guess.\nCheck the reading experience as well as the files\nOpen an article directly and check that its title, description and opening explain what the reader found. Use keywords that describe the work. Search and answer systems decide for themselves what to index, rank and cite.\nTry a missing page such as /a-note-that-does-not-exist/ in the local preview. Gazette returns a 404 recovery page with a link home when the Home page was built, and a Search link when that page was built. Field Notes has no Search page. This lets you check the local recovery experience; the eventual host needs its own missing-page handling.\nA theme can compose the publication’s home-page sharing card from its landing visual and H1, using an existing image or a frame from its film. Base includes the generated image in the page’s initial sharing metadata. Follow the theme recipe and local renderer setup; capture must be explicitly enabled when building.\nAn existing PNG or JPEG selected through identity_assets.link_preview takes precedence over generation. Keep that resource selected for the site. The generated recipe covers the publication’s home, not every article. The Field Notes starter has no sharing-card recipe; use a theme that supplies one, or configure an existing preview image with a theme that presents it.\nBefore publishing, set the publisher’s crawler policy and inspect the generated robots.txt alongside the public sitemap and included pages. The deployment guide explains workspace defaults and per-site overrides. Crawler rules request how bots use the site; they do not make a page private. Follow Review and export a publication to check what the build actually contains before handing it to the publisher.\nIf you are adding a search interface, see the search record format. For a theme integration, see discovery files and embed page JSON-LD.\n","content":{"attributions":[{"principal":"organization:rtepl","role":"rights-holder"}],"description":"Generate search data, feeds, structured data and machine-readable pages from your writing.","documentation":true,"id":"content:gazette-discovery","keywords":["site search data","structured data","sitemaps","Markdown alternates","llms.txt","publication feeds"],"language":"en","lifecycle":"published","presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","mirrors":[],"output":"gazette/help-readers-find-the-work/index.html","public_url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","url":"https://rawthoughts.in/gazette/help-readers-find-the-work/"},"route":{"aliases":[],"mirrors":[],"path":"/gazette/help-readers-find-the-work/"},"schema_type":"TechArticle","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"Search, feeds and discovery"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","mirrors":[],"output":"gazette/help-readers-find-the-work/index.html","public_url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","url":"https://rawthoughts.in/gazette/help-readers-find-the-work/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
+<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"Search, feeds and discovery\nAn article reached through search should make the same claim as the page a reader opens. Gazette derives the page, search record and structured data from the same title, description and relationships, so you can correct the writing in one place. Each output still has its own selection: a feed of published articles can omit a draft that appears in your local preview.\nAdd a sitemap, search data and structured data to Field Notes, then check them against the article a reader sees. You can also add a feed for new articles. The starter theme has no search box. This guide builds the data a search interface would use.\nChoose the outputs\nIn gazette.toml, find the [[brands.publications]] block for site:field-notes. Add this table before the next brand or publication. If machine already exists for that site, add the entries to that table.\n[brands.publications.machine]\nsitemap = true\njson_ld = true\nsearch = { language = \u0027lexical\u0027, fields = [\u0027title\u0027, \u0027description\u0027, \u0027body\u0027, \u0027keywords\u0027] }\nmarkdown_alternates = { enabled = true, directory_page = \u0027index.md\u0027, file_page = \u0027append-md\u0027, media_type = \u0027text/markdown\u0027, discovery_rel = \u0027alternate\u0027 }\nllms = { enabled = true, coverage = \u0027all-pages\u0027, description_from = \u0027content:field-notes\u0027, representation = \u0027markdown-alternate\u0027, include_human_link = true }\n\nOutput\tWhat a reader or tool receives\t\nsitemap.xml\tThe publication\u0027s canonical page addresses\t\nsearch.json\tPage records and the text fields enabled for search\t\nsite.jsonld\tStructured descriptions of the pages and their declared relationships\t\nMarkdown counterparts\tA Markdown representation beside each canonical page\t\nllms.txt\tA reading guide linking to those Markdown counterparts and, here, their HTML pages\t\ndescription_from uses the collection\u0027s description to introduce llms.txt. all-pages lists all eligible pages from the build. Give each included article a description a reader can use.\nThe lexical search profile indexes the listed fields without reducing words to English stems. Use english if you want English stemming. Neither profile detects the language, so choose one yourself.\nInspect the result in your preview\nStop the preview with Ctrl+D and restart it to load gazette.toml. If your current request includes the workbook, keep --listen site:workbook=127.0.0.1:0 as well. Keep the math request if you enabled it.\ncat \"$GAZETTE_REQUEST\" - | \"$GAZETTE\" preview-sites \\\n  --local --allow-listeners --local-urls --watch \\\n  --listen site:field-notes=127.0.0.1:0\n\nUse the new Field Notes URL from the ready event.\nOpen /search.json and /llms.txt. Find the collection and both notes. For the first note\u0027s Markdown, open /keep-the-context/index.md or append index.md to its current journey address.\nOpen /sitemap.xml and follow one page address. --local-urls makes it open this preview. A regular build uses the configured public address. Replace https://field-notes.example/ before publishing your own site.\nOpen /site.jsonld for the site-wide data. In the first article\u0027s page source, find application/ld+json. It should describe the same article and title. The starter embeds this data when you enable json_ld.\nEdit the first note\u0027s description in content/keep-the-context/index.md. Save and refresh search.json after the rebuild. The entry should show the new description. An edit to the article body also changes its search text and Markdown counterpart.\nKeep one main heading for the article and make it agree with the declared title. Use second- and third-level headings to develop the argument. The title supplies the article’s name and headline in structured data; the description supplies its description. Author, publisher and dates come from their own declarations. A heading cannot supply a missing author or publication date. Inspect these fields beside the rendered page so a machine receives the same claim a person reads.\nWarning\nDiscovery settings do not make a page private. The local files include drafts. Check what your public build includes. Hiding a page from discovery leaves it accessible by URL if you still publish it.\nAdd a feed when there are updates to follow\nAdd a JSON Feed for dated, published articles. Put these tables in the Field Notes publication block before the next brand or publication:\n[brands.publications.machine.feeds]\nidentity_base = \u0027https://field-notes.example/\u0027\nselection = { kind = \u0027articles\u0027, residence = \u0027all\u0027, lifecycle = [\u0027published\u0027], require_published_date = true }\nomit_when_empty = true\n\n[[brands.publications.machine.feeds.channels]]\nid = \u0027feed:notes\u0027\nchannel = \u0027content:field-notes\u0027\npath = \u0027/updates.json\u0027\nformat = \u0027json\u0027\n\nRestart the preview. /updates.json stays absent while the starter\u0027s articles are undated drafts because omit_when_empty is on. To add an eligible article, set lifecycle to published and put its publication date inside [content]. For example, published = \u00272026-11-09\u0027 means November 9, 2026. Save and wait for the rebuild, then open /updates.json and check for that article. This change only affects the local build.\nUse a domain you control for identity_base and keep it stable. See the feed format requirements for Atom, RSS and JSON Feed. Atom needs named authors and modification timestamps. If you know only a calendar date, leave the time unspecified rather than using midnight as a guess.\nCheck the reading experience as well as the files\nOpen an article directly and check that its title, description and opening explain what the reader found. Use keywords that describe the work. Search and answer systems decide for themselves what to index, rank and cite.\nTry a missing page such as /a-note-that-does-not-exist/ in the local preview. Gazette returns a 404 recovery page with a link home when the Home page was built, and a Search link when that page was built. Field Notes has no Search page. This lets you check the local recovery experience; the eventual host needs its own missing-page handling.\nA theme can build the publication’s sharing card, the picture that appears when someone shares its home page. It makes the card from the home page’s landing visual and H1, using an existing image or a frame from the publication’s film. Base, Gazette\u0027s shared theme, includes the generated image in the page’s initial sharing metadata. Follow the theme recipe and local renderer setup; capture must be explicitly enabled when building.\nAn existing PNG or JPEG selected through identity_assets.link_preview takes precedence over generation. Keep that resource selected for the site. The generated recipe covers the publication’s home, not every article. The Field Notes starter has no sharing-card recipe; use a theme that supplies one, or configure an existing preview image with a theme that presents it.\nBefore publishing, set the publisher’s crawler policy and inspect the generated robots.txt alongside the public sitemap and included pages. The deployment guide explains workspace defaults and per-site overrides. Crawler rules request how bots use the site; they do not make a page private. Follow Review and export a publication to check what the build actually contains before handing it to the publisher.\nIf you are adding a search interface, see the search record format. For a theme integration, see discovery files and embed page JSON-LD.\n","content":{"attributions":[{"principal":"organization:rtepl","role":"rights-holder"}],"description":"Generate search data, feeds, structured data and machine-readable pages from your writing.","documentation":true,"id":"content:gazette-discovery","keywords":["Gazette","site search data","structured data","sitemaps","Markdown alternates","llms.txt","publication feeds"],"language":"en","lifecycle":"published","presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","mirrors":[],"output":"gazette/help-readers-find-the-work/index.html","public_url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","url":"https://rawthoughts.in/gazette/help-readers-find-the-work/"},"route":{"aliases":[],"mirrors":[],"path":"/gazette/help-readers-find-the-work/"},"schema_type":"TechArticle","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"Search, feeds and discovery"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","mirrors":[],"output":"gazette/help-readers-find-the-work/index.html","public_url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","url":"https://rawthoughts.in/gazette/help-readers-find-the-work/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
 
 
 
@@ -365,9 +397,6 @@
   
     
   
-  
-    
-    
   
   
   
@@ -396,6 +425,8 @@
     
   
     
+  <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;analytics-consent.js" async fetchpriority="low"></script>
+    
   
     
   <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;enquiry-context.js" async fetchpriority="low"></script>
@@ -419,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/gazette/help-readers-find-the-work/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/gazette/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette builds connected publications from the writing and sources you choose.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/gazette","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.linkedin.com/in/getharsh/"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/gazette","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/gazette/#entity"}},"identifier":"project:gazette","name":"Gazette","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"},{"@id":"https://rawthoughts.in/gazette/first-publication/#article","identifier":"content:gazette-docs","name":"Your first publication","url":"https://rawthoughts.in/gazette/first-publication/"},{"@id":"https://rawthoughts.in/gazette/mentions/","@type":"CollectionPage","identifier":"content:gazette-mentions","name":"Gazette mentions","url":"https://rawthoughts.in/gazette/mentions/"},{"@id":"https://docs.rawthoughts.in/gazette/overview","@type":"WebPage","name":"Gazette developer guide","url":"https://docs.rawthoughts.in/gazette/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Generate search data, feeds, structured data and machine-readable pages from your writing.","headline":"Search, feeds and discovery","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:gazette-discovery","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"}],"keywords":["site search data","structured data","sitemaps","Markdown alternates","llms.txt","publication feeds"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/gazette/help-readers-find-the-work/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/"},"name":"Gazette","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/help-readers-find-the-work/"},"name":"Search, feeds and discovery","position":2}],"numberOfItems":2}],"name":"Search, feeds and discovery","url":"https://rawthoughts.in/gazette/help-readers-find-the-work/"},"name":"Search, feeds and discovery","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Search, feeds and discovery\nAn article reached through search should make the same claim as the page a reader opens. Gazette derives the page, search record and structured data from the same title, description and relationships, so you can correct the writing in one place. Each output still has its own selection: a feed of published articles can omit a draft that appears in your local preview.\nAdd a sitemap, search data and structured data to Field Notes, then check them against the article a reader sees. You can also add a feed for new articles. The starter theme has no search box. This guide builds the data a search interface would use.\nChoose the outputs\nIn gazette.toml, find the [[brands.publications]] block for site:field-notes. Add this table before the next brand or publication. If machine already exists for that site, add the entries to that table.\n[brands.publications.machine]\nsitemap = true\njson_ld = true\nsearch = { language = \u0027lexical\u0027, fields = [\u0027title\u0027, \u0027description\u0027, \u0027body\u0027, \u0027keywords\u0027] }\nmarkdown_alternates = { enabled = true, directory_page = \u0027index.md\u0027, file_page = \u0027append-md\u0027, media_type = \u0027text/markdown\u0027, discovery_rel = \u0027alternate\u0027 }\nllms = { enabled = true, coverage = \u0027all-pages\u0027, description_from = \u0027content:field-notes\u0027, representation = \u0027markdown-alternate\u0027, include_human_link = true }\n\nOutput\tWhat a reader or tool receives\t\nsitemap.xml\tThe publication\u0027s canonical page addresses\t\nsearch.json\tPage records and the text fields enabled for search\t\nsite.jsonld\tStructured descriptions of the pages and their declared relationships\t\nMarkdown counterparts\tA Markdown representation beside each canonical page\t\nllms.txt\tA reading guide linking to those Markdown counterparts and, here, their HTML pages\t\ndescription_from uses the collection\u0027s description to introduce llms.txt. all-pages lists all eligible pages from the build. Give each included article a description a reader can use.\nThe lexical search profile indexes the listed fields without reducing words to English stems. Use english if you want English stemming. Choose the profile yourself. Neither detects the language.\nInspect the result in your preview\nStop the preview with Ctrl+D and restart it to load gazette.toml. If your current request includes the workbook, keep --listen site:workbook=127.0.0.1:0 as well. Keep the math request if you enabled it.\ncat \"$GAZETTE_REQUEST\" - | \"$GAZETTE\" preview-sites \\\n  --local --allow-listeners --local-urls --watch \\\n  --listen site:field-notes=127.0.0.1:0\n\nUse the new Field Notes URL from the ready event.\nOpen /search.json and /llms.txt. Find the collection and both notes. For the first note\u0027s Markdown, open /keep-the-context/index.md or append index.md to its current journey address.\nOpen /sitemap.xml and follow one page address. --local-urls makes it open this preview. A regular build uses the configured public address. Replace https://field-notes.example/ before publishing your own site.\nOpen /site.jsonld for the site-wide data. In the first article\u0027s page source, find application/ld+json. It should describe the same article and title. The starter embeds this data when you enable json_ld.\nEdit the first note\u0027s description in content/keep-the-context/index.md. Save and refresh search.json after the rebuild. The entry should show the new description. An edit to the article body also changes its search text and Markdown counterpart.\nKeep one main heading for the article and make it agree with the declared title. Use second- and third-level headings to develop the argument. The title supplies the article’s name and headline in structured data; the description supplies its description. Author, publisher and dates come from their own declarations. A heading cannot supply a missing author or publication date. Inspect these fields beside the rendered page so a machine receives the same claim a person reads.\nWarning\nDiscovery settings do not make a page private. The local files include drafts. Check what your public build includes. Hiding a page from discovery leaves it accessible by URL if you still publish it.\nAdd a feed when there are updates to follow\nAdd a JSON Feed for dated, published articles. Put these tables in the Field Notes publication block before the next brand or publication:\n[brands.publications.machine.feeds]\nidentity_base = \u0027https://field-notes.example/\u0027\nselection = { kind = \u0027articles\u0027, residence = \u0027all\u0027, lifecycle = [\u0027published\u0027], require_published_date = true }\nomit_when_empty = true\n\n[[brands.publications.machine.feeds.channels]]\nid = \u0027feed:notes\u0027\nchannel = \u0027content:field-notes\u0027\npath = \u0027/updates.json\u0027\nformat = \u0027json\u0027\n\nRestart the preview. /updates.json stays absent while the starter\u0027s articles are undated drafts because omit_when_empty is on. To add an eligible article, set lifecycle to published and put its publication date inside [content]. For example, published = \u00272026-11-09\u0027 means November 9, 2026. Save and wait for the rebuild, then open /updates.json and check for that article. This change only affects the local build.\nUse a domain you control for identity_base and keep it stable. See the feed format requirements for Atom, RSS and JSON Feed. Atom needs named authors and modification timestamps. If you know only a calendar date, leave the time unspecified rather than using midnight as a guess.\nCheck the reading experience as well as the files\nOpen an article directly and check that its title, description and opening explain what the reader found. Use keywords that describe the work. Search and answer systems decide for themselves what to index, rank and cite.\nTry a missing page such as /a-note-that-does-not-exist/ in the local preview. Gazette returns a 404 recovery page with a link home when the Home page was built, and a Search link when that page was built. Field Notes has no Search page. This lets you check the local recovery experience; the eventual host needs its own missing-page handling.\nA theme can compose the publication’s home-page sharing card from its landing visual and H1, using an existing image or a frame from its film. Base includes the generated image in the page’s initial sharing metadata. Follow the theme recipe and local renderer setup; capture must be explicitly enabled when building.\nAn existing PNG or JPEG selected through identity_assets.link_preview takes precedence over generation. Keep that resource selected for the site. The generated recipe covers the publication’s home, not every article. The Field Notes starter has no sharing-card recipe; use a theme that supplies one, or configure an existing preview image with a theme that presents it.\nBefore publishing, set the publisher’s crawler policy and inspect the generated robots.txt alongside the public sitemap and included pages. The deployment guide explains workspace defaults and per-site overrides. Crawler rules request how bots use the site; they do not make a page private. Follow Review and export a publication to check what the build actually contains before handing it to the publisher.\nIf you are adding a search interface, see the search record format. For a theme integration, see discovery files and embed page JSON-LD.\n","url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/gazette/help-readers-find-the-work/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/gazette/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette is open source and builds connected publications from the writing and sources you choose.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/gazette","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/gazette","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/gazette/#entity"}},"identifier":"project:gazette","name":"Gazette","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"},{"@id":"https://rawthoughts.in/gazette/first-publication/#article","identifier":"content:gazette-docs","name":"Your first publication","url":"https://rawthoughts.in/gazette/first-publication/"},{"@id":"https://rawthoughts.in/gazette/mentions/","@type":"CollectionPage","identifier":"content:gazette-mentions","name":"Gazette mentions","url":"https://rawthoughts.in/gazette/mentions/"},{"@id":"https://docs.rawthoughts.in/gazette/overview","@type":"WebPage","name":"Gazette developer guide","url":"https://docs.rawthoughts.in/gazette/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Generate search data, feeds, structured data and machine-readable pages from your writing.","headline":"Search, feeds and discovery","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:gazette-discovery","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"}],"keywords":["Gazette","site search data","structured data","sitemaps","Markdown alternates","llms.txt","publication feeds"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/gazette/help-readers-find-the-work/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/"},"name":"Gazette","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/help-readers-find-the-work/"},"name":"Search, feeds and discovery","position":2}],"numberOfItems":2}],"name":"Search, feeds and discovery","url":"https://rawthoughts.in/gazette/help-readers-find-the-work/"},"name":"Search, feeds and discovery","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Search, feeds and discovery\nAn article reached through search should make the same claim as the page a reader opens. Gazette derives the page, search record and structured data from the same title, description and relationships, so you can correct the writing in one place. Each output still has its own selection: a feed of published articles can omit a draft that appears in your local preview.\nAdd a sitemap, search data and structured data to Field Notes, then check them against the article a reader sees. You can also add a feed for new articles. The starter theme has no search box. This guide builds the data a search interface would use.\nChoose the outputs\nIn gazette.toml, find the [[brands.publications]] block for site:field-notes. Add this table before the next brand or publication. If machine already exists for that site, add the entries to that table.\n[brands.publications.machine]\nsitemap = true\njson_ld = true\nsearch = { language = \u0027lexical\u0027, fields = [\u0027title\u0027, \u0027description\u0027, \u0027body\u0027, \u0027keywords\u0027] }\nmarkdown_alternates = { enabled = true, directory_page = \u0027index.md\u0027, file_page = \u0027append-md\u0027, media_type = \u0027text/markdown\u0027, discovery_rel = \u0027alternate\u0027 }\nllms = { enabled = true, coverage = \u0027all-pages\u0027, description_from = \u0027content:field-notes\u0027, representation = \u0027markdown-alternate\u0027, include_human_link = true }\n\nOutput\tWhat a reader or tool receives\t\nsitemap.xml\tThe publication\u0027s canonical page addresses\t\nsearch.json\tPage records and the text fields enabled for search\t\nsite.jsonld\tStructured descriptions of the pages and their declared relationships\t\nMarkdown counterparts\tA Markdown representation beside each canonical page\t\nllms.txt\tA reading guide linking to those Markdown counterparts and, here, their HTML pages\t\ndescription_from uses the collection\u0027s description to introduce llms.txt. all-pages lists all eligible pages from the build. Give each included article a description a reader can use.\nThe lexical search profile indexes the listed fields without reducing words to English stems. Use english if you want English stemming. Neither profile detects the language, so choose one yourself.\nInspect the result in your preview\nStop the preview with Ctrl+D and restart it to load gazette.toml. If your current request includes the workbook, keep --listen site:workbook=127.0.0.1:0 as well. Keep the math request if you enabled it.\ncat \"$GAZETTE_REQUEST\" - | \"$GAZETTE\" preview-sites \\\n  --local --allow-listeners --local-urls --watch \\\n  --listen site:field-notes=127.0.0.1:0\n\nUse the new Field Notes URL from the ready event.\nOpen /search.json and /llms.txt. Find the collection and both notes. For the first note\u0027s Markdown, open /keep-the-context/index.md or append index.md to its current journey address.\nOpen /sitemap.xml and follow one page address. --local-urls makes it open this preview. A regular build uses the configured public address. Replace https://field-notes.example/ before publishing your own site.\nOpen /site.jsonld for the site-wide data. In the first article\u0027s page source, find application/ld+json. It should describe the same article and title. The starter embeds this data when you enable json_ld.\nEdit the first note\u0027s description in content/keep-the-context/index.md. Save and refresh search.json after the rebuild. The entry should show the new description. An edit to the article body also changes its search text and Markdown counterpart.\nKeep one main heading for the article and make it agree with the declared title. Use second- and third-level headings to develop the argument. The title supplies the article’s name and headline in structured data; the description supplies its description. Author, publisher and dates come from their own declarations. A heading cannot supply a missing author or publication date. Inspect these fields beside the rendered page so a machine receives the same claim a person reads.\nWarning\nDiscovery settings do not make a page private. The local files include drafts. Check what your public build includes. Hiding a page from discovery leaves it accessible by URL if you still publish it.\nAdd a feed when there are updates to follow\nAdd a JSON Feed for dated, published articles. Put these tables in the Field Notes publication block before the next brand or publication:\n[brands.publications.machine.feeds]\nidentity_base = \u0027https://field-notes.example/\u0027\nselection = { kind = \u0027articles\u0027, residence = \u0027all\u0027, lifecycle = [\u0027published\u0027], require_published_date = true }\nomit_when_empty = true\n\n[[brands.publications.machine.feeds.channels]]\nid = \u0027feed:notes\u0027\nchannel = \u0027content:field-notes\u0027\npath = \u0027/updates.json\u0027\nformat = \u0027json\u0027\n\nRestart the preview. /updates.json stays absent while the starter\u0027s articles are undated drafts because omit_when_empty is on. To add an eligible article, set lifecycle to published and put its publication date inside [content]. For example, published = \u00272026-11-09\u0027 means November 9, 2026. Save and wait for the rebuild, then open /updates.json and check for that article. This change only affects the local build.\nUse a domain you control for identity_base and keep it stable. See the feed format requirements for Atom, RSS and JSON Feed. Atom needs named authors and modification timestamps. If you know only a calendar date, leave the time unspecified rather than using midnight as a guess.\nCheck the reading experience as well as the files\nOpen an article directly and check that its title, description and opening explain what the reader found. Use keywords that describe the work. Search and answer systems decide for themselves what to index, rank and cite.\nTry a missing page such as /a-note-that-does-not-exist/ in the local preview. Gazette returns a 404 recovery page with a link home when the Home page was built, and a Search link when that page was built. Field Notes has no Search page. This lets you check the local recovery experience; the eventual host needs its own missing-page handling.\nA theme can build the publication’s sharing card, the picture that appears when someone shares its home page. It makes the card from the home page’s landing visual and H1, using an existing image or a frame from the publication’s film. Base, Gazette\u0027s shared theme, includes the generated image in the page’s initial sharing metadata. Follow the theme recipe and local renderer setup; capture must be explicitly enabled when building.\nAn existing PNG or JPEG selected through identity_assets.link_preview takes precedence over generation. Keep that resource selected for the site. The generated recipe covers the publication’s home, not every article. The Field Notes starter has no sharing-card recipe; use a theme that supplies one, or configure an existing preview image with a theme that presents it.\nBefore publishing, set the publisher’s crawler policy and inspect the generated robots.txt alongside the public sitemap and included pages. The deployment guide explains workspace defaults and per-site overrides. Crawler rules request how bots use the site; they do not make a page private. Follow Review and export a publication to check what the build actually contains before handing it to the publisher.\nIf you are adding a search interface, see the search record format. For a theme integration, see discovery files and embed page JSON-LD.\n","url":"https://rawthoughts.in/gazette/help-readers-find-the-work/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -513,6 +544,8 @@
 
 
 
+
+
 >RawThoughts</a>
     
 
@@ -539,6 +572,8 @@
 
 
 
+
+
 ><span class="shell__icon shell__icon--search" aria-hidden="true"></span><kbd data-search-shortcut aria-hidden="true">⌘ K</kbd></a>
   
 
@@ -553,6 +588,7 @@
     <nav class="frame__nav" id="publication-navigation" aria-label="Primary navigation">
       <ul>
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
@@ -575,8 +611,12 @@
 
 
 
+
+
 >Home</a><p class="frame__destination-description">Software, research and consulting that follow one question: how a person, a model, an organisation or a society with limited knowledge and resources forms a workable picture of reality, acts through it, learns from what follows and keeps agency and accountability as scale and capability grow.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
@@ -599,8 +639,12 @@
 
 
 
+
+
 >Services</a><p class="frame__destination-description">Improve one business workflow through a paid audit, an agreed build and support where needed, with product judgement and hands-on engineering.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;products&#x2F;" 
@@ -623,8 +667,12 @@
 
 
 
+
+
 >Products</a><p class="frame__destination-description">Together the products form one system a person runs, with people deciding, and each part except Scope, which brings context from Pale, Weave or both, can also be used alone.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;" 
@@ -647,8 +695,12 @@
 
 
 
+
+
 >Thoughts</a><p class="frame__destination-description">Each collection follows one question into what decides whether a capability becomes useful work: reaching people, the work AI capacity completes, responsibility in everyday practice and the design behind the products. Single arguments are on the Blog.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;blog&#x2F;" 
@@ -671,8 +723,34 @@
 
 
 
+
+
 >Blog</a><p class="frame__destination-description">Independent arguments about workflows, useful compute, evaluation and the work around a capability.</p></li>
+        
       
+        
+        
+        <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+        
+      
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;about&#x2F;" 
@@ -695,7 +773,10 @@
 
 
 
+
+
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
+        
       
       </ul>
     </nav>
@@ -728,6 +809,11 @@
   <script>try{var h=document.currentScript.previousElementSibling,u=h&&h.querySelector(".frame__menu"),n=h&&h.querySelector(".frame__nav");if(u&&n){u.hidden=false;var c=getComputedStyle(u).display!=="none";h.setAttribute("data-navigation-mode",c?"compact":"direct");u.setAttribute("aria-expanded",String(!c));n.setAttribute("data-collapsed",String(c))}if(h){var s=h.getBoundingClientRect().height,d=document.documentElement;d.style.setProperty("--frame-header-height",s+"px");d.style.setProperty("--frame-chrome",(["fixed","sticky"].includes(getComputedStyle(h).position)?s:0)+"px")}}catch(x){}</script>
 
   <main id="main" tabindex="-1" data-structure="page" data-family="article" data-selection-scope>
+    
+    
+    
+    
+    <p hidden data-reading-cache-status>Showing a saved copy. Reload when you’re back online.</p>
     
     
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
@@ -783,6 +869,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -854,6 +942,8 @@
 
 
 
+
+
 >Collection overview</a>
         
 <ul class="reading-siblings">
@@ -886,6 +976,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -927,6 +1019,8 @@
 
 
 
+
+
 >Write in VS Code</a>
     
     
@@ -958,6 +1052,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1009,6 +1105,8 @@
 
 
 
+
+
 >Select content sources</a>
     
     
@@ -1040,6 +1138,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1081,6 +1181,8 @@
 
 
 
+
+
 >Why an article has one home</a>
     
     
@@ -1112,6 +1214,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1153,6 +1257,8 @@
 
 
 
+
+
 >Authorship, citation and reuse</a>
     
     
@@ -1184,6 +1290,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1235,6 +1343,8 @@
 
 
 
+
+
 >Typeset mathematics</a>
     
     
@@ -1266,6 +1376,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1317,6 +1429,8 @@
 
 
 
+
+
 >Search, feeds and discovery</a>
     
     
@@ -1348,6 +1462,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1389,6 +1505,8 @@
 
 
 
+
+
 >From one site to many</a>
     
     
@@ -1420,6 +1538,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1461,6 +1581,8 @@
 
 
 
+
+
 >Review and export a publication</a>
     
     
@@ -1492,6 +1614,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1570,6 +1694,8 @@
 
 
 
+
+
 >Choose the outputs</a></li>
         
       
@@ -1587,6 +1713,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1614,6 +1742,8 @@
 
 
 
+
+
 >Add a feed when there are updates to follow</a></li>
         
       
@@ -1631,6 +1761,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1656,7 +1788,12 @@
 
       </div>
       
-      <div class="publication-body"><p>An article reached through search should make the same claim as the page a reader opens. Gazette derives the page, search record and structured data from the same title, description and relationships, so you can correct the writing in one place. Each output still has its own selection: a feed of published articles can omit a draft that appears in your local preview.</p>
+      
+
+  
+  
+
+<div class="publication-body"><p>An article reached through search should make the same claim as the page a reader opens. Gazette derives the page, search record and structured data from the same title, description and relationships, so you can correct the writing in one place. Each output still has its own selection: a feed of published articles can omit a draft that appears in your local preview.</p>
 <p>Add a sitemap, search data and structured data to <a href="https://rawthoughts.in/gazette/first-publication/" data-gazette-link="content:gazette-discovery#link-1" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-docs" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Field Notes</a>, then check them against the article a reader sees. You can also add a feed for new articles. The starter theme has no search box. This guide builds the data a search interface would use.</p>
 <h2 id="choose-the-outputs">Choose the outputs</h2>
 <p>In <code>gazette.toml</code>, find the <code>[[brands.publications]]</code> block for <code>site:field-notes</code>. Add this table before the next brand or publication. If <code>machine</code> already exists for that site, add the entries to that table.</p>
@@ -1700,7 +1837,7 @@
 </table>
 </div>
 <p><code>description_from</code> uses the collection's description to introduce <code>llms.txt</code>. <code>all-pages</code> lists all eligible pages from the build. Give each included article a description a reader can use.</p>
-<p>The <code>lexical</code> search profile indexes the listed fields without reducing words to English stems. Use <code>english</code> if you want English stemming. Choose the profile yourself. Neither detects the language.</p>
+<p>The <code>lexical</code> search profile indexes the listed fields without reducing words to English stems. Use <code>english</code> if you want English stemming. Neither profile detects the language, so choose one yourself.</p>
 <h2 id="inspect-the-result-in-your-preview">Inspect the result in your preview</h2>
 <p>Stop the preview with <strong>Ctrl+D</strong> and restart it to load <code>gazette.toml</code>. If your current request includes the workbook, keep <code>--listen site:workbook=127.0.0.1:0</code> as well. Keep the math request if you enabled it.</p>
 <pre><code class="language-sh"><span class="syntax-source syntax-shell syntax-bash"><span class="syntax-meta syntax-function-call syntax-shell"><span class="syntax-variable syntax-function syntax-shell">cat</span></span><span class="syntax-meta syntax-function-call syntax-arguments syntax-shell"> <span class="syntax-string syntax-quoted syntax-double syntax-shell"><span class="syntax-punctuation syntax-definition syntax-string syntax-begin syntax-shell">&quot;</span><span class="syntax-meta syntax-group syntax-expansion syntax-parameter syntax-shell"><span class="syntax-punctuation syntax-definition syntax-variable syntax-shell">$</span><span class="syntax-variable syntax-other syntax-readwrite syntax-shell">GAZETTE_REQUEST</span></span><span class="syntax-punctuation syntax-definition syntax-string syntax-end syntax-shell">&quot;</span></span> -</span> <span class="syntax-keyword syntax-operator syntax-logical syntax-pipe syntax-shell">|</span> <span class="syntax-meta syntax-function-call syntax-shell"><span class="syntax-variable syntax-function syntax-shell"><span class="syntax-string syntax-quoted syntax-double syntax-shell"><span class="syntax-punctuation syntax-definition syntax-string syntax-begin syntax-shell">&quot;</span><span class="syntax-meta syntax-group syntax-expansion syntax-parameter syntax-shell"><span class="syntax-punctuation syntax-definition syntax-variable syntax-shell">$</span><span class="syntax-variable syntax-other syntax-readwrite syntax-shell">GAZETTE</span></span><span class="syntax-punctuation syntax-definition syntax-string syntax-end syntax-shell">&quot;</span></span></span></span><span class="syntax-meta syntax-function-call syntax-arguments syntax-shell"> preview-sites <span class="syntax-punctuation syntax-separator syntax-continuation syntax-line syntax-shell">\
@@ -1737,10 +1874,14 @@
 <h2 id="check-the-reading-experience-as-well-as-the-files">Check the reading experience as well as the files</h2>
 <p>Open an article directly and check that its title, description and opening explain what the reader found. Use keywords that describe the work. Search and answer systems decide for themselves what to index, rank and cite.</p>
 <p>Try a missing page such as <code>/a-note-that-does-not-exist/</code> in the local preview. Gazette returns a 404 recovery page with a link home when the Home page was built, and a Search link when that page was built. Field Notes has no Search page. This lets you check the local recovery experience; the eventual host needs its own missing-page handling.</p>
-<p>A theme can compose the publication’s home-page sharing card from its landing visual and H1, using an existing image or a frame from its film. Base includes the generated image in the page’s initial sharing metadata. Follow the <a href="https://docs.rawthoughts.in/gazette/theme-reference#publication-home-social-card-recipe" data-gazette-link="content:gazette-discovery#link-3" data-gazette-destination-kind="external">theme recipe</a> and <a href="https://docs.rawthoughts.in/gazette/workspace#social-card-renderer" data-gazette-link="content:gazette-discovery#link-4" data-gazette-destination-kind="external">local renderer setup</a>; capture must be explicitly enabled when building.</p>
+<p>A theme can build the publication’s sharing card, the picture that appears when someone shares its home page. It makes the card from the home page’s landing visual and H1, using an existing image or a frame from the publication’s film. Base, Gazette's shared theme, includes the generated image in the page’s initial sharing metadata. Follow the <a href="https://docs.rawthoughts.in/gazette/theme-reference#publication-home-social-card-recipe" data-gazette-link="content:gazette-discovery#link-3" data-gazette-destination-kind="external">theme recipe</a> and <a href="https://docs.rawthoughts.in/gazette/workspace#social-card-renderer" data-gazette-link="content:gazette-discovery#link-4" data-gazette-destination-kind="external">local renderer setup</a>; capture must be explicitly enabled when building.</p>
 <p>An existing PNG or JPEG selected through <code>identity_assets.link_preview</code> takes precedence over generation. Keep that resource selected for the site. The generated recipe covers the publication’s home, not every article. The Field Notes starter has no sharing-card recipe; use a theme that supplies one, or configure an <a href="https://docs.rawthoughts.in/gazette/workspace-discovery#machine-readable-publication-outputs" data-gazette-link="content:gazette-discovery#link-5" data-gazette-destination-kind="external">existing preview image</a> with a theme that presents it.</p>
 <p>Before publishing, set the publisher’s crawler policy and inspect the generated <code>robots.txt</code> alongside the public sitemap and included pages. The <a href="https://docs.rawthoughts.in/gazette/deployment-output#crawler-policy" data-gazette-link="content:gazette-discovery#link-6" data-gazette-destination-kind="external">deployment guide</a> explains workspace defaults and per-site overrides. Crawler rules request how bots use the site; they do not make a page private. Follow <a href="https://rawthoughts.in/gazette/review-and-deliver/" data-gazette-link="content:gazette-discovery#link-7" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:gazette-delivery" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Review and export a publication</a> to check what the build actually contains before handing it to the publisher.</p>
 <p>If you are adding a search interface, see the <a href="https://docs.rawthoughts.in/gazette/render-outputs#search-documents" data-gazette-link="content:gazette-discovery#link-8" data-gazette-destination-kind="external">search record format</a>. For a theme integration, see <a href="https://docs.rawthoughts.in/gazette/render-outputs#site-discovery-outputs" data-gazette-link="content:gazette-discovery#link-9" data-gazette-destination-kind="external">discovery files</a> and <a href="https://docs.rawthoughts.in/gazette/json-ld#rendering-scope-and-failure" data-gazette-link="content:gazette-discovery#link-10" data-gazette-destination-kind="external">embed page JSON-LD</a>.</p>
+
+  <span class="publication-depth" aria-hidden="true">
+    <span data-reading-depth="25"></span><span data-reading-depth="50"></span><span data-reading-depth="75"></span><span data-reading-depth="100"></span>
+  </span>
 </div>
 
       
@@ -1786,6 +1927,8 @@
 
 
 
+
+
 >Gazette</a></li></ul></dd></div>
   
   
@@ -1800,7 +1943,35 @@
 
 
 
-<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
+<details class="reading-keywords"><summary><span>Keywords</span> <span>7</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=Gazette" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Gazette</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=site%20search%20data" 
 
@@ -1821,6 +1992,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1852,6 +2025,8 @@
 
 
 
+
+
 >structured data</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=sitemaps" 
@@ -1873,6 +2048,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1904,6 +2081,8 @@
 
 
 
+
+
 >Markdown alternates</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=llms.txt" 
@@ -1930,6 +2109,8 @@
 
 
 
+
+
 >llms.txt</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=publication%20feeds" 
@@ -1951,6 +2132,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2017,6 +2200,8 @@
 
 
 
+
+
 >Review and export a publication</a></h3>
       <p>Read the publication in preview and keep a copy of its generated files for delivery.</p>
       
@@ -2042,6 +2227,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2077,6 +2264,8 @@
 
 
 
+
+
 >Authorship, citation and reuse</a></h3>
       <p>Credit the people behind an article, supply a citation and record its content licence.</p>
       
@@ -2107,6 +2296,8 @@
 
 
 
+
+
 >Choose a reading form</a></h3>
       <p>Apply a prepared presentation to an article without changing its writing, address or reading relationships.</p>
       
@@ -2132,6 +2323,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2195,6 +2388,8 @@
 
 
 
+
+
 >Learn More</a>
 </div>
 </section>
@@ -2207,8 +2402,10 @@
   
 
 
+
 <span id="crossing-description" hidden>Opens another publication</span>
 <span id="external-description" hidden>Leaves this site</span>
+<span id="new-tab-description" hidden>Opens in a new tab</span>
 
 
   
@@ -2224,7 +2421,7 @@
     
     
     
-    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Display settings" hidden>
+    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Settings" hidden>
       <fieldset class="shell__setting" data-setting="color-mode">
         <legend>Colour mode</legend>
         <div class="shell__setting-options">
@@ -2252,6 +2449,8 @@
 
   
 
+  
+
 
 
 
@@ -2279,6 +2478,52 @@
 
   
 
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+<fieldset class="shell__setting" data-analytics-consent aria-describedby="analytics-description"
+  data-status-off="Analytics is off."
+  data-status-loading="Turning analytics on…"
+  data-status-on="Analytics is on for this site. Choose Keep analytics off to stop."
+  data-status-failed="Analytics could not start. It remains off."
+  data-status-reload="Analytics is on for this site. Reload this page to resume measurement here." hidden>
+  <legend>Google Analytics</legend>
+  <p id="analytics-description">May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it.</p>
+  <div class="shell__setting-options">
+    <label><input type="radio" name="analytics-consent" value="allow">Allow analytics</label>
+    <label><input type="radio" name="analytics-consent" value="decline" checked>Keep analytics off</label>
+  </div>
+  <p class="shell__status" role="status" data-analytics-status>Analytics is off.</p>
+  <p class="shell__status" role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+  <button type="button" class="control control--secondary" data-analytics-reload hidden>Reload page</button>
+  <script type="application/json" data-analytics-binding>{"binding":{"contract":"publication-analytics-v1","measurement_id":"G-ZNG4MF79EH"},"consentVersion":"six-site-funnel-v3","publicPageUrl":"https://rawthoughts.in/gazette/help-readers-find-the-work/","campaigns":"youtube/social/rawthoughts-ecosystem/getharsh-channel, youtube/social/rawthoughts-ecosystem/rawthoughts-channel, youtube/social/rawthoughts-ecosystem/sleepwalker-channel, linkedin/social/rawthoughts-ecosystem/rawthoughts-page","coordinates":{"site":"site:rawthoughts","content":"content:gazette-discovery"}}</script>
+</fieldset>
+<div class="analytics-banner-anchor">
+<aside class="analytics-banner" data-analytics-banner aria-labelledby="analytics-banner-title" hidden>
+  <h2 id="analytics-banner-title">Optional analytics</h2>
+  <p>May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it. You can change your choice in <a href="#analytics-description" data-command-trigger="settings" aria-haspopup="dialog" hidden>Settings</a>.</p>
+  <div class="analytics-banner__choices">
+    <button class="control control--secondary" type="button" data-analytics-choice="allow">Allow analytics</button>
+    <button class="control control--secondary" type="button" data-analytics-choice="decline">Keep analytics off</button>
+  </div>
+  <p role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+</aside>
+</div>
 
 
       
@@ -2319,6 +2564,8 @@
 
 
 
+
+
   <footer class="frame__footer" aria-label="Site footer">
     <div class="frame__footer-main">
       <div class="frame__footer-profile">
@@ -2340,6 +2587,8 @@
         
           
         
+          
+        
       
         <a class="frame__brand frame__footer-brand" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
 
@@ -2349,6 +2598,8 @@
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
+
+
 
 
 
@@ -2385,6 +2636,8 @@
 
 
 
+
+
 >Gazette</a> · <a class="frame__footer-theme" href="https:&#x2F;&#x2F;github.com&#x2F;getHarshOnline&#x2F;gazette-theme-carrier" 
 
 
@@ -2396,7 +2649,9 @@
 
 
 
+
  rel=" external"
+
 
 
  aria-describedby=" external-description"
@@ -2423,13 +2678,18 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->Email</a></li>
+ class="frame__footer-icon" aria-label="Email"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Email</span></a></li>
         
         
+          
+          
           
           
           
@@ -2444,11 +2704,41 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->GitHub</a></li>
+ class="frame__footer-icon" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">GitHub</span></a></li>
+          
+          
+          
+          
+          
+          
+          <li><a href="https:&#x2F;&#x2F;linkedin.rawthoughts.in&#x2F;" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+ class="frame__footer-icon" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">LinkedIn</span></a></li>
+          
+          
           
           
           
@@ -2464,11 +2754,16 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->X</a></li>
+ class="frame__footer-icon" aria-label="X"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">X</span></a></li>
+          
+          
           
           
           
@@ -2484,11 +2779,14 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->YouTube</a></li>
+ class="frame__footer-icon" aria-label="YouTube"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">YouTube</span></a></li>
           
           
         
@@ -2542,7 +2840,31 @@
 
 
 
+
+
 >Services</a></li>
+    
+      
+      
+      <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-footer" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+      
     
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;" 
 
@@ -2559,6 +2881,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2586,9 +2910,12 @@
 
 
 
+
+
 >Terms</a></li>
     
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;sitemap.xml" 
 
 
@@ -2604,8 +2931,11 @@
 
 
 
+
+
  type="application&#x2F;xml">Sitemap</a></li>
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;llms.txt" 
 
 
@@ -2621,10 +2951,17 @@
 
 
 
- type="text&#x2F;plain">llms.txt</a></li>
+
+
+ type="text&#x2F;plain" class="frame__footer-icon" aria-label="llms.txt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+  <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">llms.txt</span></a></li>
     
     
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.xml" 
 
 
@@ -2637,11 +2974,22 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;atom+xml" rel="alternate">Atom</a></li>
+
+ type="application&#x2F;atom+xml" class="frame__footer-icon" aria-label="Atom"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">
+    <ellipse cx="8" cy="8" rx="7.25" ry="3"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(60 8 8)"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(120 8 8)"/>
+  </g>
+  <circle cx="8" cy="8" r="1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Atom</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.json" 
 
 
@@ -2654,11 +3002,17 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;feed+json" rel="alternate">JSON Feed</a></li>
+
+ type="application&#x2F;feed+json" class="frame__footer-icon" aria-label="JSON Feed"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.114 8.063V7.9c1.005-.102 1.497-.615 1.497-1.6V4.503c0-1.094.39-1.538 1.354-1.538h.273V2h-.376C3.25 2 2.49 2.759 2.49 4.352v1.524c0 1.094-.376 1.456-1.49 1.456v1.299c1.114 0 1.49.362 1.49 1.456v1.524c0 1.593.759 2.352 2.372 2.352h.376v-.964h-.273c-.964 0-1.354-.444-1.354-1.538V9.663c0-.984-.492-1.497-1.497-1.6M13.886 7.9v.163c-1.005.103-1.497.616-1.497 1.6v1.798c0 1.094-.39 1.538-1.354 1.538h-.273v.964h.376c1.613 0 2.372-.759 2.372-2.352v-1.524c0-1.094.376-1.456 1.49-1.456V7.332c-1.114 0-1.49-.362-1.49-1.456V4.352C13.51 2.759 12.75 2 11.138 2h-.376v.964h.273c.964 0 1.354.444 1.354 1.538V6.3c0 .984.492 1.497 1.497 1.6"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">JSON Feed</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;rss.xml" 
 
 
@@ -2671,10 +3025,14 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;rss+xml" rel="alternate">RSS</a></li>
+
+ type="application&#x2F;rss+xml" class="frame__footer-icon" aria-label="RSS"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+  <path d="M5.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-3-8.5a1 1 0 0 1 1-1c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1 6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1-1-1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">RSS</span></a></li>
     
     
     </ul>

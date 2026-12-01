@@ -16,13 +16,13 @@ Try the proposal in an imagined conversation. One visitor needs to know a slot w
 
 ## A decision someone can revise
 
-In this hypothetical library, the decision is whether appointments for its collection service should be optional or mandatory. Staff time is limited, and some visitors cannot plan ahead. Those alternatives give the conversation something to change. Without them, it can generate approval or criticism while leaving the library no closer to a choice. Asking for unlimited opening hours would dodge the staffing problem altogether.
+In this hypothetical library, the decision is whether appointments for its collection service should be optional or mandatory. Staff time is limited, and some visitors cannot plan ahead. Those alternatives give the conversation something to change. Without them, it can generate approval or criticism while leaving the library no closer to a choice. A conversation that simply asks for unlimited opening hours dodges the staffing problem altogether.
 
-A scenario should therefore state the proposal, the decision it supports, the affected contexts and the assumptions being tested. In [RawFish](https://rawthoughts.in/rawfish/)’s planned workflow, these commitments feed the world graph, cohort choices and the report’s questions, so the imagined exchange can be examined through the conditions that produced it. A suggested interpretation of the operator's prose remains a suggestion until the operator accepts it. Otherwise the system may answer a more convenient question than the one the person intended.
+A scenario should therefore state the proposal, the decision it supports, the affected contexts and the assumptions being tested. In [RawFish](https://rawthoughts.in/rawfish/)’s planned workflow, these commitments feed into the world graph (the people, groups, institutions and channels the agents reason over), the cohort choices and the report’s questions, so you can trace the imagined exchange back to the conditions that produced it. When the system suggests a reading of what you wrote, that reading stays a suggestion until you accept it. Otherwise the system may answer a more convenient question than the one you intended.
 
-<a id="the-premises-exposed-by-rehearsal"></a>
+<a id="what-the-two-visitors-expose"></a>
 
-## The premises exposed by rehearsal
+## What the two visitors expose
 
 The two visitors' objections point in opposite directions. Neither tells us how many actual visitors have that need, but together they give the library something to investigate. Would an optional appointment lane preserve walk-in access? Does the current service already exclude some visitors? Speaking with visitors, examining service records and trying an alternative could distinguish an inconvenience from a substantial access barrier.
 
@@ -33,13 +33,13 @@ Give the proposal its strongest case, too. A rehearsal that only generates objec
 | Mandatory booking; some visitors have unpredictable schedules | “I cannot know my free time in advance.” | Which visitors depend on unplanned access, and what would they lose? |
 | Optional booking; booked slots may be displaced by walk-in demand | “I travel a long way and need the slot to be reliable.” | Can staffing preserve a promised slot while retaining walk-in access? |
 
-These responses are written examples, not observations from generated runs or visitor interviews. Their role is to make two competing requirements inspectable. A good pre-mortem tests that trade-off rather than rewarding whichever side wrote the prompt.
+These responses are written examples, not observations from generated runs or visitor interviews. They put the two competing requirements side by side. A good pre-mortem tests that trade-off rather than rewarding whichever side wrote the prompt.
 
 <a id="the-origin-of-a-finding"></a>
 
 ## The origin of a finding
 
-A generated statement, an analyst's inference, an external source and an operator's assumption are different kinds of material. They can contribute to one report, but they should not be blended into a single evidential voice. “A simulated visitor objected to mandatory booking” describes generated behaviour. “Mandatory booking excludes visitors” is a claim about the world requiring its own evidence. The second does not follow merely because the first was vivid. The distinction must remain visible beside the finding, not just in a distant disclaimer. An extracted chart or quotation should not become easier to misrepresent than the full report.
+A generated statement, an analyst's inference, an external source and an assumption made by the person running the rehearsal are different kinds of material. They can all feed one report, and the report should keep each one recognisable as the kind of material it is. “A simulated visitor objected to mandatory booking” describes generated behaviour. “Mandatory booking excludes visitors” is a claim about the world requiring its own evidence. The second does not follow merely because the first was vivid. Keep that distinction beside the finding as well as in any disclaimer, and carry it with any chart or quotation lifted from the report, so the excerpt is no easier to misrepresent than the whole.
 
 **Caution**
 

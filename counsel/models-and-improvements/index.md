@@ -8,7 +8,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # Understand a model and its improvement
 
-Suppose a model recommends investigating delivery every time someone reports a duplicate notice. Sometimes it is right. Sometimes the records give it no reason to choose delivery over preparation. A replacement is useful if it can tell those cases apart within the time and memory available. This is how [Counsel](https://rawthoughts.in/counsel/) compares models. No Counsel host runs yet, so this page follows the comparison as the design sets it out.
+Suppose a model recommends investigating delivery every time someone reports a duplicate notice. Sometimes it is right. Sometimes the records give it no reason to choose delivery over preparation. A replacement is useful if it can tell those cases apart within the time and memory available. In [Counsel’s](https://rawthoughts.in/counsel/) design, these are the cases that help decide whether to change models.
 
 <a id="compare-answers-to-the-same-questions"></a>
 

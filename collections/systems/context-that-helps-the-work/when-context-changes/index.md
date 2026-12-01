@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 An agent is drafting a product page from a decision to offer a service. Another agent records a new decision: the service is no longer being offered. The draft still reads well. Nobody has edited the same file, so there is no file conflict to catch. Yet publishing it would offer something that is no longer available.
 
-Agents decide far more often than people, so by the time one writes, what it read has usually changed: the gap between the time of a read and the time of the action taken on it, which distributed systems have long handled as an occasional fault, becomes the ordinary case. [Scope’s](https://rawthoughts.in/scope/) semantic-transaction research asks whether recording what the draft depends on would catch this kind of change better than a simpler system that checks source versions. The task is to notice the changed service decision while letting unrelated work continue.
+Agents decide far more often than people, so by the time one writes, what it read has usually changed. Distributed systems have long handled the gap between a read and the action taken on it as an occasional fault; with agents it becomes the ordinary case. [Scope’s](https://rawthoughts.in/scope/) semantic-transaction research asks whether recording what the draft depends on would catch this kind of change better than a simpler system that checks source versions. The task is to notice the changed service decision while letting unrelated work continue.
 
 <a id="the-text-being-edited-may-be-untouched"></a>
 
@@ -30,7 +30,7 @@ A may have written a useful explanation of how the service works. Pausing the of
 
 ## Record what the draft depends on
 
-The proposed protocol has five operations: **open** a transaction for the relevant scope, **query** its context, **propose** a change, **respond** to that proposal and **watch** the dependencies. The record of what was read includes the source revisions, which items belonged to the scope and who had authority over the decision. Those last two can change even when the wording stays the same.
+The proposed protocol works on a scope, which here means a declared set of items and who has authority over them. It has five operations: **open** a transaction for the relevant scope, **query** its context, **propose** a change, **respond** to that proposal and **watch** the dependencies. The record of what was read includes the source revisions, which items belonged to the scope and who had authority over the decision. Those last two can change even when the wording stays the same.
 
 A records that its draft used availability decision r1 within the scope where that decision applies. B proposes r2 through the scope's designated writer; the design permits only that writer to make the accepted change. Once r2 is accepted, A's watch reports that its dependency has changed. Before publication, the proposal must be checked against r2. Cancellation, abort and expiry also have explicit outcomes. Silence cannot stand in for a successful response.
 
@@ -39,9 +39,9 @@ Four consistency choices describe different uses of this record:
 | Consistency class | What the reader asks for |
 | --- | --- |
 | Snapshot | A coherent account at the selected revision |
-| Causal | The declared dependency order, so a derived result does not precede the ground it used |
+| Causal | The declared dependency order, so a derived result does not come before the premise it used |
 | Strong | A fresh check of the visible source revisions, scope and authority before the next consequential step |
-| Speculative | Continued reasoning whose changed ground has not yet been reconciled |
+| Speculative | Continued reasoning whose changed premise has not yet been reconciled |
 
 **Note**
 
@@ -49,11 +49,11 @@ Four consistency choices describe different uses of this record:
 
 One writer per scope and a fixed ordering rule where scopes overlap would make it possible to replay the same changes and get the same result. The experiment must show whether those rules catch the stale dependency more precisely, or at less cost, than the simpler version-checking system.
 
-<a id="version-order-is-not-semantic-truth"></a>
+<a id="a-newer-revision-is-not-a-truer-one"></a>
 
-## Version order is not semantic truth
+## A newer revision is not a truer one
 
-A revision records an accepted change and its place in the history. It does not prove that the newer wording is true, that its author had the relevant authority or that every dependent claim must change. Those questions still belong to the source and its decision process.
+A revision records an accepted change and its place in the history. Whether the newer wording is true, whether its author had the relevant authority and whether every dependent claim must change are questions for the source and its decision process.
 
 <a id="agents-on-unrelated-work-should-not-wait-for-each-other"></a>
 
@@ -61,9 +61,9 @@ A revision records an accepted change and its place in the history. It does not 
 
 While A revises the service page, agent C may be working on an unrelated essay. C should keep going without waiting for one global agent to approve everyone's next step. Where scopes overlap, the system needs a rule for rejecting conflicting changes or applying them in order. It must also record changes in membership and authority: moving a source into a different scope, or changing who can decide, can invalidate A's use of it even if its paragraph is unchanged.
 
-<a id="context-consistency-does-not-execute-the-effect"></a>
+<a id="checking-the-decision-leaves-publishing-to-the-publisher"></a>
 
-## Context consistency does not execute the effect
+## Checking the decision leaves publishing to the publisher
 
 Checking r2 answers whether A's draft still rests on a current decision. The publisher separately decides whether it may go out. The system that performs publication keeps its credentials, checks permission and records what happened.
 
@@ -83,7 +83,7 @@ The case, moment by moment:
 | Source revision | Its draft still contains the r1 claim | Records the accepted revision r2 | Continues |
 | Revalidation | Detects the changed premise and revises or retains speculative work | Its change remains in the source history | Does not acquire a dependency on r2 merely by running concurrently |
 
-Run that case against the simpler versioned resolver and compare what each detects, what it unnecessarily stops and how much coordination it costs. Explicit semantic dependencies earn their place only if they improve that comparison. The useful result is that A knows which part of its work to reconsider and C has no reason to stop.
+Run that case against the simpler version-checking system and compare what each detects, what it unnecessarily stops and how much coordination it costs. Explicit semantic dependencies earn their place only if they improve that comparison. The useful result is that A knows which part of its work to reconsider and C has no reason to stop.
 
 
 Reading path: [Systems](https://rawthoughts.in/collections/systems/) > [Context that helps the work](https://rawthoughts.in/collections/systems/context-that-helps-the-work/) > [When an agent's context changes underneath it](https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/)

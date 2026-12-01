@@ -20,7 +20,7 @@ AI is a broad field concerned with making machines perform tasks associated with
 
 Suppose a process has a hundred rules. You can write routines that say, “If this condition holds, do that.” An expert system can represent knowledge through such rules and reason with them. But as the exceptions accumulate, maintaining all the combinations becomes a serious job. Can the system learn something from examples instead of requiring us to specify every distinction ourselves?
 
-That is the attraction of machine learning. It is not a technology that suddenly replaced rules in the 1990s: learning systems and rule-based systems have long, overlapping histories. Arthur Samuel was already publishing work on learning to play checkers in 1959.<sup><a id="fnref-note-686973746f7279"></a>[1](#fn-note-686973746f7279)</sup> They also coexist inside ordinary applications. A learned model may recognise the request; a written rule may decide whether the account is permitted to act on it.
+That is the attraction of machine learning, and it did not suddenly replace rules in the 1990s: learning systems and rule-based systems have long, overlapping histories. Arthur Samuel was already publishing work on learning to play checkers in 1959.<sup><a id="fnref-note-686973746f7279"></a>[1](#fn-note-686973746f7279)</sup> They also coexist inside ordinary applications. A learned model may recognise the request; a written rule may decide whether the account is permitted to act on it.
 
 A decision tree gives us one way of learning a set of distinctions from data. A small tree can be easy to follow. Other models represent the problem differently, and the trade-offs depend on the task. Neural networks are a particularly flexible family. Their terminology borrows from brains, but they are mathematical systems, not miniature biological brains running inside a computer.
 
@@ -74,7 +74,7 @@ Pre-training develops broad capability from a large body of data. Later training
 
 Diffusion takes another route to generation. During training, noise is added to examples, and a model learns how to reverse that corruption. Generation can then begin with noise and use learned denoising steps to produce a sample, often conditioned on something such as a text prompt.<sup><a id="fnref-note-646966667573696f6e"></a>[3](#fn-note-646966667573696f6e)</sup>
 
-That is different from the generator-versus-discriminator contest used in a generative adversarial network, or GAN. It is also different from choosing one next token at a time. These are ways of organising a generative problem, rather than three names for the same mechanism.
+A generative adversarial network, or GAN, takes a third route: a contest between a generator and a discriminator. Predicting the next token, denoising and that contest are three ways of organising a generative problem.
 
 The broad attraction is familiar: learn enough structure from the data to make something new. Whether the new thing has the right fingers, the intended words or continuity with the previous video frame is a further question. A method for generating an image does not supply a guarantee about every detail in it.
 
@@ -158,11 +158,11 @@ Pure art, obviously. Just kidding.
 
 Suppose a pre-trained model has useful general capability but struggles with the task's specialised language or expected responses. Fine-tuning continues training from that model using examples and objectives chosen for the adaptation.
 
-It need not change only the top few layers. Full fine-tuning can update all trainable weights; parameter-efficient methods update a smaller set or add a limited adaptation. LoRA, for example, keeps the original weights fixed while learning low-rank updates.<sup><a id="fnref-note-6c6f7261"></a>[7](#fn-note-6c6f7261)</sup> Changing a prompt is not the same operation as changing weights.
+Full fine-tuning can update all trainable weights; parameter-efficient methods update a smaller set or add a limited adaptation. LoRA, for example, keeps the original weights fixed while learning low-rank updates.<sup><a id="fnref-note-6c6f7261"></a>[7](#fn-note-6c6f7261)</sup> Changing a prompt is not the same operation as changing weights.
 
 The practical judgement is in preparing representative examples, choosing what to optimise and deciding what counts as improvement. You try something, inspect the results, double down or change direction. A subject expert may notice that the answer uses the wrong definition even when a general quality score looks healthy.
 
-That feedback has to become something useful: a corrected example, a clearer source, a changed evaluation or a candidate training run. It does not mean every correction should immediately retrain the model or replace the version serving customers. Test the candidate against the failures that motivated it and the behaviour worth preserving. The art is in the judgement; the comparison still needs evidence.
+That feedback has to become something useful: a corrected example, a clearer source, a changed evaluation or a candidate training run. Not every correction should immediately retrain the model or replace the version serving customers; before one does, test the candidate against the failures that motivated it and the behaviour worth preserving. The art is in the judgement; the comparison still needs evidence.
 
 <a id="the-piece-of-the-model-i-actually-need"></a>
 
@@ -230,7 +230,7 @@ For the finance team funding the application, the related question was what the 
 
 **Note**
 
-**The conditions behind the cost.** That historical figure is not a current hosting quote or a like-for-like cost benchmark. Request length, throughput, hardware, quality and operating work determine the actual comparison. Self-hosting also leaves real infrastructure and service costs; the absence of a per-token API bill does not make use free.
+**The conditions behind the cost.** That figure is a 2024 illustration. Request length, throughput, hardware, quality and operating work determine the actual comparison. Self-hosting also leaves real infrastructure and service costs; the absence of a per-token API bill does not make use free.
 
 The intended shift was to spend more effectively on the people and evidence that improved the task, with a clearer view of what the compute was doing. [Where the application and its data actually run](https://daostudio.in/blog/follow-the-data/) (on DAO Studio) remains a separate part of that choice.
 

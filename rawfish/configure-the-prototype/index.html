@@ -14,11 +14,19 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1eee6">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1513">
   
+  
+  
+  
+    
+    
+  
   <title>Models, memory and the work between them</title>
   
     
       
   <meta name="generator" content="Gazette">
+      
+    
       
     
       
@@ -197,6 +205,13 @@
   
   
   
+  
+  
+    
+  
+  
+  
+    
     
     
     
@@ -204,15 +219,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -220,15 +229,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -236,15 +239,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -252,15 +249,49 @@
     
     
     
-  
-    
-    
     
   
     
     
     
+    
   
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
     
     
     
@@ -280,6 +311,7 @@
   
   
   <script type="importmap">{"imports":{"@base/analytics":"https://rawthoughts.in/assets/analytics-sdk.js","@base/cinematic-film":"https://rawthoughts.in/assets/cinematic-film.js","@base/film-surface":"https://rawthoughts.in/assets/film-surface.js","@base/search":"https://rawthoughts.in/assets/search.js","@base/search-sdk":"https://rawthoughts.in/assets/search-sdk.js","@base/settings":"https://rawthoughts.in/assets/settings.js","@base/video-reveal":"https://rawthoughts.in/assets/video-reveal.js","@base/webmcp":"https://rawthoughts.in/assets/webmcp-sdk.js"}}</script>
+    
     
     
     
@@ -356,7 +388,7 @@
   
 
 
-<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"Models, memory and the work between them\nBefore a creator sends an announcement through RawFish, they need to know which services will read it and whether those services can do the work. The report model and graph memory have separate connections. Either can fail while the other works, and choosing a local report model leaves the memory clients to be configured separately.\nThis guide explains those choices in the reference prototype. For the source setup and service settings, follow the configuration procedure.\nCheck the model before starting\nThe prototype can use native Ollama, another local server with an OpenAI-compatible API, or an external provider. Choose a model that the selected server actually provides and check that it can return the structured responses report generation needs.\nPreflight shows the provider, model and address alongside readiness, proposed run size, estimated tokens, latency and available external cost. Use those results to decide whether to proceed or reduce the run. If the price is missing, the cost is unknown. A scale guard can stop an oversized run before launch.\nFor the creator considering daily clips, the model can help parse the pasted announcement and later write a report. Creator\u0027s Simulate step records completion without running agents. Changing the model can change the proposed reactions in the report; it does not test a different simulated conversation.\nCaution\nAn external provider can receive the announcement during parsing or report generation. Check where each call goes before supplying material.\nChoose how the graph is kept\nSource development can use a deterministic in-process memory mock without Neo4j. Graphiti mode uses Neo4j and its own model, embedding and reranking clients to work with the graph. Those clients have separate settings from the report model. Check each one\u0027s recipient and the material it processes and retains.\nMatch the embedding dimension to its model, and choose the reranking model separately. The prototype\u0027s locked Neo4j dependency falls outside Graphiti\u0027s declared supported range, so this arrangement remains experimental. The local Docker recipe selects Graphiti; choosing mock memory in a host-side setting does not change that recipe.\nA successful report call tells you the report model answered. To check memory, follow its own storage and retrieval path. That is also how you find which part needs attention when the application can write a report but cannot retrieve the records behind it.\nReach the model from the host and from containers\nThe local recipe runs Ollama on the host and the application and Neo4j in containers. A probe running on the host can reach Ollama through localhost. From a container, that address points back to the container itself.\nThe recipe therefore keeps separate addresses for the host probes, the Docker application and Graphiti\u0027s client. When changing provider or model, update every caller that should use the new service. Otherwise, a request can continue reaching the old local model while another uses the replacement. Check the connection from the application as well as from the host.\nWhen a report fails, follow the error to that call. A model timeout needs a different remedy from an unavailable graph store. Report validation can also reject the text returned by a working model. Identify the failed step before retrying the rehearsal, so that the retry does not merely repeat work that already succeeded.\nCheck who can use the application\nAuthentication can reject an application request before either service is called. In a source build using the prototype\u0027s browser key, matching the frontend and backend keys satisfies that key check. The key is delivered in the frontend, however, so it cannot authenticate separate people or isolate their data. The local recipe binds ports to loopback; a shared deployment would need its own access and data boundaries.\nOnce the services are ready, you can examine the report. Keep the scenario, model and configuration with it, then use Read the findings to distinguish a statement drawn from the announcement from a proposed reaction to it. Readiness tells you that the chosen services can be reached; the audience\u0027s response still needs investigation.\n","content":{"attributions":[{"principal":"organization:rtepl","role":"rights-holder"}],"description":"Understand which parts of a RawFish rehearsal use a model, retain memory or show readiness, and why one working connection does not prove the whole path.","documentation":true,"id":"content:rawfish-configure-the-prototype","keywords":["local models","graph memory","model provider boundaries","Graphiti","provider readiness"],"language":"en","lifecycle":"published","presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/rawfish/configure-the-prototype/","mirrors":[],"output":"rawfish/configure-the-prototype/index.html","public_url":"https://rawthoughts.in/rawfish/configure-the-prototype/","url":"https://rawthoughts.in/rawfish/configure-the-prototype/"},"route":{"aliases":[],"mirrors":[],"path":"/rawfish/configure-the-prototype/"},"schema_type":"Article","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"Models, memory and the work between them"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/rawfish/configure-the-prototype/","mirrors":[],"output":"rawfish/configure-the-prototype/index.html","public_url":"https://rawthoughts.in/rawfish/configure-the-prototype/","url":"https://rawthoughts.in/rawfish/configure-the-prototype/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
+<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"Models, memory and the work between them\nBefore a creator sends an announcement through RawFish, they need to know which services will read it and whether those services can do the work. The report model and graph memory have separate connections. Either can fail while the other works, and choosing a local report model leaves the memory clients to be configured separately.\nThis guide explains those choices in the reference prototype. For the source setup and service settings, follow the configuration procedure.\nCheck the model before starting\nThe prototype can use native Ollama, another local server with an OpenAI-compatible API, or an external provider. Choose a model that the selected server actually provides and check that it can return the structured responses report generation needs.\nPreflight shows the provider, model and address alongside readiness, proposed run size, estimated tokens, latency and available external cost. Use those results to decide whether to proceed or reduce the run. If the price is missing, the cost is unknown. A scale guard can stop an oversized run before launch.\nFor the creator considering daily clips, the model can help parse the pasted announcement and later write a report. Creator\u0027s Simulate step records completion without running agents. Changing the model can change the proposed reactions in the report; it does not test a different simulated conversation.\nCaution\nAn external provider can receive the announcement during parsing or report generation. Check where each call goes before supplying material.\nChoose how the graph is kept\nWhen you work from the source, a built-in memory mock can run inside the application in place of graph memory: it needs no Neo4j and gives the same result every time. Graphiti mode stores the graph in Neo4j through Graphiti, a library that keeps facts over time, and uses its own model, embedding and reranking clients to work with the graph. Those clients have separate settings from the report model. Check each one\u0027s recipient and the material it processes and retains.\nMatch the embedding dimension to its model, and choose the reranking model separately. The prototype\u0027s locked Neo4j dependency falls outside Graphiti\u0027s declared supported range, so this arrangement remains experimental. The local Docker recipe selects Graphiti; choosing mock memory in a host-side setting does not change that recipe.\nA successful report call tells you the report model answered. To check memory, follow its own storage and retrieval path. That is also how you find which part needs attention when the application can write a report but cannot retrieve the records behind it.\nReach the model from the host and from containers\nThe local recipe runs Ollama on the host and the application and Neo4j in containers. A probe running on the host can reach Ollama through localhost. From a container, that address points back to the container itself.\nThe recipe therefore keeps separate addresses for the host probes, the Docker application and Graphiti\u0027s client. When changing provider or model, update every caller that should use the new service. Otherwise, a request can continue reaching the old local model while another uses the replacement. Check the connection from the application as well as from the host.\nWhen a report fails, follow the error to that call. A model timeout needs a different remedy from an unavailable graph store. Report validation can also reject the text returned by a working model. Identify the failed step before retrying the rehearsal, so that the retry does not merely repeat work that already succeeded.\nCheck who can use the application\nAuthentication can reject an application request before either service is called. In a source build using the prototype\u0027s browser key, matching the frontend and backend keys satisfies that key check. The key is delivered in the frontend, however, so it cannot authenticate separate people or isolate their data. The local recipe binds ports to loopback; a shared deployment would need its own access and data boundaries.\nOnce the services are ready, you can examine the report. Keep the scenario, model and configuration with it, then use Read the findings to distinguish a statement drawn from the announcement from a proposed reaction to it. Readiness tells you that the chosen services can be reached; the audience\u0027s response still needs investigation.\n","content":{"attributions":[{"principal":"organization:rtepl","role":"rights-holder"}],"description":"Understand which parts of a RawFish rehearsal use a model, retain memory or show readiness, and why one working connection does not prove the whole path.","documentation":true,"id":"content:rawfish-configure-the-prototype","keywords":["local models","graph memory","model provider boundaries","Graphiti","provider readiness"],"language":"en","lifecycle":"published","presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/rawfish/configure-the-prototype/","mirrors":[],"output":"rawfish/configure-the-prototype/index.html","public_url":"https://rawthoughts.in/rawfish/configure-the-prototype/","url":"https://rawthoughts.in/rawfish/configure-the-prototype/"},"route":{"aliases":[],"mirrors":[],"path":"/rawfish/configure-the-prototype/"},"schema_type":"TechArticle","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"Models, memory and the work between them"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/rawfish/configure-the-prototype/","mirrors":[],"output":"rawfish/configure-the-prototype/index.html","public_url":"https://rawthoughts.in/rawfish/configure-the-prototype/","url":"https://rawthoughts.in/rawfish/configure-the-prototype/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
 
 
 
@@ -365,9 +397,6 @@
   
     
   
-  
-    
-    
   
   
   
@@ -396,6 +425,8 @@
     
   
     
+  <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;analytics-consent.js" async fetchpriority="low"></script>
+    
   
     
   <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;enquiry-context.js" async fetchpriority="low"></script>
@@ -419,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/rawfish/configure-the-prototype/#article","@type":"Article","about":[{"@id":"https://rawthoughts.in/rawfish/#entity","@type":"SoftwareApplication","applicationCategory":"BusinessApplication","description":"Try a creator, workplace or civic decision in a simulated setting before anyone decides, then investigate what the reactions suggest.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"identifier":"project:rawfish","name":"RawFish","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/rawfish/","@type":"CollectionPage","identifier":"content:rawfish-introduction","name":"RawFish","url":"https://rawthoughts.in/rawfish/"},{"@id":"https://rawthoughts.in/rawfish/rehearse-a-decision/#article","identifier":"content:rawfish-docs","name":"Rehearse a decision","url":"https://rawthoughts.in/rawfish/rehearse-a-decision/"},{"@id":"https://rawthoughts.in/rawfish/mentions/","@type":"CollectionPage","identifier":"content:rawfish-mentions","name":"RawFish mentions","url":"https://rawthoughts.in/rawfish/mentions/"},{"@id":"https://docs.rawthoughts.in/rawfish/prototype","@type":"WebPage","name":"RawFish","url":"https://docs.rawthoughts.in/rawfish/prototype"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Understand which parts of a RawFish rehearsal use a model, retain memory or show readiness, and why one working connection does not prove the whole path.","headline":"Models, memory and the work between them","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawfish-configure-the-prototype","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/rawfish/","@type":"CollectionPage","identifier":"content:rawfish-introduction","name":"RawFish","url":"https://rawthoughts.in/rawfish/"}],"keywords":["local models","graph memory","model provider boundaries","Graphiti","provider readiness"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/rawfish/configure-the-prototype/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/rawfish/"},"name":"RawFish","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/rawfish/configure-the-prototype/"},"name":"Models, memory and the work between them","position":2}],"numberOfItems":2}],"name":"Models, memory and the work between them","url":"https://rawthoughts.in/rawfish/configure-the-prototype/"},"name":"Models, memory and the work between them","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Models, memory and the work between them\nBefore a creator sends an announcement through RawFish, they need to know which services will read it and whether those services can do the work. The report model and graph memory have separate connections. Either can fail while the other works, and choosing a local report model leaves the memory clients to be configured separately.\nThis guide explains those choices in the reference prototype. For the source setup and service settings, follow the configuration procedure.\nCheck the model before starting\nThe prototype can use native Ollama, another local server with an OpenAI-compatible API, or an external provider. Choose a model that the selected server actually provides and check that it can return the structured responses report generation needs.\nPreflight shows the provider, model and address alongside readiness, proposed run size, estimated tokens, latency and available external cost. Use those results to decide whether to proceed or reduce the run. If the price is missing, the cost is unknown. A scale guard can stop an oversized run before launch.\nFor the creator considering daily clips, the model can help parse the pasted announcement and later write a report. Creator\u0027s Simulate step records completion without running agents. Changing the model can change the proposed reactions in the report; it does not test a different simulated conversation.\nCaution\nAn external provider can receive the announcement during parsing or report generation. Check where each call goes before supplying material.\nChoose how the graph is kept\nSource development can use a deterministic in-process memory mock without Neo4j. Graphiti mode uses Neo4j and its own model, embedding and reranking clients to work with the graph. Those clients have separate settings from the report model. Check each one\u0027s recipient and the material it processes and retains.\nMatch the embedding dimension to its model, and choose the reranking model separately. The prototype\u0027s locked Neo4j dependency falls outside Graphiti\u0027s declared supported range, so this arrangement remains experimental. The local Docker recipe selects Graphiti; choosing mock memory in a host-side setting does not change that recipe.\nA successful report call tells you the report model answered. To check memory, follow its own storage and retrieval path. That is also how you find which part needs attention when the application can write a report but cannot retrieve the records behind it.\nReach the model from the host and from containers\nThe local recipe runs Ollama on the host and the application and Neo4j in containers. A probe running on the host can reach Ollama through localhost. From a container, that address points back to the container itself.\nThe recipe therefore keeps separate addresses for the host probes, the Docker application and Graphiti\u0027s client. When changing provider or model, update every caller that should use the new service. Otherwise, a request can continue reaching the old local model while another uses the replacement. Check the connection from the application as well as from the host.\nWhen a report fails, follow the error to that call. A model timeout needs a different remedy from an unavailable graph store. Report validation can also reject the text returned by a working model. Identify the failed step before retrying the rehearsal, so that the retry does not merely repeat work that already succeeded.\nCheck who can use the application\nAuthentication can reject an application request before either service is called. In a source build using the prototype\u0027s browser key, matching the frontend and backend keys satisfies that key check. The key is delivered in the frontend, however, so it cannot authenticate separate people or isolate their data. The local recipe binds ports to loopback; a shared deployment would need its own access and data boundaries.\nOnce the services are ready, you can examine the report. Keep the scenario, model and configuration with it, then use Read the findings to distinguish a statement drawn from the announcement from a proposed reaction to it. Readiness tells you that the chosen services can be reached; the audience\u0027s response still needs investigation.\n","url":"https://rawthoughts.in/rawfish/configure-the-prototype/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/rawfish/configure-the-prototype/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/rawfish/#entity","@type":"SoftwareApplication","applicationCategory":"BusinessApplication","description":"Try a creator, workplace or civic decision in a simulated setting before anyone decides, then investigate what the reactions suggest.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"identifier":"project:rawfish","name":"RawFish","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/rawfish/","@type":"CollectionPage","identifier":"content:rawfish-introduction","name":"RawFish","url":"https://rawthoughts.in/rawfish/"},{"@id":"https://rawthoughts.in/rawfish/rehearse-a-decision/#article","identifier":"content:rawfish-docs","name":"Rehearse a decision","url":"https://rawthoughts.in/rawfish/rehearse-a-decision/"},{"@id":"https://rawthoughts.in/rawfish/mentions/","@type":"CollectionPage","identifier":"content:rawfish-mentions","name":"RawFish mentions","url":"https://rawthoughts.in/rawfish/mentions/"},{"@id":"https://docs.rawthoughts.in/rawfish/prototype","@type":"WebPage","name":"RawFish","url":"https://docs.rawthoughts.in/rawfish/prototype"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Understand which parts of a RawFish rehearsal use a model, retain memory or show readiness, and why one working connection does not prove the whole path.","headline":"Models, memory and the work between them","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawfish-configure-the-prototype","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/rawfish/","@type":"CollectionPage","identifier":"content:rawfish-introduction","name":"RawFish","url":"https://rawthoughts.in/rawfish/"}],"keywords":["local models","graph memory","model provider boundaries","Graphiti","provider readiness"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/rawfish/configure-the-prototype/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/rawfish/"},"name":"RawFish","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/rawfish/configure-the-prototype/"},"name":"Models, memory and the work between them","position":2}],"numberOfItems":2}],"name":"Models, memory and the work between them","url":"https://rawthoughts.in/rawfish/configure-the-prototype/"},"name":"Models, memory and the work between them","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Models, memory and the work between them\nBefore a creator sends an announcement through RawFish, they need to know which services will read it and whether those services can do the work. The report model and graph memory have separate connections. Either can fail while the other works, and choosing a local report model leaves the memory clients to be configured separately.\nThis guide explains those choices in the reference prototype. For the source setup and service settings, follow the configuration procedure.\nCheck the model before starting\nThe prototype can use native Ollama, another local server with an OpenAI-compatible API, or an external provider. Choose a model that the selected server actually provides and check that it can return the structured responses report generation needs.\nPreflight shows the provider, model and address alongside readiness, proposed run size, estimated tokens, latency and available external cost. Use those results to decide whether to proceed or reduce the run. If the price is missing, the cost is unknown. A scale guard can stop an oversized run before launch.\nFor the creator considering daily clips, the model can help parse the pasted announcement and later write a report. Creator\u0027s Simulate step records completion without running agents. Changing the model can change the proposed reactions in the report; it does not test a different simulated conversation.\nCaution\nAn external provider can receive the announcement during parsing or report generation. Check where each call goes before supplying material.\nChoose how the graph is kept\nWhen you work from the source, a built-in memory mock can run inside the application in place of graph memory: it needs no Neo4j and gives the same result every time. Graphiti mode stores the graph in Neo4j through Graphiti, a library that keeps facts over time, and uses its own model, embedding and reranking clients to work with the graph. Those clients have separate settings from the report model. Check each one\u0027s recipient and the material it processes and retains.\nMatch the embedding dimension to its model, and choose the reranking model separately. The prototype\u0027s locked Neo4j dependency falls outside Graphiti\u0027s declared supported range, so this arrangement remains experimental. The local Docker recipe selects Graphiti; choosing mock memory in a host-side setting does not change that recipe.\nA successful report call tells you the report model answered. To check memory, follow its own storage and retrieval path. That is also how you find which part needs attention when the application can write a report but cannot retrieve the records behind it.\nReach the model from the host and from containers\nThe local recipe runs Ollama on the host and the application and Neo4j in containers. A probe running on the host can reach Ollama through localhost. From a container, that address points back to the container itself.\nThe recipe therefore keeps separate addresses for the host probes, the Docker application and Graphiti\u0027s client. When changing provider or model, update every caller that should use the new service. Otherwise, a request can continue reaching the old local model while another uses the replacement. Check the connection from the application as well as from the host.\nWhen a report fails, follow the error to that call. A model timeout needs a different remedy from an unavailable graph store. Report validation can also reject the text returned by a working model. Identify the failed step before retrying the rehearsal, so that the retry does not merely repeat work that already succeeded.\nCheck who can use the application\nAuthentication can reject an application request before either service is called. In a source build using the prototype\u0027s browser key, matching the frontend and backend keys satisfies that key check. The key is delivered in the frontend, however, so it cannot authenticate separate people or isolate their data. The local recipe binds ports to loopback; a shared deployment would need its own access and data boundaries.\nOnce the services are ready, you can examine the report. Keep the scenario, model and configuration with it, then use Read the findings to distinguish a statement drawn from the announcement from a proposed reaction to it. Readiness tells you that the chosen services can be reached; the audience\u0027s response still needs investigation.\n","url":"https://rawthoughts.in/rawfish/configure-the-prototype/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -513,6 +544,8 @@
 
 
 
+
+
 >RawThoughts</a>
     
 
@@ -539,6 +572,8 @@
 
 
 
+
+
 ><span class="shell__icon shell__icon--search" aria-hidden="true"></span><kbd data-search-shortcut aria-hidden="true">⌘ K</kbd></a>
   
 
@@ -553,6 +588,7 @@
     <nav class="frame__nav" id="publication-navigation" aria-label="Primary navigation">
       <ul>
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
@@ -575,8 +611,12 @@
 
 
 
+
+
 >Home</a><p class="frame__destination-description">Software, research and consulting that follow one question: how a person, a model, an organisation or a society with limited knowledge and resources forms a workable picture of reality, acts through it, learns from what follows and keeps agency and accountability as scale and capability grow.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
@@ -599,8 +639,12 @@
 
 
 
+
+
 >Services</a><p class="frame__destination-description">Improve one business workflow through a paid audit, an agreed build and support where needed, with product judgement and hands-on engineering.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;products&#x2F;" 
@@ -623,8 +667,12 @@
 
 
 
+
+
 >Products</a><p class="frame__destination-description">Together the products form one system a person runs, with people deciding, and each part except Scope, which brings context from Pale, Weave or both, can also be used alone.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;" 
@@ -647,8 +695,12 @@
 
 
 
+
+
 >Thoughts</a><p class="frame__destination-description">Each collection follows one question into what decides whether a capability becomes useful work: reaching people, the work AI capacity completes, responsibility in everyday practice and the design behind the products. Single arguments are on the Blog.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;blog&#x2F;" 
@@ -671,8 +723,34 @@
 
 
 
+
+
 >Blog</a><p class="frame__destination-description">Independent arguments about workflows, useful compute, evaluation and the work around a capability.</p></li>
+        
       
+        
+        
+        <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+        
+      
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;about&#x2F;" 
@@ -695,7 +773,10 @@
 
 
 
+
+
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
+        
       
       </ul>
     </nav>
@@ -728,6 +809,11 @@
   <script>try{var h=document.currentScript.previousElementSibling,u=h&&h.querySelector(".frame__menu"),n=h&&h.querySelector(".frame__nav");if(u&&n){u.hidden=false;var c=getComputedStyle(u).display!=="none";h.setAttribute("data-navigation-mode",c?"compact":"direct");u.setAttribute("aria-expanded",String(!c));n.setAttribute("data-collapsed",String(c))}if(h){var s=h.getBoundingClientRect().height,d=document.documentElement;d.style.setProperty("--frame-header-height",s+"px");d.style.setProperty("--frame-chrome",(["fixed","sticky"].includes(getComputedStyle(h).position)?s:0)+"px")}}catch(x){}</script>
 
   <main id="main" tabindex="-1" data-structure="page" data-family="article" data-selection-scope>
+    
+    
+    
+    
+    <p hidden data-reading-cache-status>Showing a saved copy. Reload when you’re back online.</p>
     
     
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
@@ -783,6 +869,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -854,6 +942,8 @@
 
 
 
+
+
 >Collection overview</a>
         
 <ul class="reading-siblings">
@@ -886,6 +976,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -937,6 +1029,8 @@
 
 
 
+
+
 >Understand the reference prototype</a>
     
     
@@ -973,6 +1067,8 @@
 
 
 
+
+
 >Models, memory and the work between them</a>
     
     
@@ -1004,6 +1100,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1082,6 +1180,8 @@
 
 
 
+
+
 >Check the model before starting</a></li>
         
       
@@ -1099,6 +1199,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1126,6 +1228,8 @@
 
 
 
+
+
 >Reach the model from the host and from containers</a></li>
         
       
@@ -1143,6 +1247,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1168,7 +1274,12 @@
 
       </div>
       
-      <div class="publication-body"><p>Before a creator sends an announcement through RawFish, they need to know which services will read it and whether those services can do the work. The report model and graph memory have separate connections. Either can fail while the other works, and choosing a local report model leaves the memory clients to be configured separately.</p>
+      
+
+  
+  
+
+<div class="publication-body"><p>Before a creator sends an announcement through RawFish, they need to know which services will read it and whether those services can do the work. The report model and graph memory have separate connections. Either can fail while the other works, and choosing a local report model leaves the memory clients to be configured separately.</p>
 <p>This guide explains those choices in the <a href="https://rawthoughts.in/rawfish/use-the-local-prototype/" data-gazette-link="content:rawfish-configure-the-prototype#link-1" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:rawfish-use-the-local-prototype" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">reference prototype</a>. For the source setup and service settings, follow the <a href="https://docs.rawthoughts.in/rawfish/using#configure-the-services" data-gazette-link="content:rawfish-configure-the-prototype#link-2" data-gazette-destination-kind="external">configuration procedure</a>.</p>
 <h2 id="which-work-uses-the-model">Check the model before starting</h2>
 <p>The prototype can use native Ollama, another local server with an OpenAI-compatible API, or an external provider. Choose a model that the selected server actually provides and check that it can return the structured responses report generation needs.</p>
@@ -1179,7 +1290,7 @@
 <p><strong>An external provider can receive the announcement during parsing or report generation.</strong> Check where each call goes before supplying material.</p>
 </div>
 <h2 id="memory-has-its-own-dependencies">Choose how the graph is kept</h2>
-<p>Source development can use a deterministic in-process memory mock without Neo4j. Graphiti mode uses Neo4j and its own model, embedding and reranking clients to work with the graph. Those clients have separate settings from the report model. Check each one's recipient and the material it processes and retains.</p>
+<p>When you work from the source, a built-in memory mock can run inside the application in place of graph memory: it needs no Neo4j and gives the same result every time. Graphiti mode stores the graph in Neo4j through Graphiti, a library that keeps facts over time, and uses its own model, embedding and reranking clients to work with the graph. Those clients have separate settings from the report model. Check each one's recipient and the material it processes and retains.</p>
 <p>Match the embedding dimension to its model, and choose the reranking model separately. The prototype's locked Neo4j dependency falls outside Graphiti's declared supported range, so this arrangement remains experimental. The local Docker recipe selects Graphiti; choosing mock memory in a host-side setting does not change that recipe.</p>
 <p>A successful report call tells you the report model answered. To check memory, follow its own storage and retrieval path. That is also how you find which part needs attention when the application can write a report but cannot retrieve the records behind it.</p>
 <h2 id="the-caller-changes-what-an-address-means">Reach the model from the host and from containers</h2>
@@ -1189,6 +1300,10 @@
 <h2 id="what-readiness-does-not-settle">Check who can use the application</h2>
 <p>Authentication can reject an application request before either service is called. In a source build using the prototype's browser key, matching the frontend and backend keys satisfies that key check. The key is delivered in the frontend, however, so it cannot authenticate separate people or isolate their data. The local recipe binds ports to loopback; a shared deployment would need its own access and data boundaries.</p>
 <p>Once the services are ready, you can examine the report. Keep the scenario, model and configuration with it, then use <a href="https://rawthoughts.in/rawfish/read-the-findings/" data-gazette-link="content:rawfish-configure-the-prototype#link-3" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:rawfish-read-the-findings" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Read the findings</a> to distinguish a statement drawn from the announcement from a proposed reaction to it. Readiness tells you that the chosen services can be reached; the audience's response still needs investigation.</p>
+
+  <span class="publication-depth" aria-hidden="true">
+    <span data-reading-depth="25"></span><span data-reading-depth="50"></span><span data-reading-depth="75"></span><span data-reading-depth="100"></span>
+  </span>
 </div>
 
       
@@ -1234,6 +1349,8 @@
 
 
 
+
+
 >RawFish</a></li></ul></dd></div>
   
   
@@ -1274,6 +1391,8 @@
 
 
 
+
+
 >local models</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=graph%20memory" 
@@ -1295,6 +1414,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1326,6 +1447,8 @@
 
 
 
+
+
 >model provider boundaries</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=Graphiti" 
@@ -1352,6 +1475,8 @@
 
 
 
+
+
 >Graphiti</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=provider%20readiness" 
@@ -1373,6 +1498,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1439,6 +1566,8 @@
 
 
 
+
+
 >Read the findings</a></h3>
       <p>Read a RawFish report, check what supports each claim and decide what to investigate.</p>
       
@@ -1464,6 +1593,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1499,6 +1630,8 @@
 
 
 
+
+
 >Rehearse a decision</a></h3>
       <p>Rehearse a decision with RawFish, examine the assumptions behind its simulated reactions and take better questions back to the real world.</p>
       
@@ -1529,6 +1662,8 @@
 
 
 
+
+
 >RawFish</a></h3>
       <p>Try a creator, workplace or civic decision in a simulated setting before anyone decides, then investigate what the reactions suggest.</p>
       
@@ -1554,6 +1689,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1617,6 +1754,8 @@
 
 
 
+
+
 >Learn More</a>
 </div>
 </section>
@@ -1629,8 +1768,10 @@
   
 
 
+
 <span id="crossing-description" hidden>Opens another publication</span>
 <span id="external-description" hidden>Leaves this site</span>
+<span id="new-tab-description" hidden>Opens in a new tab</span>
 
 
   
@@ -1646,7 +1787,7 @@
     
     
     
-    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Display settings" hidden>
+    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Settings" hidden>
       <fieldset class="shell__setting" data-setting="color-mode">
         <legend>Colour mode</legend>
         <div class="shell__setting-options">
@@ -1674,6 +1815,8 @@
 
   
 
+  
+
 
 
 
@@ -1701,6 +1844,52 @@
 
   
 
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+<fieldset class="shell__setting" data-analytics-consent aria-describedby="analytics-description"
+  data-status-off="Analytics is off."
+  data-status-loading="Turning analytics on…"
+  data-status-on="Analytics is on for this site. Choose Keep analytics off to stop."
+  data-status-failed="Analytics could not start. It remains off."
+  data-status-reload="Analytics is on for this site. Reload this page to resume measurement here." hidden>
+  <legend>Google Analytics</legend>
+  <p id="analytics-description">May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it.</p>
+  <div class="shell__setting-options">
+    <label><input type="radio" name="analytics-consent" value="allow">Allow analytics</label>
+    <label><input type="radio" name="analytics-consent" value="decline" checked>Keep analytics off</label>
+  </div>
+  <p class="shell__status" role="status" data-analytics-status>Analytics is off.</p>
+  <p class="shell__status" role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+  <button type="button" class="control control--secondary" data-analytics-reload hidden>Reload page</button>
+  <script type="application/json" data-analytics-binding>{"binding":{"contract":"publication-analytics-v1","measurement_id":"G-ZNG4MF79EH"},"consentVersion":"six-site-funnel-v3","publicPageUrl":"https://rawthoughts.in/rawfish/configure-the-prototype/","campaigns":"youtube/social/rawthoughts-ecosystem/getharsh-channel, youtube/social/rawthoughts-ecosystem/rawthoughts-channel, youtube/social/rawthoughts-ecosystem/sleepwalker-channel, linkedin/social/rawthoughts-ecosystem/rawthoughts-page","coordinates":{"site":"site:rawthoughts","content":"content:rawfish-configure-the-prototype"}}</script>
+</fieldset>
+<div class="analytics-banner-anchor">
+<aside class="analytics-banner" data-analytics-banner aria-labelledby="analytics-banner-title" hidden>
+  <h2 id="analytics-banner-title">Optional analytics</h2>
+  <p>May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it. You can change your choice in <a href="#analytics-description" data-command-trigger="settings" aria-haspopup="dialog" hidden>Settings</a>.</p>
+  <div class="analytics-banner__choices">
+    <button class="control control--secondary" type="button" data-analytics-choice="allow">Allow analytics</button>
+    <button class="control control--secondary" type="button" data-analytics-choice="decline">Keep analytics off</button>
+  </div>
+  <p role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+</aside>
+</div>
 
 
       
@@ -1741,6 +1930,8 @@
 
 
 
+
+
   <footer class="frame__footer" aria-label="Site footer">
     <div class="frame__footer-main">
       <div class="frame__footer-profile">
@@ -1762,6 +1953,8 @@
         
           
         
+          
+        
       
         <a class="frame__brand frame__footer-brand" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
 
@@ -1771,6 +1964,8 @@
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
+
+
 
 
 
@@ -1807,6 +2002,8 @@
 
 
 
+
+
 >Gazette</a> · <a class="frame__footer-theme" href="https:&#x2F;&#x2F;github.com&#x2F;getHarshOnline&#x2F;gazette-theme-carrier" 
 
 
@@ -1818,7 +2015,9 @@
 
 
 
+
  rel=" external"
+
 
 
  aria-describedby=" external-description"
@@ -1845,13 +2044,18 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->Email</a></li>
+ class="frame__footer-icon" aria-label="Email"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Email</span></a></li>
         
         
+          
+          
           
           
           
@@ -1866,11 +2070,41 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->GitHub</a></li>
+ class="frame__footer-icon" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">GitHub</span></a></li>
+          
+          
+          
+          
+          
+          
+          <li><a href="https:&#x2F;&#x2F;linkedin.rawthoughts.in&#x2F;" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+ class="frame__footer-icon" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">LinkedIn</span></a></li>
+          
+          
           
           
           
@@ -1886,11 +2120,16 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->X</a></li>
+ class="frame__footer-icon" aria-label="X"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">X</span></a></li>
+          
+          
           
           
           
@@ -1906,11 +2145,14 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->YouTube</a></li>
+ class="frame__footer-icon" aria-label="YouTube"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">YouTube</span></a></li>
           
           
         
@@ -1964,7 +2206,31 @@
 
 
 
+
+
 >Services</a></li>
+    
+      
+      
+      <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-footer" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+      
     
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;" 
 
@@ -1981,6 +2247,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -2008,9 +2276,12 @@
 
 
 
+
+
 >Terms</a></li>
     
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;sitemap.xml" 
 
 
@@ -2026,8 +2297,11 @@
 
 
 
+
+
  type="application&#x2F;xml">Sitemap</a></li>
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;llms.txt" 
 
 
@@ -2043,10 +2317,17 @@
 
 
 
- type="text&#x2F;plain">llms.txt</a></li>
+
+
+ type="text&#x2F;plain" class="frame__footer-icon" aria-label="llms.txt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+  <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">llms.txt</span></a></li>
     
     
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.xml" 
 
 
@@ -2059,11 +2340,22 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;atom+xml" rel="alternate">Atom</a></li>
+
+ type="application&#x2F;atom+xml" class="frame__footer-icon" aria-label="Atom"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">
+    <ellipse cx="8" cy="8" rx="7.25" ry="3"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(60 8 8)"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(120 8 8)"/>
+  </g>
+  <circle cx="8" cy="8" r="1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Atom</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.json" 
 
 
@@ -2076,11 +2368,17 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;feed+json" rel="alternate">JSON Feed</a></li>
+
+ type="application&#x2F;feed+json" class="frame__footer-icon" aria-label="JSON Feed"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.114 8.063V7.9c1.005-.102 1.497-.615 1.497-1.6V4.503c0-1.094.39-1.538 1.354-1.538h.273V2h-.376C3.25 2 2.49 2.759 2.49 4.352v1.524c0 1.094-.376 1.456-1.49 1.456v1.299c1.114 0 1.49.362 1.49 1.456v1.524c0 1.593.759 2.352 2.372 2.352h.376v-.964h-.273c-.964 0-1.354-.444-1.354-1.538V9.663c0-.984-.492-1.497-1.497-1.6M13.886 7.9v.163c-1.005.103-1.497.616-1.497 1.6v1.798c0 1.094-.39 1.538-1.354 1.538h-.273v.964h.376c1.613 0 2.372-.759 2.372-2.352v-1.524c0-1.094.376-1.456 1.49-1.456V7.332c-1.114 0-1.49-.362-1.49-1.456V4.352C13.51 2.759 12.75 2 11.138 2h-.376v.964h.273c.964 0 1.354.444 1.354 1.538V6.3c0 .984.492 1.497 1.497 1.6"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">JSON Feed</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;rss.xml" 
 
 
@@ -2093,10 +2391,14 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;rss+xml" rel="alternate">RSS</a></li>
+
+ type="application&#x2F;rss+xml" class="frame__footer-icon" aria-label="RSS"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+  <path d="M5.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-3-8.5a1 1 0 0 1 1-1c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1 6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1-1-1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">RSS</span></a></li>
     
     
     </ul>

@@ -8,7 +8,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # Find knowledge with model assistance
 
-You need the maintenance procedure for a machine, but searching for “maintenance” misses a manual filed under “servicing the equipment.” Counsel’s **Memory host** helps [Scope](https://rawthoughts.in/scope/) find that connection, with Pale or, where Scope works over Weave, without it. No host runs yet; this example follows one search through the design.
+You need the maintenance procedure for a machine, and searching for “maintenance” misses a manual filed under “servicing the equipment.” Counsel’s design gives [Scope](https://rawthoughts.in/scope/) a Memory host to help it find that connection. The host would serve Scope both when Scope runs with Pale and when it works with Weave on its own.
 
 <a id="find-the-procedure-that-applies"></a>
 
@@ -45,7 +45,7 @@ If the service interval changes, an old summary must not keep presenting the pre
 
 The same applies when access is revoked: a cached summary or embedding cannot preserve permission to use its source. Removing that aid does not delete the owner's original instruction.
 
-The model profile also stays attached to each result. Changing models would not silently relabel old embeddings or summaries as the new model's work. The memory service could be replaced independently of Counsel's judgment service.
+Each result also keeps its model profile, so changing models would leave old embeddings and summaries labelled as the earlier model's work. The memory service could be replaced without changing Counsel's judgment service.
 
 <a id="find-the-instruction-without-model-assistance"></a>
 

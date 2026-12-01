@@ -10,7 +10,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 Consider the team that prepares regular reports for the customer whose export failed. The customer now wants a data integration as well. It sounds promising, until access to the data falls through. What should the team do next? It still owes the reports. It needs to resolve the access problem before it can take on the integration. And someone needs to explain both to the customer.
 
-Weave keeps that whole relationship in view: what has been promised, what is still being considered and who is carrying each part forward. The service is not built yet; this example follows how its commercial records help a team work through those decisions.
+Weave’s design gives the team one place to see what it promised, what it is still considering and who is carrying each piece of work forward.
 
 <a id="what-have-we-already-promised"></a>
 

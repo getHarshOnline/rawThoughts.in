@@ -14,11 +14,19 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1eee6">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1513">
   
+  
+  
+  
+    
+    
+  
   <title>The autocorrect paradox</title>
   
     
       
   <meta name="generator" content="Gazette">
+      
+    
       
     
       
@@ -197,6 +205,13 @@
   
   
   
+  
+  
+    
+  
+  
+  
+    
     
     
     
@@ -204,15 +219,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -220,15 +229,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -236,15 +239,9 @@
     
     
     
-  
-    
-    
     
   
     
-    
-    
-  
     
     
     
@@ -252,15 +249,49 @@
     
     
     
-  
-    
-    
     
   
     
     
     
+    
   
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
     
     
     
@@ -280,6 +311,7 @@
   
   
   <script type="importmap">{"imports":{"@base/analytics":"https://rawthoughts.in/assets/analytics-sdk.js","@base/cinematic-film":"https://rawthoughts.in/assets/cinematic-film.js","@base/film-surface":"https://rawthoughts.in/assets/film-surface.js","@base/search":"https://rawthoughts.in/assets/search.js","@base/search-sdk":"https://rawthoughts.in/assets/search-sdk.js","@base/settings":"https://rawthoughts.in/assets/settings.js","@base/video-reveal":"https://rawthoughts.in/assets/video-reveal.js","@base/webmcp":"https://rawthoughts.in/assets/webmcp-sdk.js"}}</script>
+    
     
     
     
@@ -356,7 +388,7 @@
   
 
 
-<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"The autocorrect paradox\nTime has a weird sense of humour. Its cruelty makes prediction harder. And, as usual, what follows wanders through AI, causality and economics.\nLet\u0027s begin by admitting that FOMO in this field is real. Its scale is distorted, like almost everything else around AI. I wrote this at the end of 2023, the year that made AI cool again. The expectations below belong to that moment: a decade of work behind me, and a particularly loud year ahead.\nI started working with machine learning in 2012, as an Electronics and Communication Engineering undergraduate. Digital signal processing, and more particularly digital image processing and computer vision, were my way into it. We were beginning to see flashes of what the field might become. ImageNet and AlexNet made that possibility much harder to ignore.\nAnd if you don\u0027t know what OpenAI is, good morning! It\u0027s the end of 2023 now. The world\u0027s a bit different today, but the little things are the same as ever. :)\nThen came the race. Architectures, models, datasets and infrastructure changed in front of us. My own work passed through agriculture, energy efficiency, education, emergency response, wellness and finance. I built products, teams and solutions. Some survived, some changed, and some didn\u0027t. My entrepreneurial journey developed alongside the technology, to the point that I couldn\u0027t keep up with this shit any more. But I still tried.\nAnd thank God, it was finally cool again.\nFrom AlexNet to GPT-4, the architectures had come a long way. But there was a recurring part of the work. I\u0027ll get to it. Wait.\nA playground with a much larger entrance\nI remember the reinforcement-learning experiments around OpenAI Gym: environments in which we could watch an agent learn by trying things and receiving a reward. TensorFlow and game-development tools gave more people ways to experiment. The playground kept growing.\nThe Transformer came from a different line of work, sequence modelling, with the 2017 Attention Is All You Need paper. OpenAI built its GPT work on that family of architectures and put extraordinary amounts of capital, talent and data into developing it. The history is more interesting than one invention producing the next in a straight line. The product consequence was simpler: the playground became accessible to people who could type a request.\nYou could even argue that English had become 2023\u0027s most popular programming language. You no longer needed to begin by installing a research environment.\nCalling the result a fancy autocomplete can sound dismissive. I don\u0027t mean it that way. Predicting a continuation at this scale produced a remarkable range of behaviour. The engineering achievement was enormous. Pre-training supplied broad capabilities; subsequent instruction training and human feedback helped turn those capabilities towards what people were trying to ask. They are different stages, and the chat experience depended on more than simply choosing an architecture.\nAlmost there. Again.\nHere is the recurring part: making the system fit the task.\nAcross a decade of projects, the relevant data, the training choices and the adaptation kept mattering. “Fine-tuning” names one particular form of that work, further training an existing model. It is not a catch-all for everything done to a model, and it is not the sole reason a system succeeds. But the distance between a generally impressive model and one that behaves usefully in a particular setting kept bringing me back to it.\nThe model gets almost accurate enough. Almost consistent enough. Almost ready for the person who isn\u0027t prepared to spend their day fixing its output. Another improvement moves the boundary, and a new application immediately asks something harder of it.\nThat is my autocorrect paradox. Always almost intelligent, never quite finished with the last awkward part. A system can be useful before it is perfect. The problem is what it costs to close the remaining gap, and whether the operation around it can live with the errors left over.\nBy the end of 2023, that limbo was wearing a very fancy dress: trillion-dollar markets and billion-dollar valuations. Underneath were diminishing returns: more infrastructure and operational effort to close the next gap in accuracy. As a society, we are rather good at turning a problem into a newer, fancier problem. Sometimes we even call that solving it.\nLooking into 2024, I expected further gains in accuracy, but also systems learning to work with an error-prone AI rather than waiting for perfect accuracy and consistency. The practice round was over; the field was warming up for the big leagues. That adjustment would put pressure on five connected parts of the industry.\nShow me the money!\nYou cannot burn an indefinite amount of capital running a fancy autocomplete. Somewhere, somebody has to explain why the result is worth the bill.\nI expected that pressure to favour efficient models and more deliberate adaptation. A smaller general capability, made good at the task that actually earns its place, could be a better investment than paying for the largest model on every request. The comparison has to include the work that succeeds, the retries and the people correcting the failures. A low price per token is a small part of that calculation.\nThe “autocompletion tax” was my name for the feeling that every extra interaction brought another charge whose relationship to useful work was difficult to see. The answer was not necessarily to avoid an API. It was to make the economics intelligible enough to choose. Capital spent understanding the task and preparing good adaptation data could buy something a larger inference bill would not.\nTalk to me like I\u0027m five years old!\nAs the stakes rose, I expected people to become less willing to pretend they understood what a system was doing or how long it would take.\nThat creates pressure for observation, explanation and control. Show the work. Explain the failure in terms the person running the operation can recognise. Give them a way to change the relevant part. A reassuring paragraph generated by the same model is not enough to establish why its answer occurred.\nThis was an engineering opportunity as well as a research problem. A system whose work could be understood would be easier to improve and easier to trust with a consequential task. The question was what kind of explanation would let the responsible person act, rather than merely admire a diagram.\nGet your basics right!\nFixing a broken process with AI gives you a broken AI-driven process.\nTake a thought experiment: can you write an objective definition of morality that your five closest friends will all accept? Even that small group may discover assumptions it has never had to articulate. Now imagine asking a model to resolve the organisation\u0027s undefined exceptions while everyone confidently calls them “the policy”.\nSome failures belong to the model. Others reveal a gap in how we have specified the work. If the people responsible cannot say what should happen in a case, the model has not been given a clear decision merely because the request arrived in a polished prompt.\nThat does not mean every process can be reduced to exhaustive rules, or that a clearer document eliminates hallucination. It means the business has to own its choices. Skip a few of the PowerPoints. Get to the one-pagers that say what we do, why we do it and where a person needs to decide. A win for the process and operations nerds, finally.\nSeparation of church and state\nI expected organisations to become clearer about three different jobs: research, fine-tuning and deployment.\nResearch explores what a model or method can do. Adaptation brings a selected capability towards a particular task. Deployment keeps the resulting application available and usable. These activities inform one another, but they need different experiments, different measures and often different people.\nThe tooling around deployment was already drawing attention. I expected more investment in adaptation: collecting useful feedback, preparing datasets, comparing candidate versions and deciding whether the new one actually improved the intended work. Versioning and A/B tests would give the improvement an observable shape. A thumbs-up counter by itself would not.\nMy 80:20 intuition was that a large share of practical success would come from doing this less spectacular work well. A company did not have to make an architectural breakthrough before learning to use what existed.\nI also expected more specialised models and better ways of combining them: a cocktail of intelligence, if you will. The combination needs an application that knows which contribution is appropriate and how to deal with disagreement. Pouring several models into the same glass does not do that for us.\nAnd, of course, FOMO\nAnyone who was anyone would try putting AI in X. Some of the combinations would resemble ideas from beer conversations years earlier, finally made feasible by a new capability. Most would still need a useful measure of whether anybody benefited.\nMy particular bet was on products with a tangible device or experience, with local models playing a large role in consumer adoption. I expected that to make profiling, latency measurement and optimisation more valuable. The software would have to fit the thing people carried or used, not just perform on an engineer\u0027s demonstration machine.\nA local model would still face the same pressure as the other four: useful work has to survive contact with cost, delay, context and ordinary human expectations.\nBetter tools under the hood\nThese pressures pointed towards engineering and productisation that could sustain the field. They also returned me to a deeper question: can we articulate the relationships a model has learned well enough to know what an intervention will change? A useful statistical association and a causal account are not interchangeable. Better tools should help us examine that difference rather than conceal it beneath a more fluent answer.\nData quality, feedback and deliberate adaptation were where I expected much of the practical work to land. From a model answer to a useful product follows the related product decision: what complete job are we promising the person who uses it?\nThe autocorrect paradox is not a reason to stop. It is a reason to notice what keeps returning. The demonstration gets better, the expectations move, and the work around the model still needs doing. Time has a weird sense of humour.\nAlex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, ImageNet Classification with Deep Convolutional Neural Networks, 2012. Its classification result is a milestone in this account, not the beginning of machine learning.\nGreg Brockman and colleagues, OpenAI Gym, 2016, describes a common interface to reinforcement-learning benchmark environments. It is distinct from the later Transformer architecture.\nAshish Vaswani and colleagues, Attention Is All You Need, 2017; Alec Radford and colleagues, Improving Language Understanding by Generative Pre-Training, 2018. The latter combines generative pre-training and task-specific fine-tuning.\nLong Ouyang and colleagues, Training language models to follow instructions with human feedback, 2022, describes supervised demonstrations and reinforcement learning from ranked outputs. Its results support the importance of adaptation; they do not establish that fine-tuning accounts for a fixed percentage of every AI product\u0027s success.\n","content":{"attributions":[{"principal":"person:harsh","role":"author"}],"description":"A decade from image recognition to conversational AI, and why the last distance to useful work keeps demanding better data, adaptation, operations and tools.","id":"content:rawthoughts-the-autocorrect-paradox","keywords":["AI fine-tuning","AI productisation","model adaptation","local AI","AI operating costs","AI explainability"],"language":"en","lifecycle":"published","modified":"2026-11-21T09:00:00+05:30","presentation":{"theme":"theme:carrier"},"published":"2023-12-30","resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","mirrors":[],"output":"blog/the-autocorrect-paradox/index.html","public_url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","url":"https://rawthoughts.in/blog/the-autocorrect-paradox/"},"route":{"aliases":[],"mirrors":[],"path":"/blog/the-autocorrect-paradox/"},"schema_type":"Article","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"The autocorrect paradox"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","mirrors":[],"output":"blog/the-autocorrect-paradox/index.html","public_url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","url":"https://rawthoughts.in/blog/the-autocorrect-paradox/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
+<script type="application/json" id="webmcp-binding">{"binding":{"contract":"publication-webmcp-v1","tools":["current_page","search"]},"currentPage":{"body_text":"The autocorrect paradox\nTime has a weird sense of humour. Its cruelty makes prediction harder. And, as usual, what follows wanders through AI, causality and economics.\nLet\u0027s begin by admitting that FOMO in this field is real. Its scale is distorted, like almost everything else around AI. I wrote this at the end of 2023, the year that made AI cool again. The expectations below belong to that moment: a decade of work behind me, and a particularly loud year ahead.\nI started working with machine learning in 2012, as an Electronics and Communication Engineering undergraduate. Digital signal processing, and more particularly digital image processing and computer vision, were my way into it. We were beginning to see flashes of what the field might become. ImageNet and AlexNet made that possibility much harder to ignore.\nAnd if you don\u0027t know what OpenAI is, good morning! It\u0027s the end of 2023 now. The world\u0027s a bit different today, but the little things are the same as ever. :)\nThen came the race. Architectures, models, datasets and infrastructure changed in front of us. My own work passed through agriculture, energy efficiency, education, emergency response, wellness and finance. I built products, teams and solutions. Some survived, some changed, and some didn\u0027t. My entrepreneurial journey developed alongside the technology, to the point that I couldn\u0027t keep up with this shit any more. But I still tried.\nAnd thank God, it was finally cool again.\nFrom AlexNet to GPT-4, the architectures had come a long way. But there was a recurring part of the work. I\u0027ll get to it. Wait.\nA playground with a much larger entrance\nI remember the reinforcement-learning experiments around OpenAI Gym: environments in which we could watch an agent learn by trying things and receiving a reward. TensorFlow and game-development tools gave more people ways to experiment. The playground kept growing.\nThe Transformer came from a different line of work, sequence modelling, with the 2017 Attention Is All You Need paper. OpenAI built its GPT work on that family of architectures and put extraordinary amounts of capital, talent and data into developing it. The history is more interesting than one invention producing the next in a straight line. The product consequence was simpler: the playground became accessible to people who could type a request.\nYou could even argue that English had become 2023\u0027s most popular programming language. You no longer needed to begin by installing a research environment.\nCalling the result a fancy autocomplete can sound dismissive. I don\u0027t mean it that way. Predicting a continuation at this scale produced a remarkable range of behaviour. The engineering achievement was enormous. Pre-training supplied broad capabilities; subsequent instruction training and human feedback helped turn those capabilities towards what people were trying to ask. They are different stages, and the chat experience depended on more than simply choosing an architecture.\nAlmost there. Again.\nHere is the recurring part: making the system fit the task.\nAcross a decade of projects, the relevant data, the training choices and the adaptation kept mattering. “Fine-tuning” names one particular form of that work, further training an existing model. It is not a catch-all for everything done to a model, and it is not the sole reason a system succeeds. But the distance between a generally impressive model and one that behaves usefully in a particular setting kept bringing me back to it.\nThe model gets almost accurate enough. Almost consistent enough. Almost ready for the person who isn\u0027t prepared to spend their day fixing its output. Another improvement moves the boundary, and a new application immediately asks something harder of it.\nThat is my autocorrect paradox. Always almost intelligent, never quite finished with the last awkward part. A system can be useful before it is perfect. The problem is what it costs to close the remaining gap, and whether the operation around it can live with the errors left over.\nBy the end of 2023, that limbo was wearing a very fancy dress: trillion-dollar markets and billion-dollar valuations. Underneath were diminishing returns: more infrastructure and operational effort to close the next gap in accuracy. As a society, we are rather good at turning a problem into a newer, fancier problem. Sometimes we even call that solving it.\nLooking into 2024, I expected further gains in accuracy, but also systems learning to work with an error-prone AI rather than waiting for perfect accuracy and consistency. The practice round was over; the field was warming up for the big leagues. That adjustment would put pressure on five connected parts of the industry.\nShow me the money!\nYou cannot burn an indefinite amount of capital running a fancy autocomplete. Somewhere, somebody has to explain why the result is worth the bill.\nI expected that pressure to favour efficient models and more deliberate adaptation. A smaller general capability, made good at the task that actually earns its place, could be a better investment than paying for the largest model on every request. The comparison has to include the work that succeeds, the retries and the people correcting the failures. A low price per token is a small part of that calculation.\nThe “autocompletion tax” was my name for the feeling that every extra interaction brought another charge whose relationship to useful work was difficult to see. The answer was to make the economics clear enough to choose, API or not. Capital spent understanding the task and preparing good adaptation data could buy something a larger inference bill would not.\nTalk to me like I\u0027m five years old!\nAs the stakes rose, I expected people to become less willing to pretend they understood what a system was doing or how long it would take.\nThat creates pressure for observation, explanation and control. Show the work. Explain the failure in terms the person running the operation can recognise. Give them a way to change the relevant part. A reassuring paragraph generated by the same model is not enough to establish why its answer occurred.\nThis was an engineering opportunity as well as a research problem. A system whose work could be understood would be easier to improve and easier to trust with a consequential task. The question was what kind of explanation would let the responsible person act, rather than merely admire a diagram.\nGet your basics right!\nFixing a broken process with AI gives you a broken AI-driven process.\nTake a thought experiment: can you write an objective definition of morality that your five closest friends will all accept? Even that small group may discover assumptions it has never had to articulate. Now imagine asking a model to resolve the organisation\u0027s undefined exceptions while everyone confidently calls them “the policy”.\nSome failures belong to the model. Others reveal a gap in how we have specified the work. If the people responsible cannot say what should happen in a case, the model has not been given a clear decision merely because the request arrived in a polished prompt.\nThat does not mean every process can be reduced to exhaustive rules, or that a clearer document eliminates hallucination. It means the business has to own its choices. Skip a few of the PowerPoints. Get to the one-pagers that say what we do, why we do it and where a person needs to decide. A win for the process and operations nerds, finally.\nSeparation of church and state\nI expected organisations to become clearer about three different jobs: research, fine-tuning and deployment.\nResearch explores what a model or method can do. Adaptation brings a selected capability towards a particular task. Deployment keeps the resulting application available and usable. These activities inform one another, but they need different experiments, different measures and often different people.\nThe tooling around deployment was already drawing attention. I expected more investment in adaptation: collecting useful feedback, preparing datasets, comparing candidate versions and deciding whether the new one actually improved the intended work. Versioning and A/B tests would give the improvement an observable shape. A thumbs-up counter by itself would not.\nMy 80:20 intuition was that a large share of practical success would come from doing this less spectacular work well. A company did not have to make an architectural breakthrough before learning to use what existed.\nI also expected more specialised models and better ways of combining them: a cocktail of intelligence, if you will. The combination needs an application that knows which contribution is appropriate and how to deal with disagreement. Pouring several models into the same glass does not do that for us.\nAnd, of course, FOMO\nAnyone who was anyone would try putting AI in X. Some of the combinations would resemble ideas from beer conversations years earlier, finally made feasible by a new capability. Most would still need a useful measure of whether anybody benefited.\nMy particular bet was on products with a tangible device or experience, with local models playing a large role in consumer adoption. I expected that to make profiling, latency measurement and optimisation more valuable. The software would have to fit the thing people carried or used, not just perform on an engineer\u0027s demonstration machine.\nA local model would still face the same pressure as the other four: useful work has to survive contact with cost, delay, context and ordinary human expectations.\nBetter tools under the hood\nThese pressures pointed towards engineering and productisation that could sustain the field. They also returned me to a deeper question: can we articulate the relationships a model has learned well enough to know what an intervention will change? A useful statistical association and a causal account are not interchangeable. Better tools should help us examine that difference rather than conceal it beneath a more fluent answer.\nData quality, feedback and deliberate adaptation were where I expected much of the practical work to land. From a model answer to a useful product follows the related product decision: what complete job are we promising the person who uses it?\nThe autocorrect paradox is not a reason to stop. It is a reason to notice what keeps returning. The demonstration gets better, the expectations move, and the work around the model still needs doing. Time has a weird sense of humour.\nAlex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, ImageNet Classification with Deep Convolutional Neural Networks, 2012. Its classification result is a milestone in this account, not the beginning of machine learning.\nGreg Brockman and colleagues, OpenAI Gym, 2016, describes a common interface to reinforcement-learning benchmark environments. It is distinct from the later Transformer architecture.\nAshish Vaswani and colleagues, Attention Is All You Need, 2017; Alec Radford and colleagues, Improving Language Understanding by Generative Pre-Training, 2018. The latter combines generative pre-training and task-specific fine-tuning.\nLong Ouyang and colleagues, Training language models to follow instructions with human feedback, 2022, describes supervised demonstrations and reinforcement learning from ranked outputs. Its results support the importance of adaptation; they do not establish that fine-tuning accounts for a fixed percentage of every AI product\u0027s success.\n","content":{"attributions":[{"principal":"person:harsh","role":"author"}],"description":"A decade from image recognition to conversational AI, and why the last distance to useful work keeps demanding better data, adaptation, operations and tools.","id":"content:rawthoughts-the-autocorrect-paradox","keywords":["AI fine-tuning","AI productisation","model adaptation","local AI","AI operating costs","AI explainability"],"language":"en","lifecycle":"published","modified":"2026-11-28T10:32:50+05:30","presentation":{"theme":"theme:carrier"},"published":"2023-12-30","resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","mirrors":[],"output":"blog/the-autocorrect-paradox/index.html","public_url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","url":"https://rawthoughts.in/blog/the-autocorrect-paradox/"},"route":{"aliases":[],"mirrors":[],"path":"/blog/the-autocorrect-paradox/"},"schema_type":"Article","site":"site:rawthoughts","structure":{"family":{"kind":"article"},"kind":"page"},"title":"The autocorrect paradox"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","mirrors":[],"output":"blog/the-autocorrect-paradox/index.html","public_url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","url":"https://rawthoughts.in/blog/the-autocorrect-paradox/"}},"search":{"fields":["title","description","keywords","route","body","notes"],"output":"search.json","page":{"content":{"description":"Find pages, articles and collections from RawThoughts.","id":"content:rawthoughts-search","language":"en","lifecycle":"published","listing":true,"presentation":{"theme":"theme:carrier"},"resolved_route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"},"route":{"aliases":[],"mirrors":[],"path":"/search/"},"site":"site:rawthoughts","slug":"search","structure":{"family":{"kind":"index"},"kind":"page"},"title":"Search"},"route":{"aliases":[],"canonical_url":"https://rawthoughts.in/search/","mirrors":[],"output":"search/index.html","public_url":"https://rawthoughts.in/search/","url":"https://rawthoughts.in/search/"}},"profile":"english","route":"/search.json","url":"https://rawthoughts.in/search.json"}}</script>
 
 
 
@@ -365,9 +397,6 @@
   
     
   
-  
-    
-    
   
   
   
@@ -396,6 +425,8 @@
     
   
     
+  <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;analytics-consent.js" async fetchpriority="low"></script>
+    
   
     
   <script type="module" src="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;enquiry-context.js" async fetchpriority="low"></script>
@@ -419,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/blog/the-autocorrect-paradox/#article","@type":"Article","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.linkedin.com/in/getharsh/"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-21T09:00:00+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2023-12-30"},"description":"A decade from image recognition to conversational AI, and why the last distance to useful work keeps demanding better data, adaptation, operations and tools.","headline":"The autocorrect paradox","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-the-autocorrect-paradox","inLanguage":"en","keywords":["AI fine-tuning","AI productisation","model adaptation","local AI","AI operating costs","AI explainability"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/blog/the-autocorrect-paradox/","@type":"WebPage","name":"The autocorrect paradox","relatedLink":["https://causality.in/blog/beyond-the-mirage/","https://causality.in/blog/the-ineffable-geometry/","https://post-agi-economics.org/blog/the-red-pill/"],"url":"https://rawthoughts.in/blog/the-autocorrect-paradox/"},"name":"The autocorrect paradox","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"The autocorrect paradox\nTime has a weird sense of humour. Its cruelty makes prediction harder. And, as usual, what follows wanders through AI, causality and economics.\nLet\u0027s begin by admitting that FOMO in this field is real. Its scale is distorted, like almost everything else around AI. I wrote this at the end of 2023, the year that made AI cool again. The expectations below belong to that moment: a decade of work behind me, and a particularly loud year ahead.\nI started working with machine learning in 2012, as an Electronics and Communication Engineering undergraduate. Digital signal processing, and more particularly digital image processing and computer vision, were my way into it. We were beginning to see flashes of what the field might become. ImageNet and AlexNet made that possibility much harder to ignore.\nAnd if you don\u0027t know what OpenAI is, good morning! It\u0027s the end of 2023 now. The world\u0027s a bit different today, but the little things are the same as ever. :)\nThen came the race. Architectures, models, datasets and infrastructure changed in front of us. My own work passed through agriculture, energy efficiency, education, emergency response, wellness and finance. I built products, teams and solutions. Some survived, some changed, and some didn\u0027t. My entrepreneurial journey developed alongside the technology, to the point that I couldn\u0027t keep up with this shit any more. But I still tried.\nAnd thank God, it was finally cool again.\nFrom AlexNet to GPT-4, the architectures had come a long way. But there was a recurring part of the work. I\u0027ll get to it. Wait.\nA playground with a much larger entrance\nI remember the reinforcement-learning experiments around OpenAI Gym: environments in which we could watch an agent learn by trying things and receiving a reward. TensorFlow and game-development tools gave more people ways to experiment. The playground kept growing.\nThe Transformer came from a different line of work, sequence modelling, with the 2017 Attention Is All You Need paper. OpenAI built its GPT work on that family of architectures and put extraordinary amounts of capital, talent and data into developing it. The history is more interesting than one invention producing the next in a straight line. The product consequence was simpler: the playground became accessible to people who could type a request.\nYou could even argue that English had become 2023\u0027s most popular programming language. You no longer needed to begin by installing a research environment.\nCalling the result a fancy autocomplete can sound dismissive. I don\u0027t mean it that way. Predicting a continuation at this scale produced a remarkable range of behaviour. The engineering achievement was enormous. Pre-training supplied broad capabilities; subsequent instruction training and human feedback helped turn those capabilities towards what people were trying to ask. They are different stages, and the chat experience depended on more than simply choosing an architecture.\nAlmost there. Again.\nHere is the recurring part: making the system fit the task.\nAcross a decade of projects, the relevant data, the training choices and the adaptation kept mattering. “Fine-tuning” names one particular form of that work, further training an existing model. It is not a catch-all for everything done to a model, and it is not the sole reason a system succeeds. But the distance between a generally impressive model and one that behaves usefully in a particular setting kept bringing me back to it.\nThe model gets almost accurate enough. Almost consistent enough. Almost ready for the person who isn\u0027t prepared to spend their day fixing its output. Another improvement moves the boundary, and a new application immediately asks something harder of it.\nThat is my autocorrect paradox. Always almost intelligent, never quite finished with the last awkward part. A system can be useful before it is perfect. The problem is what it costs to close the remaining gap, and whether the operation around it can live with the errors left over.\nBy the end of 2023, that limbo was wearing a very fancy dress: trillion-dollar markets and billion-dollar valuations. Underneath were diminishing returns: more infrastructure and operational effort to close the next gap in accuracy. As a society, we are rather good at turning a problem into a newer, fancier problem. Sometimes we even call that solving it.\nLooking into 2024, I expected further gains in accuracy, but also systems learning to work with an error-prone AI rather than waiting for perfect accuracy and consistency. The practice round was over; the field was warming up for the big leagues. That adjustment would put pressure on five connected parts of the industry.\nShow me the money!\nYou cannot burn an indefinite amount of capital running a fancy autocomplete. Somewhere, somebody has to explain why the result is worth the bill.\nI expected that pressure to favour efficient models and more deliberate adaptation. A smaller general capability, made good at the task that actually earns its place, could be a better investment than paying for the largest model on every request. The comparison has to include the work that succeeds, the retries and the people correcting the failures. A low price per token is a small part of that calculation.\nThe “autocompletion tax” was my name for the feeling that every extra interaction brought another charge whose relationship to useful work was difficult to see. The answer was not necessarily to avoid an API. It was to make the economics intelligible enough to choose. Capital spent understanding the task and preparing good adaptation data could buy something a larger inference bill would not.\nTalk to me like I\u0027m five years old!\nAs the stakes rose, I expected people to become less willing to pretend they understood what a system was doing or how long it would take.\nThat creates pressure for observation, explanation and control. Show the work. Explain the failure in terms the person running the operation can recognise. Give them a way to change the relevant part. A reassuring paragraph generated by the same model is not enough to establish why its answer occurred.\nThis was an engineering opportunity as well as a research problem. A system whose work could be understood would be easier to improve and easier to trust with a consequential task. The question was what kind of explanation would let the responsible person act, rather than merely admire a diagram.\nGet your basics right!\nFixing a broken process with AI gives you a broken AI-driven process.\nTake a thought experiment: can you write an objective definition of morality that your five closest friends will all accept? Even that small group may discover assumptions it has never had to articulate. Now imagine asking a model to resolve the organisation\u0027s undefined exceptions while everyone confidently calls them “the policy”.\nSome failures belong to the model. Others reveal a gap in how we have specified the work. If the people responsible cannot say what should happen in a case, the model has not been given a clear decision merely because the request arrived in a polished prompt.\nThat does not mean every process can be reduced to exhaustive rules, or that a clearer document eliminates hallucination. It means the business has to own its choices. Skip a few of the PowerPoints. Get to the one-pagers that say what we do, why we do it and where a person needs to decide. A win for the process and operations nerds, finally.\nSeparation of church and state\nI expected organisations to become clearer about three different jobs: research, fine-tuning and deployment.\nResearch explores what a model or method can do. Adaptation brings a selected capability towards a particular task. Deployment keeps the resulting application available and usable. These activities inform one another, but they need different experiments, different measures and often different people.\nThe tooling around deployment was already drawing attention. I expected more investment in adaptation: collecting useful feedback, preparing datasets, comparing candidate versions and deciding whether the new one actually improved the intended work. Versioning and A/B tests would give the improvement an observable shape. A thumbs-up counter by itself would not.\nMy 80:20 intuition was that a large share of practical success would come from doing this less spectacular work well. A company did not have to make an architectural breakthrough before learning to use what existed.\nI also expected more specialised models and better ways of combining them: a cocktail of intelligence, if you will. The combination needs an application that knows which contribution is appropriate and how to deal with disagreement. Pouring several models into the same glass does not do that for us.\nAnd, of course, FOMO\nAnyone who was anyone would try putting AI in X. Some of the combinations would resemble ideas from beer conversations years earlier, finally made feasible by a new capability. Most would still need a useful measure of whether anybody benefited.\nMy particular bet was on products with a tangible device or experience, with local models playing a large role in consumer adoption. I expected that to make profiling, latency measurement and optimisation more valuable. The software would have to fit the thing people carried or used, not just perform on an engineer\u0027s demonstration machine.\nA local model would still face the same pressure as the other four: useful work has to survive contact with cost, delay, context and ordinary human expectations.\nBetter tools under the hood\nThese pressures pointed towards engineering and productisation that could sustain the field. They also returned me to a deeper question: can we articulate the relationships a model has learned well enough to know what an intervention will change? A useful statistical association and a causal account are not interchangeable. Better tools should help us examine that difference rather than conceal it beneath a more fluent answer.\nData quality, feedback and deliberate adaptation were where I expected much of the practical work to land. From a model answer to a useful product follows the related product decision: what complete job are we promising the person who uses it?\nThe autocorrect paradox is not a reason to stop. It is a reason to notice what keeps returning. The demonstration gets better, the expectations move, and the work around the model still needs doing. Time has a weird sense of humour.\nAlex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, ImageNet Classification with Deep Convolutional Neural Networks, 2012. Its classification result is a milestone in this account, not the beginning of machine learning.\nGreg Brockman and colleagues, OpenAI Gym, 2016, describes a common interface to reinforcement-learning benchmark environments. It is distinct from the later Transformer architecture.\nAshish Vaswani and colleagues, Attention Is All You Need, 2017; Alec Radford and colleagues, Improving Language Understanding by Generative Pre-Training, 2018. The latter combines generative pre-training and task-specific fine-tuning.\nLong Ouyang and colleagues, Training language models to follow instructions with human feedback, 2022, describes supervised demonstrations and reinforcement learning from ranked outputs. Its results support the importance of adaptation; they do not establish that fine-tuning accounts for a fixed percentage of every AI product\u0027s success.\n","url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/blog/the-autocorrect-paradox/#article","@type":"Article","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2023-12-30"},"description":"A decade from image recognition to conversational AI, and why the last distance to useful work keeps demanding better data, adaptation, operations and tools.","headline":"The autocorrect paradox","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-the-autocorrect-paradox","inLanguage":"en","keywords":["AI fine-tuning","AI productisation","model adaptation","local AI","AI operating costs","AI explainability"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/blog/the-autocorrect-paradox/","@type":"WebPage","name":"The autocorrect paradox","relatedLink":["https://causality.in/blog/beyond-the-mirage/","https://causality.in/blog/the-ineffable-geometry/","https://post-agi-economics.org/blog/the-red-pill/"],"url":"https://rawthoughts.in/blog/the-autocorrect-paradox/"},"name":"The autocorrect paradox","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"The autocorrect paradox\nTime has a weird sense of humour. Its cruelty makes prediction harder. And, as usual, what follows wanders through AI, causality and economics.\nLet\u0027s begin by admitting that FOMO in this field is real. Its scale is distorted, like almost everything else around AI. I wrote this at the end of 2023, the year that made AI cool again. The expectations below belong to that moment: a decade of work behind me, and a particularly loud year ahead.\nI started working with machine learning in 2012, as an Electronics and Communication Engineering undergraduate. Digital signal processing, and more particularly digital image processing and computer vision, were my way into it. We were beginning to see flashes of what the field might become. ImageNet and AlexNet made that possibility much harder to ignore.\nAnd if you don\u0027t know what OpenAI is, good morning! It\u0027s the end of 2023 now. The world\u0027s a bit different today, but the little things are the same as ever. :)\nThen came the race. Architectures, models, datasets and infrastructure changed in front of us. My own work passed through agriculture, energy efficiency, education, emergency response, wellness and finance. I built products, teams and solutions. Some survived, some changed, and some didn\u0027t. My entrepreneurial journey developed alongside the technology, to the point that I couldn\u0027t keep up with this shit any more. But I still tried.\nAnd thank God, it was finally cool again.\nFrom AlexNet to GPT-4, the architectures had come a long way. But there was a recurring part of the work. I\u0027ll get to it. Wait.\nA playground with a much larger entrance\nI remember the reinforcement-learning experiments around OpenAI Gym: environments in which we could watch an agent learn by trying things and receiving a reward. TensorFlow and game-development tools gave more people ways to experiment. The playground kept growing.\nThe Transformer came from a different line of work, sequence modelling, with the 2017 Attention Is All You Need paper. OpenAI built its GPT work on that family of architectures and put extraordinary amounts of capital, talent and data into developing it. The history is more interesting than one invention producing the next in a straight line. The product consequence was simpler: the playground became accessible to people who could type a request.\nYou could even argue that English had become 2023\u0027s most popular programming language. You no longer needed to begin by installing a research environment.\nCalling the result a fancy autocomplete can sound dismissive. I don\u0027t mean it that way. Predicting a continuation at this scale produced a remarkable range of behaviour. The engineering achievement was enormous. Pre-training supplied broad capabilities; subsequent instruction training and human feedback helped turn those capabilities towards what people were trying to ask. They are different stages, and the chat experience depended on more than simply choosing an architecture.\nAlmost there. Again.\nHere is the recurring part: making the system fit the task.\nAcross a decade of projects, the relevant data, the training choices and the adaptation kept mattering. “Fine-tuning” names one particular form of that work, further training an existing model. It is not a catch-all for everything done to a model, and it is not the sole reason a system succeeds. But the distance between a generally impressive model and one that behaves usefully in a particular setting kept bringing me back to it.\nThe model gets almost accurate enough. Almost consistent enough. Almost ready for the person who isn\u0027t prepared to spend their day fixing its output. Another improvement moves the boundary, and a new application immediately asks something harder of it.\nThat is my autocorrect paradox. Always almost intelligent, never quite finished with the last awkward part. A system can be useful before it is perfect. The problem is what it costs to close the remaining gap, and whether the operation around it can live with the errors left over.\nBy the end of 2023, that limbo was wearing a very fancy dress: trillion-dollar markets and billion-dollar valuations. Underneath were diminishing returns: more infrastructure and operational effort to close the next gap in accuracy. As a society, we are rather good at turning a problem into a newer, fancier problem. Sometimes we even call that solving it.\nLooking into 2024, I expected further gains in accuracy, but also systems learning to work with an error-prone AI rather than waiting for perfect accuracy and consistency. The practice round was over; the field was warming up for the big leagues. That adjustment would put pressure on five connected parts of the industry.\nShow me the money!\nYou cannot burn an indefinite amount of capital running a fancy autocomplete. Somewhere, somebody has to explain why the result is worth the bill.\nI expected that pressure to favour efficient models and more deliberate adaptation. A smaller general capability, made good at the task that actually earns its place, could be a better investment than paying for the largest model on every request. The comparison has to include the work that succeeds, the retries and the people correcting the failures. A low price per token is a small part of that calculation.\nThe “autocompletion tax” was my name for the feeling that every extra interaction brought another charge whose relationship to useful work was difficult to see. The answer was to make the economics clear enough to choose, API or not. Capital spent understanding the task and preparing good adaptation data could buy something a larger inference bill would not.\nTalk to me like I\u0027m five years old!\nAs the stakes rose, I expected people to become less willing to pretend they understood what a system was doing or how long it would take.\nThat creates pressure for observation, explanation and control. Show the work. Explain the failure in terms the person running the operation can recognise. Give them a way to change the relevant part. A reassuring paragraph generated by the same model is not enough to establish why its answer occurred.\nThis was an engineering opportunity as well as a research problem. A system whose work could be understood would be easier to improve and easier to trust with a consequential task. The question was what kind of explanation would let the responsible person act, rather than merely admire a diagram.\nGet your basics right!\nFixing a broken process with AI gives you a broken AI-driven process.\nTake a thought experiment: can you write an objective definition of morality that your five closest friends will all accept? Even that small group may discover assumptions it has never had to articulate. Now imagine asking a model to resolve the organisation\u0027s undefined exceptions while everyone confidently calls them “the policy”.\nSome failures belong to the model. Others reveal a gap in how we have specified the work. If the people responsible cannot say what should happen in a case, the model has not been given a clear decision merely because the request arrived in a polished prompt.\nThat does not mean every process can be reduced to exhaustive rules, or that a clearer document eliminates hallucination. It means the business has to own its choices. Skip a few of the PowerPoints. Get to the one-pagers that say what we do, why we do it and where a person needs to decide. A win for the process and operations nerds, finally.\nSeparation of church and state\nI expected organisations to become clearer about three different jobs: research, fine-tuning and deployment.\nResearch explores what a model or method can do. Adaptation brings a selected capability towards a particular task. Deployment keeps the resulting application available and usable. These activities inform one another, but they need different experiments, different measures and often different people.\nThe tooling around deployment was already drawing attention. I expected more investment in adaptation: collecting useful feedback, preparing datasets, comparing candidate versions and deciding whether the new one actually improved the intended work. Versioning and A/B tests would give the improvement an observable shape. A thumbs-up counter by itself would not.\nMy 80:20 intuition was that a large share of practical success would come from doing this less spectacular work well. A company did not have to make an architectural breakthrough before learning to use what existed.\nI also expected more specialised models and better ways of combining them: a cocktail of intelligence, if you will. The combination needs an application that knows which contribution is appropriate and how to deal with disagreement. Pouring several models into the same glass does not do that for us.\nAnd, of course, FOMO\nAnyone who was anyone would try putting AI in X. Some of the combinations would resemble ideas from beer conversations years earlier, finally made feasible by a new capability. Most would still need a useful measure of whether anybody benefited.\nMy particular bet was on products with a tangible device or experience, with local models playing a large role in consumer adoption. I expected that to make profiling, latency measurement and optimisation more valuable. The software would have to fit the thing people carried or used, not just perform on an engineer\u0027s demonstration machine.\nA local model would still face the same pressure as the other four: useful work has to survive contact with cost, delay, context and ordinary human expectations.\nBetter tools under the hood\nThese pressures pointed towards engineering and productisation that could sustain the field. They also returned me to a deeper question: can we articulate the relationships a model has learned well enough to know what an intervention will change? A useful statistical association and a causal account are not interchangeable. Better tools should help us examine that difference rather than conceal it beneath a more fluent answer.\nData quality, feedback and deliberate adaptation were where I expected much of the practical work to land. From a model answer to a useful product follows the related product decision: what complete job are we promising the person who uses it?\nThe autocorrect paradox is not a reason to stop. It is a reason to notice what keeps returning. The demonstration gets better, the expectations move, and the work around the model still needs doing. Time has a weird sense of humour.\nAlex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, ImageNet Classification with Deep Convolutional Neural Networks, 2012. Its classification result is a milestone in this account, not the beginning of machine learning.\nGreg Brockman and colleagues, OpenAI Gym, 2016, describes a common interface to reinforcement-learning benchmark environments. It is distinct from the later Transformer architecture.\nAshish Vaswani and colleagues, Attention Is All You Need, 2017; Alec Radford and colleagues, Improving Language Understanding by Generative Pre-Training, 2018. The latter combines generative pre-training and task-specific fine-tuning.\nLong Ouyang and colleagues, Training language models to follow instructions with human feedback, 2022, describes supervised demonstrations and reinforcement learning from ranked outputs. Its results support the importance of adaptation; they do not establish that fine-tuning accounts for a fixed percentage of every AI product\u0027s success.\n","url":"https://rawthoughts.in/blog/the-autocorrect-paradox/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -513,6 +544,8 @@
 
 
 
+
+
 >RawThoughts</a>
     
 
@@ -539,6 +572,8 @@
 
 
 
+
+
 ><span class="shell__icon shell__icon--search" aria-hidden="true"></span><kbd data-search-shortcut aria-hidden="true">⌘ K</kbd></a>
   
 
@@ -553,6 +588,7 @@
     <nav class="frame__nav" id="publication-navigation" aria-label="Primary navigation">
       <ul>
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
@@ -575,8 +611,12 @@
 
 
 
+
+
 >Home</a><p class="frame__destination-description">Software, research and consulting that follow one question: how a person, a model, an organisation or a society with limited knowledge and resources forms a workable picture of reality, acts through it, learns from what follows and keeps agency and accountability as scale and capability grow.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
@@ -599,8 +639,12 @@
 
 
 
+
+
 >Services</a><p class="frame__destination-description">Improve one business workflow through a paid audit, an agreed build and support where needed, with product judgement and hands-on engineering.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;products&#x2F;" 
@@ -623,8 +667,12 @@
 
 
 
+
+
 >Products</a><p class="frame__destination-description">Together the products form one system a person runs, with people deciding, and each part except Scope, which brings context from Pale, Weave or both, can also be used alone.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;collections&#x2F;" 
@@ -647,8 +695,12 @@
 
 
 
+
+
 >Thoughts</a><p class="frame__destination-description">Each collection follows one question into what decides whether a capability becomes useful work: reaching people, the work AI capacity completes, responsibility in everyday practice and the design behind the products. Single arguments are on the Blog.</p></li>
+        
       
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;blog&#x2F;" 
@@ -671,8 +723,34 @@
 
 
 
+
+
  aria-current="location">Blog</a><p class="frame__destination-description">Independent arguments about workflows, useful compute, evaluation and the work around a capability.</p></li>
+        
       
+        
+        
+        <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+        
+      
+        
         
         
         <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;about&#x2F;" 
@@ -695,7 +773,10 @@
 
 
 
+
+
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
+        
       
       </ul>
     </nav>
@@ -728,6 +809,11 @@
   <script>try{var h=document.currentScript.previousElementSibling,u=h&&h.querySelector(".frame__menu"),n=h&&h.querySelector(".frame__nav");if(u&&n){u.hidden=false;var c=getComputedStyle(u).display!=="none";h.setAttribute("data-navigation-mode",c?"compact":"direct");u.setAttribute("aria-expanded",String(!c));n.setAttribute("data-collapsed",String(c))}if(h){var s=h.getBoundingClientRect().height,d=document.documentElement;d.style.setProperty("--frame-header-height",s+"px");d.style.setProperty("--frame-chrome",(["fixed","sticky"].includes(getComputedStyle(h).position)?s:0)+"px")}}catch(x){}</script>
 
   <main id="main" tabindex="-1" data-structure="page" data-family="article" data-selection-scope>
+    
+    
+    
+    
+    <p hidden data-reading-cache-status>Showing a saved copy. Reload when you’re back online.</p>
     
     
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
@@ -771,6 +857,8 @@
 
  data-gazette-destination-site="site:rawthoughts"
  data-gazette-destination-content="content:rawthoughts-articles"
+
+
 
 
 
@@ -866,6 +954,8 @@
 
 
 
+
+
 >A playground with a much larger entrance</a></li>
         
       
@@ -883,6 +973,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -910,6 +1002,8 @@
 
 
 
+
+
 >Show me the money!</a></li>
         
       
@@ -927,6 +1021,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -954,6 +1050,8 @@
 
 
 
+
+
 >Get your basics right!</a></li>
         
       
@@ -971,6 +1069,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -998,6 +1098,8 @@
 
 
 
+
+
 >And, of course, FOMO</a></li>
         
       
@@ -1015,6 +1117,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1040,7 +1144,12 @@
 
       </div>
       
-      <div class="publication-body"><p>Time has a weird sense of humour. Its cruelty makes prediction harder. And, as usual, what follows wanders through AI, causality and economics.</p>
+      
+
+  
+  
+
+<div class="publication-body"><p>Time has a weird sense of humour. Its cruelty makes prediction harder. And, as usual, what follows wanders through AI, causality and economics.</p>
 <p>Let's begin by admitting that FOMO in this field is real. Its scale is distorted, like almost everything else around AI. I wrote this at the end of 2023, the year that made AI cool again. The expectations below belong to that moment: a decade of work behind me, and a particularly loud year ahead.</p>
 <p>I started working with machine learning in 2012, as an Electronics and Communication Engineering undergraduate. Digital signal processing, and more particularly digital image processing and computer vision, were my way into it. We were beginning to see flashes of what the field might become. ImageNet and AlexNet made that possibility much harder to ignore.<sup class="footnote-ref"><a href="#fn-note-616c65786e6574" id="fnref-note-616c65786e6574" data-footnote-ref>1</a></sup></p>
 <p>And if you don't know what OpenAI is, good morning! It's the end of 2023 now. The world's a bit different today, but the little things are the same as ever. :)</p>
@@ -1062,7 +1171,7 @@
 <h2 id="show-me-the-money">Show me the money!</h2>
 <p>You cannot burn an indefinite amount of capital running a fancy autocomplete. Somewhere, somebody has to explain why the result is worth the bill.</p>
 <p>I expected that pressure to favour efficient models and more deliberate adaptation. A smaller general capability, made good at the task that actually earns its place, could be a better investment than paying for the largest model on every request. The comparison has to include the work that succeeds, the retries and the people correcting the failures. A low price per token is a small part of that calculation.</p>
-<p>The “autocompletion tax” was my name for the feeling that every extra interaction brought another charge whose relationship to useful work was difficult to see. The answer was not necessarily to avoid an API. It was to make the economics intelligible enough to choose. Capital spent understanding the task and preparing good adaptation data could buy something a larger inference bill would not.</p>
+<p>The “autocompletion tax” was my name for the feeling that every extra interaction brought another charge whose relationship to useful work was difficult to see. The answer was to make the economics clear enough to choose, API or not. Capital spent understanding the task and preparing good adaptation data could buy something a larger inference bill would not.</p>
 <h2 id="talk-to-me-like-i-m-five-years-old">Talk to me like I'm five years old!</h2>
 <p>As the stakes rose, I expected people to become less willing to pretend they understood what a system was doing or how long it would take.</p>
 <p>That creates pressure for observation, explanation and control. Show the work. Explain the failure in terms the person running the operation can recognise. Give them a way to change the relevant part. A reassuring paragraph generated by the same model is not enough to establish why its answer occurred.</p>
@@ -1102,6 +1211,10 @@
 </li>
 </ol>
 </section>
+
+  <span class="publication-depth" aria-hidden="true">
+    <span data-reading-depth="25"></span><span data-reading-depth="50"></span><span data-reading-depth="75"></span><span data-reading-depth="100"></span>
+  </span>
 </div>
 
       
@@ -1123,7 +1236,7 @@
 
 <dl class="reading-credit">
   <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" 
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
 
 
   
@@ -1143,7 +1256,9 @@
  data-gazette-destination-theme="theme:chronicle"
  
 
+
  rel="author"
+
 
 
  aria-describedby=" crossing-description"
@@ -1151,7 +1266,7 @@
 </dd></div>
   
   <div class="reading-date"><dt>Published</dt> <dd><time datetime="2023-12-30">30 December 2023</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-21T09:00:00+05:30">21 November 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
 </dl>
 
 
@@ -1189,6 +1304,8 @@
 
 
 
+
+
 >AI fine-tuning</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=AI%20productisation" 
@@ -1210,6 +1327,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1241,6 +1360,8 @@
 
 
 
+
+
 >model adaptation</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=local%20AI" 
@@ -1262,6 +1383,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1293,6 +1416,8 @@
 
 
 
+
+
 >AI operating costs</a></li>
 
 <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=AI%20explainability" 
@@ -1314,6 +1439,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1356,6 +1483,38 @@
   <ul>
   
     <li class="reading-card card-surface">
+      <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;blog&#x2F;machine-learning-is-flat&#x2F;" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-machine-learning-is-flat"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Machine learning is flat!</a></h3>
+      <p>An argument about the vocabulary between machine-learning researchers, the people affected by their systems and those asked to govern them.</p>
+      
+    </li>
+  
+    <li class="reading-card card-surface">
       <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;causality.in&#x2F;blog&#x2F;beyond-the-mirage&#x2F;" 
 
 
@@ -1375,6 +1534,8 @@
 
  data-gazette-destination-theme="theme:lattice"
  
+
+
 
 
 
@@ -1409,6 +1570,8 @@
 
 
 
+
+
  aria-describedby=" crossing-description"
 >The ineffable geometry</a></h3>
       <p>A vocabulary we do not yet share, a line through an imagined time, and an early hunch about geometry, causality and intelligence.</p>
@@ -1435,6 +1598,8 @@
 
  data-gazette-destination-theme="theme:folio"
  
+
+
 
 
 
@@ -1469,39 +1634,11 @@
 
 
 
+
+
  aria-describedby=" crossing-description"
 >From a model answer to a useful product</a></h3>
       <p>Product judgment connects model behaviour to a user&#x27;s task, the surrounding operation and a way to recover.</p>
-      
-    </li>
-  
-    <li class="reading-card card-surface">
-      <h3><a class="reading-related__title" href="https:&#x2F;&#x2F;causality.in&#x2F;blog&#x2F;entropy-and-a-learning-mind&#x2F;" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="cross-site"
- data-relationship="crossing"
-
- data-gazette-destination-site="site:causality"
- data-gazette-destination-content="content:causality-entropy-and-a-learning-mind"
-
-
- data-gazette-destination-theme="theme:lattice"
- 
-
-
-
-
- aria-describedby=" crossing-description"
->Entropy and a learning mind</a></h3>
-      <p>A broken mug starts an early question about neural networks: what happens to useful initial intuitions when learning never stops?</p>
       
     </li>
   
@@ -1558,6 +1695,8 @@
 
 
 
+
+
 >Learn More</a>
 </div>
 </section>
@@ -1570,8 +1709,10 @@
   
 
 
+
 <span id="crossing-description" hidden>Opens another publication</span>
 <span id="external-description" hidden>Leaves this site</span>
+<span id="new-tab-description" hidden>Opens in a new tab</span>
 
 
   
@@ -1587,7 +1728,7 @@
     
     
     
-    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Display settings" hidden>
+    <section class="shell__tenant" data-tenant="settings" data-tenant-title="Settings" hidden>
       <fieldset class="shell__setting" data-setting="color-mode">
         <legend>Colour mode</legend>
         <div class="shell__setting-options">
@@ -1615,6 +1756,8 @@
 
   
 
+  
+
 
 
 
@@ -1642,6 +1785,52 @@
 
   
 
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+<fieldset class="shell__setting" data-analytics-consent aria-describedby="analytics-description"
+  data-status-off="Analytics is off."
+  data-status-loading="Turning analytics on…"
+  data-status-on="Analytics is on for this site. Choose Keep analytics off to stop."
+  data-status-failed="Analytics could not start. It remains off."
+  data-status-reload="Analytics is on for this site. Reload this page to resume measurement here." hidden>
+  <legend>Google Analytics</legend>
+  <p id="analytics-description">May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it.</p>
+  <div class="shell__setting-options">
+    <label><input type="radio" name="analytics-consent" value="allow">Allow analytics</label>
+    <label><input type="radio" name="analytics-consent" value="decline" checked>Keep analytics off</label>
+  </div>
+  <p class="shell__status" role="status" data-analytics-status>Analytics is off.</p>
+  <p class="shell__status" role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+  <button type="button" class="control control--secondary" data-analytics-reload hidden>Reload page</button>
+  <script type="application/json" data-analytics-binding>{"binding":{"contract":"publication-analytics-v1","measurement_id":"G-ZNG4MF79EH"},"consentVersion":"six-site-funnel-v3","publicPageUrl":"https://rawthoughts.in/blog/the-autocorrect-paradox/","campaigns":"youtube/social/rawthoughts-ecosystem/getharsh-channel, youtube/social/rawthoughts-ecosystem/rawthoughts-channel, youtube/social/rawthoughts-ecosystem/sleepwalker-channel, linkedin/social/rawthoughts-ecosystem/rawthoughts-page","coordinates":{"site":"site:rawthoughts","content":"content:rawthoughts-the-autocorrect-paradox"}}</script>
+</fieldset>
+<div class="analytics-banner-anchor">
+<aside class="analytics-banner" data-analytics-banner aria-labelledby="analytics-banner-title" hidden>
+  <h2 id="analytics-banner-title">Optional analytics</h2>
+  <p>May we use Google Analytics to see which pages you read, how far you read and which links you follow? It helps us make the site easier to use and decide what to write about next. The <a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;">Privacy notice</a> explains what we collect and how we use it. You can change your choice in <a href="#analytics-description" data-command-trigger="settings" aria-haspopup="dialog" hidden>Settings</a>.</p>
+  <div class="analytics-banner__choices">
+    <button class="control control--secondary" type="button" data-analytics-choice="allow">Allow analytics</button>
+    <button class="control control--secondary" type="button" data-analytics-choice="decline">Keep analytics off</button>
+  </div>
+  <p role="status" data-analytics-storage hidden>Analytics is off. Your browser could not save your choice.</p>
+</aside>
+</div>
 
 
       
@@ -1682,6 +1871,8 @@
 
 
 
+
+
   <footer class="frame__footer" aria-label="Site footer">
     <div class="frame__footer-main">
       <div class="frame__footer-profile">
@@ -1703,6 +1894,8 @@
         
           
         
+          
+        
       
         <a class="frame__brand frame__footer-brand" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;" 
 
@@ -1712,6 +1905,8 @@
  data-relationship="native"
 
  data-gazette-destination-site="site:rawthoughts"
+
+
 
 
 
@@ -1748,6 +1943,8 @@
 
 
 
+
+
 >Gazette</a> · <a class="frame__footer-theme" href="https:&#x2F;&#x2F;github.com&#x2F;getHarshOnline&#x2F;gazette-theme-carrier" 
 
 
@@ -1759,7 +1956,9 @@
 
 
 
+
  rel=" external"
+
 
 
  aria-describedby=" external-description"
@@ -1786,13 +1985,18 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->Email</a></li>
+ class="frame__footer-icon" aria-label="Email"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Email</span></a></li>
         
         
+          
+          
           
           
           
@@ -1807,11 +2011,41 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->GitHub</a></li>
+ class="frame__footer-icon" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">GitHub</span></a></li>
+          
+          
+          
+          
+          
+          
+          <li><a href="https:&#x2F;&#x2F;linkedin.rawthoughts.in&#x2F;" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+ class="frame__footer-icon" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">LinkedIn</span></a></li>
+          
+          
           
           
           
@@ -1827,11 +2061,16 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->X</a></li>
+ class="frame__footer-icon" aria-label="X"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">X</span></a></li>
+          
+          
           
           
           
@@ -1847,11 +2086,14 @@
 
 
 
+
  rel=" external"
 
 
+
  aria-describedby=" external-description"
->YouTube</a></li>
+ class="frame__footer-icon" aria-label="YouTube"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">YouTube</span></a></li>
           
           
         
@@ -1905,7 +2147,31 @@
 
 
 
+
+
 >Services</a></li>
+    
+      
+      
+      <li><a href="https:&#x2F;&#x2F;newsletter.rawthoughts.in&#x2F;subscribe" data-analytics-action="newsletter-footer" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+ target="_blank"
+ rel=" noopener external"
+
+
+
+ aria-describedby=" external-description new-tab-description"
+>Newsletter</a></li>
+      
     
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;privacy&#x2F;" 
 
@@ -1922,6 +2188,8 @@
 
  data-gazette-destination-theme="theme:carrier"
  
+
+
 
 
 
@@ -1949,9 +2217,12 @@
 
 
 
+
+
 >Terms</a></li>
     
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;sitemap.xml" 
 
 
@@ -1967,8 +2238,11 @@
 
 
 
+
+
  type="application&#x2F;xml">Sitemap</a></li>
     
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;llms.txt" 
 
 
@@ -1984,10 +2258,17 @@
 
 
 
- type="text&#x2F;plain">llms.txt</a></li>
+
+
+ type="text&#x2F;plain" class="frame__footer-icon" aria-label="llms.txt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+  <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">llms.txt</span></a></li>
     
     
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.xml" 
 
 
@@ -2000,11 +2281,22 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;atom+xml" rel="alternate">Atom</a></li>
+
+ type="application&#x2F;atom+xml" class="frame__footer-icon" aria-label="Atom"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">
+    <ellipse cx="8" cy="8" rx="7.25" ry="3"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(60 8 8)"/>
+    <ellipse cx="8" cy="8" rx="7.25" ry="3" transform="rotate(120 8 8)"/>
+  </g>
+  <circle cx="8" cy="8" r="1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">Atom</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;feed.json" 
 
 
@@ -2017,11 +2309,17 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;feed+json" rel="alternate">JSON Feed</a></li>
+
+ type="application&#x2F;feed+json" class="frame__footer-icon" aria-label="JSON Feed"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.114 8.063V7.9c1.005-.102 1.497-.615 1.497-1.6V4.503c0-1.094.39-1.538 1.354-1.538h.273V2h-.376C3.25 2 2.49 2.759 2.49 4.352v1.524c0 1.094-.376 1.456-1.49 1.456v1.299c1.114 0 1.49.362 1.49 1.456v1.524c0 1.593.759 2.352 2.372 2.352h.376v-.964h-.273c-.964 0-1.354-.444-1.354-1.538V9.663c0-.984-.492-1.497-1.497-1.6M13.886 7.9v.163c-1.005.103-1.497.616-1.497 1.6v1.798c0 1.094-.39 1.538-1.354 1.538h-.273v.964h.376c1.613 0 2.372-.759 2.372-2.352v-1.524c0-1.094.376-1.456 1.49-1.456V7.332c-1.114 0-1.49-.362-1.49-1.456V4.352C13.51 2.759 12.75 2 11.138 2h-.376v.964h.273c.964 0 1.354.444 1.354 1.538V6.3c0 .984.492 1.497 1.497 1.6"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">JSON Feed</span></a></li>
     
+      
+      
+      
       <li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;rss.xml" 
 
 
@@ -2034,10 +2332,14 @@
 
 
 
+ rel="alternate"
 
 
 
- type="application&#x2F;rss+xml" rel="alternate">RSS</a></li>
+
+ type="application&#x2F;rss+xml" class="frame__footer-icon" aria-label="RSS"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+  <path d="M5.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-3-8.5a1 1 0 0 1 1-1c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1 6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1-1-1"/></svg>
+<span class="frame__footer-icon-label" aria-hidden="true">RSS</span></a></li>
     
     
     </ul>

@@ -4,7 +4,7 @@ Title: Systems
 
 Together [the products](https://rawthoughts.in/products/) form one system a person runs, with people deciding: the records hold the world, something is observed, a person decides what to do about it, a direction can be tried before anyone commits to it, the act goes out, and its outcome returns as a record that shapes what is learned next. The journeys here and RawFish's collection take up four of its parts as problems of their own; the records [Weave](https://rawthoughts.in/weave/) keeps and the publication [Gazette](https://rawthoughts.in/gazette/) sends out are introduced on their own pages.
 
-Agents decide far more often than people, so by the time one writes, what it read has usually changed. That is the problem the products share: a read has to say what else needs reading, and a change has to be tried for what it affects before it is made.
+Agents decide far more often than people, so by the time one writes, what it read has usually changed. That is the problem the products share: whatever an agent reads has to tell it what else to read, and a change has to be tried against what it affects before it is made.
 
 A product changes, and an essay describing it needs another look. Its user guide may still be accurate. A research article may explain an earlier experiment whose result has not changed at all. Knowing that all three mention the product does not tell you which claims need revision. You need the particular relationship between each account and the work it describes.
 

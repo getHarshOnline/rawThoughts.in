@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 An agent's procedure and its model work together. Changing the instructions can improve a task without changing any weights; replacing the model can improve the same task while making those instructions less effective. When both change at once, an attractive result can conceal which change helped, which harmed and what the combination depends on.
 
-[Pale](https://rawthoughts.in/pale/) supports improvement without making the live operation an experiment whose conditions keep moving. It separates evidence produced during work from candidates developed afterwards. That separation is useful scientifically as well as operationally: it gives a comparison something stable to compare.
+[Pale](https://rawthoughts.in/pale/) lets you improve the system without turning live work into an experiment whose conditions keep moving. It keeps the evidence produced during work apart from the candidates built afterwards. That separation helps the science and the operation alike: it gives a comparison something stable to compare.
 
 <a id="two-changes-are-not-one-treatment"></a>
 
@@ -25,25 +25,25 @@ Consider a hypothetical document-comparison task. The current procedure tells an
 | Model change | Current | New | 78 |
 | Joint change | Revised | New | 80 |
 
-They show why the joint arm is insufficient. It improves on the current system but performs worse than the revised procedure with the current model. On this acceptance scale, adding the separate gains would have suggested 90; the joint result is 80. The interaction is:
+The four results show why testing the joint change alone is not enough. The joint change improves on the current system but performs worse than the revised procedure with the current model. On this acceptance scale, adding the separate gains would have suggested 90; the joint result is 80. The interaction is:
 
 $$
 \Delta_{\text{interaction}} = 80-82-78+70=-10\text{ percentage points}.
 $$
 
-The revised procedure gains 12 points with the current model but only two with the new one. That difference is the interaction. Its interpretation depends on the scale, and this toy table supplies no estimate of uncertainty, but it exposes a possibility an old-versus-new comparison would miss.
+The revised procedure gains 12 points with the current model but only two with the new one. That difference is the interaction. How to read it depends on the scale, and the table carries no estimate of uncertainty, but it shows a possibility an old-versus-new comparison would miss.
 
-The new model might follow the extra instruction differently, or spend its effort explaining definitions while overlooking a numerical exception. A different case mix could reverse the ordering. The experiment therefore needs the separate arms, the same cases and a closer account of where errors moved. “Newer” cannot do that explanatory work.
+The new model might follow the extra instruction differently, or spend its effort explaining definitions while overlooking a numerical exception. A different case mix could reverse the ordering. The experiment therefore needs the separate configurations, the same cases and a closer account of where errors moved. “Newer” cannot do that explanatory work.
 
 <a id="improving-a-procedure-is-a-real-learning-problem"></a>
 
 ## Improving a procedure is a real learning problem
 
-Natural-language procedures are more than wrappers around a model. They can specify an order of inspection, preserve a distinction, add a useful stopping condition or remove a distracting step. Their changes are executable through the agent's behaviour even though the changed artifact is text.
+Natural-language procedures are more than wrappers around a model. They can specify an order of inspection, preserve a distinction, add a useful stopping condition or remove a distracting step. Editing them changes what the agent does, even though the only thing edited is text.
 
-[Microsoft's SkillOpt](https://github.com/microsoft/SkillOpt) explores this text-space approach with a frozen target model, trajectory-driven edits and validation-gated candidates. That supplies a useful mechanism to investigate, not a guarantee that a procedure will transfer to a different task or harness. A candidate can overfit the recurring mistake that inspired it, and an instruction that helps one class of case can damage another.
+[Microsoft's SkillOpt](https://github.com/microsoft/SkillOpt) explores this text-space approach with a frozen target model, trajectory-driven edits and validation-gated candidates. That is a useful mechanism to investigate, with no guarantee that a procedure will transfer to a different task or harness. A candidate can overfit the recurring mistake that inspired it, and an instruction that helps one class of case can damage another.
 
-In the document example, “always reject a changed definition” could remove some false comparisons while incorrectly rejecting a harmless renamed field. The useful procedure must help the agent determine the consequence of the change, rather than teach it a reflex. Retained capabilities and difficult alternatives belong in evaluation alongside the targeted failure.
+In the document example, “always reject a changed definition” could remove some false comparisons while incorrectly rejecting a harmless renamed field. The useful procedure must help the agent determine the consequence of the change, rather than teach it a reflex. So what the agent already did well, and hard cases like the renamed field, belong in the evaluation alongside the failure the change targets.
 
 <a id="the-comparison-has-a-world-around-it"></a>
 
@@ -51,11 +51,11 @@ In the document example, “always reject a changed definition” could remove s
 
 The model and procedure are not the only things that determine performance. Available documents, tools, task definitions, runtime settings and the evaluator all affect what a configuration can do. If the revised procedure receives a clearer document or a more forgiving evaluator, its apparent gain cannot be assigned to the procedure alone.
 
-Pale's design therefore starts an adaptive branch from a fixed account of the relevant conditions. Candidate generation may inspect a defined training set and use feedback to search. Validation helps choose among candidates; [a later held-out evaluation](https://causality.in/reckon/) (on Causality) asks whether the selected candidate still helps. Reusing that final evaluation repeatedly as search feedback changes its role: it is no longer an untouched comparison.
+So Pale's design starts an adaptive branch from a fixed account of the conditions that matter. The search for candidates may inspect a defined set of training cases and use feedback to decide where to look next. Validation helps choose among candidates; [a later held-out evaluation](https://causality.in/reckon/) (on Causality) asks whether the selected candidate still helps. Reusing that final evaluation repeatedly as search feedback changes its role: it is no longer an untouched comparison.
 
-An evaluator used to reward the search also needs independent scrutiny. A model can produce fluent explanations that satisfy another model while still missing the actual difference in the documents. A native check, an independently prepared reference or appropriately reviewed cases can test a different part of the result. Disagreement is informative because the evaluators may be measuring different achievements.
+An evaluator used to reward the search also needs independent scrutiny. A model can produce fluent explanations that satisfy another model while still missing the actual difference in the documents. A native check, an independently prepared reference or appropriately reviewed cases can test a different part of the result. When the evaluators disagree, that tells you something: they may be measuring different parts of the result.
 
-The operational cost matters too. A procedure that reduces mistakes by doubling every read may be worthwhile for a consequential decision and unsuitable for a routine one. Acceptance, time, resource use and consequential errors remain separately interpretable; their trade-off belongs to the task being improved.
+The operational cost matters too. A procedure that reduces mistakes by doubling every read may be worthwhile for a consequential decision and unsuitable for a routine one. Keep acceptance, time, resource use and consequential errors as separate measurements; how to trade them off belongs to the task being improved.
 
 <a id="a-successor-rather-than-a-moving-target"></a>
 

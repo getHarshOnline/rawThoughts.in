@@ -28,7 +28,7 @@ The question is consequential for a buyer or programme operator. If an allocatio
 
 The [compute portal's allocation register](https://compute.indiaai.gov.in/endusers), observed on 3 and 24 September, provided columns for applicants, providers, allocated equipment, project duration, allocation dates and start-by dates. With project rows, those fields would identify who received an award and when use was expected to begin. The observed columns did not report consumed hours, expiry, queueing, service reliability, completion or attributable output for the same projects.
 
-The seven user-category counters summed to 301 on 3 September and 304 on 24 September: two more Startups & MSMEs and one more Early-stage startup. Those are changes in the portal’s user counters, not a consumption series or a reconciliation of the 237 projects. The saved calculation below compares the counters, the allocation fields and the two August reports. Both captured tables retain their headings but no project rows; those were requested separately by the page. The dated responses needed to match individual projects are missing.
+The seven user-category counters summed to 301 on 3 September and 304 on 24 September: two more Startups & MSMEs and one more Early-stage startup. Those are counts of users by category; a series of consumed hours, or a reconciliation of the 237 projects, would need other records. Individual projects cannot be matched either: the two September copies of the register kept the column headings but not the project rows, which the page loads in a separate request, and those dated responses are missing. The saved calculation below compares the counters, the allocation fields and the two August reports.
 
 The client script used a `startusedate` field to populate the start-by column. A field name alone cannot establish that a workload actually started. The public presentation has to tell us which event is being recorded.
 
@@ -38,15 +38,15 @@ An [allocation service-level commitment](https://compute.indiaai.gov.in/sla) als
 
 ## One provider's trace from allocated compute to released models
 
-The evidence is not all unresolved allocation. In its [6 March model release](https://www.sarvam.ai/blogs/sarvam-30b-105b), Sarvam says it trained its 30B and 105B models in India on IndiaAI compute, released their weights and put them into production services. Its earlier [Indus launch](https://www.sarvam.ai/blogs/introducing-indus) described limited-beta access and a waitlist under constrained compute capacity.
+Some of the compute can be followed to a result. In its [6 March model release](https://www.sarvam.ai/blogs/sarvam-30b-105b), Sarvam says it trained its 30B and 105B models in India on IndiaAI compute, released their weights and put them into production services. Its earlier [Indus launch](https://www.sarvam.ai/blogs/introducing-indus) described limited-beta access and a waitlist under constrained compute capacity.
 
-That account connects supplied compute to identifiable model artifacts and services, while also showing that service access can remain constrained after the model exists. It is a provider's account of particular outputs, not an independently reconciled conversion rate for all programme-supported projects. It nevertheless prevents the national argument from collapsing into “nothing was delivered.” Some useful work can be visible while the portfolio-wide denominator remains unresolved.
+That account connects supplied compute to identifiable model artifacts and services, while also showing that service access can remain constrained after the model exists. It is one provider's account of particular outputs, and it is enough to keep the national argument from collapsing into “nothing was delivered.” Some useful work can be visible while the portfolio-wide denominator remains unresolved: the account gives no independently reconciled conversion rate across all programme-supported projects.
 
 <a id="the-strongest-alternative-is-reporting-lag"></a>
 
 ## The strongest alternative is reporting lag
 
-Perhaps the sanctioned hours had already become real use, and “accessed” was a reasonable shorthand for that transition. Perhaps the prototypes and deployments were early results that simply had not been joined to the compute register publicly. That would be a reporting gap rather than a delivery failure. The absence of the join cannot decide which explanation is right.
+Perhaps the sanctioned hours had already become real use, and “accessed” was a reasonable shorthand for that transition. Perhaps the prototypes and deployments were early results that simply had not been joined to the compute register publicly. That would be a reporting gap rather than a delivery failure. Without that link in the public records, we cannot tell which explanation is right.
 
 A useful next table would follow the same supported project cohort from approved or sanctioned hours into started and consumed hours, expired or cancelled allocations, service performance, completed work and output identifiers. It would state the observation interval and define the stages. Projects whose completion takes longer should remain visible as continuing work rather than disappear from the denominator.
 

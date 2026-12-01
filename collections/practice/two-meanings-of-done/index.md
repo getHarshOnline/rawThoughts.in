@@ -24,7 +24,7 @@ Suppose the decision concerns renewal among existing customers, but the table co
 
 ## A child task does not close its parent's goal
 
-An application can report that it wrote a file. A deployment system can report that it uploaded a build. Neither alone proves that the intended reader can use the document or that the approved website is being served correctly. The parent goal has its own completion conditions. It can use the child's evidence without replacing those conditions with the easiest observable success signal. Otherwise a green step conceals unfinished work at the next boundary.
+An application can report that it wrote a file. A deployment system can report that it uploaded a build. Neither alone proves that the intended reader can use the document or that the approved website is being served correctly. The parent goal has its own conditions for being done. It can use what the child task shows without swapping those conditions for whichever success signal is easiest to see. Otherwise a green step hides unfinished work at the next handoff.
 
 <a id="acceptance-must-belong-to-someone"></a>
 
@@ -42,7 +42,7 @@ The analyst's team may review its own work before delivery. It can confirm that 
 
 A publication makes the distinction particularly clear. [Gazette](https://rawthoughts.in/gazette/) can compose an article from its source, resolve its links and produce the pages. The person preparing the site can inspect those pages and establish that the requested build was delivered correctly. The publisher still has to accept the finished words, images and claims for release. After release, checking what readers actually receive answers another question again. A successful build is evidence for that sequence, not a substitute for the publisher's judgement.
 
-In [Pale's](https://rawthoughts.in/pale/) design, coordination keeps those results with the work they establish and leaves each acceptance with its owner. The same distinction matters when people use Gazette directly: a draft can be ready for review while publication remains undecided.
+In [Pale's](https://rawthoughts.in/pale/) design, coordination keeps each result with the work it shows was done and leaves each acceptance with its owner. The same distinction matters when people use Gazette directly: a draft can be ready for review while publication remains undecided.
 
 <a id="closing-the-handoff"></a>
 

@@ -16,11 +16,11 @@ That is a different problem from finding a faster link between GPUs. Geography c
 
 ## Independent generation around a connected learner
 
-A rollout records a policy attempting a task: generated tokens, or actions and observations in an environment, together with the information needed to evaluate and learn from that attempt. It is data produced for learning, not a guarantee that the answer is right or a transparent account of how the model thinks.
+A rollout records a policy attempting a task: generated tokens, or actions and observations in an environment, together with the information needed to evaluate and learn from that attempt. It is data produced for learning: a record of what the policy did, right or wrong, without an account of how the model thinks.
 
-Distributing rollout generation need not mean distributing every gradient update across the same wide-area network. The learner can retain its tightly connected training cluster while remote workers generate sequences independently. The expensive coordination boundary then moves: model versions travel out; training data comes back. This complements rather than replaces the questions about [parallelism inside a cluster](https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/).
+Distributing rollout generation need not mean distributing every gradient update across the same wide-area network. The learner can retain its tightly connected training cluster while remote workers generate sequences independently. The expensive coordination boundary then moves: model versions travel out; training data comes back. This sits alongside the questions about [parallelism inside a cluster](https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/).
 
-There is a concrete public example. The May 2025 INTELLECT-2 report separates trusted central policy updates from geographically distributed inference workers, with weight broadcasts and checks on returned data. Its described deployment retains central orchestration and discovery. The distribution of workers therefore does not imply that every coordinating function is decentralized. [INTELLECT-2 technical report, sections 2 and 3](https://arxiv.org/html/2505.07291v1).
+There is a concrete public example. The May 2025 INTELLECT-2 report separates trusted central policy updates from geographically distributed inference workers, with weight broadcasts and checks on returned data. Orchestration and discovery stayed central. [INTELLECT-2 technical report, sections 2 and 3](https://arxiv.org/html/2505.07291v1).
 
 This arrangement makes geography less restrictive for one part of the experiment. Generating independent attempts can move towards available compute while the learner retains the tightly coordinated update. Its usefulness depends on which exchanges must block progress and which can overlap with other work.
 
@@ -37,15 +37,15 @@ Consider an illustrative sequence. A worker receives policy version 10 and begin
 | Return | Supplies the version-10 trajectory | Receives it under version 12 | Is execution genuine, and is this trajectory admissible? |
 | Update decision | Waits for its recorded disposition | Uses or rejects the returned data | Did checking and lag consume the economic advantage? |
 
-The record makes a rejection intelligible. “Late” otherwise compresses a coordination problem, a learning constraint and possibly a payment dispute into one word.
+With that record, a rejection can be explained. “Late” otherwise compresses a coordination problem, a learning constraint and possibly a payment dispute into one word.
 
 Policy lag is more than a stale file. Different policies assign different probabilities to actions. Using data produced by one policy to update another changes the learning problem. IMPALA made this distinction explicit in 2018: actors send experience to learners, and the learner can advance while an actor is still collecting it. The paper's V-trace correction addresses that actor-critic mismatch. Another learning recipe still needs its own justified treatment of policy lag. [IMPALA paper, sections 3 and 4](https://arxiv.org/html/1802.01561v3).
 
 The returned record needs to identify the policy, task, environment and reward definition that produced it, along with behaviour probabilities where the learning algorithm requires them. Those facts give the learner something a timestamp cannot: the relationship between the attempt it received and the update it is about to make.
 
-An admission rule can then say what lag is supported and what happens outside it. That rule needs evidence from the selected learning recipe. A number of tolerated versions demonstrated for one model, task distribution and update rate is not a universal time allowance. Two updates can represent a small or a large change; one long rollout can span very different amounts of learning in different runs.
+An admission rule can then say what lag is supported and what happens outside it. That rule needs evidence from the selected learning recipe. A tolerated lag, counted in versions and shown for one model, task distribution and update rate, holds for that setting. Two updates can represent a small or a large change; one long rollout can span very different amounts of learning in different runs.
 
-The INTELLECT-2 report describes delayed rollout generation and the rejection or disposal of outdated-checkpoint data. That is evidence of a managed trade-off, not unlimited tolerance for delay. [INTELLECT-2 technical report, sections 2.2 and 3.2](https://arxiv.org/html/2505.07291v1).
+The INTELLECT-2 report describes delayed rollout generation and the rejection or disposal of outdated-checkpoint data. That is a managed trade-off: the system tolerates some delay and discards data that arrives beyond it. [INTELLECT-2 technical report, sections 2.2 and 3.2](https://arxiv.org/html/2505.07291v1).
 
 <a id="three-questions-about-one-returned-answer"></a>
 
@@ -59,7 +59,7 @@ Third, is the returned record suitable for this update? A correct answer generat
 
 The learning loop needs all three distinctions. It can admit a genuine failure because that failure contains useful information, reject a correct answer because it arrived under an unsupported policy, or reject fabricated work before task evaluation begins.
 
-TOPLOC addresses the execution question through compact representations of intermediate activations, checking consistency with the authorized model configuration. Its paper evaluates detection of changes to models, prompts and precision. That is narrower than proving an answer true, and the reported empirical coverage is not a universal guarantee against every possible adversary. [TOPLOC, ICML 2025](https://proceedings.mlr.press/v267/ong25a.html).
+TOPLOC addresses the execution question through compact representations of intermediate activations, checking consistency with the authorised model configuration. Its paper evaluates detection of changes to models, prompts and precision. That is narrower than proving an answer true, and its reported coverage holds for the changes the paper tested. [TOPLOC, ICML 2025](https://proceedings.mlr.press/v267/ong25a.html).
 
 <a id="a-worker-can-optimize-the-wrong-thing"></a>
 
@@ -67,7 +67,7 @@ TOPLOC addresses the execution question through compact representations of inter
 
 Once contributors receive compensation, the returned data is also an economic object. A payment rule changes what it is rational to submit.
 
-Paying only for correct answers can favor easy tasks if workers choose the tasks themselves. Paying only for long sequences can encourage useless length. Paying for every delivered file can encourage duplicates. These are possible failure modes of hypothetical rules, not claims that a particular network suffers them. They show why the incentive must be evaluated alongside task assignment, execution checking and admission.
+Consider three possible payment rules. Paying only for correct answers can favour easy tasks if workers choose the tasks themselves. Paying only for long sequences can encourage useless length. Paying for every delivered file can encourage duplicates. Test the payment rule alongside task assignment, execution checking and admission.
 
 A penalty is only as useful as the evidence that triggers it. The operator must distinguish cheating from a corrupted transfer, an unsupported configuration or work that became stale while in flight. Otherwise, a mechanism intended to improve trust can punish honest work for a coordination failure. Sampling checks also require a threat model: what is sampled, when contributors can learn the selection, and which attacks that selection can expose.
 
@@ -77,7 +77,7 @@ Task selection also determines where generation can run. A worker that sees a pr
 
 ## The economics of admitted trajectories
 
-Asynchrony can let a worker generate while a learner trains or a new checkpoint travels. It can hide a wait from the critical path. It does not eliminate the bytes transferred, the resources used for checking or the consequences of arriving too late.
+Asynchrony can let a worker generate while a learner trains or a new checkpoint travels. That overlap can shorten the wait. The system still pays to transfer and check each result, and data can still arrive too late.
 
 Suppose remote workers complete long independent tasks, model updates are comparatively infrequent, and the admitted lag is well tested. There may be substantial time to overlap communication with useful generation. Now change the conditions: tasks are short, checkpoints change frequently, and the learner needs tightly current data. Workers may spend much of their time downloading versions or returning sequences that cannot enter the update. The same network can be attractive for the first workload and poor for the second.
 

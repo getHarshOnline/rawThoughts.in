@@ -8,7 +8,7 @@ Author: Harsh Joshi
 
 # What is the GPU busy doing?
 
-The GPUs are busy, the model is progressing slowly, and much of the fleet has no paying work. There is no contradiction in that picture. Each observation follows a different part of the system.
+The GPUs are busy, the model is progressing slowly, and much of the fleet has no paying work. Each observation follows a different part of the system.
 
 A utilisation dashboard becomes useful when it lets us decide where to intervene. Is time disappearing into data movement? Is the device repeating operations to save memory? Is an efficient run surrounded by long periods without a job? The answer changes whether we should improve the workload, alter its placement or find a better way to use the capacity we already hold.
 
@@ -29,21 +29,21 @@ $$
 
 Here the second expression adds implementation work per token, such as recomputation. It explains why a memory-saving implementation can raise hardware activity without producing a corresponding rise in the model's useful progress. The selected definitions of F and P remain part of the comparison.
 
-For a stipulated workload, let the system peak at 100 trillion FLOPs per second at the selected precision, let the model require one billion FLOPs per token, and let the run achieve 40,000 tokens per second. Its model work is 40 trillion FLOPs per second, giving 40% MFU. If the implementation repeats another half-billion FLOPs per token to save memory, its accounted work rises to 60 trillion FLOPs per second and HFU to 60%. The run still advances at 40,000 tokens per second. The extra activity bought a memory trade, not 20 percentage points of extra model progress.
+Take an invented workload: the system peaks at 100 trillion FLOPs per second at the selected precision, the model requires one billion FLOPs per token, and the run achieves 40,000 tokens per second. Its model work is 40 trillion FLOPs per second, giving 40% MFU. If the implementation repeats another half-billion FLOPs per token to save memory, its accounted work rises to 60 trillion FLOPs per second and HFU to 60%. The run still advances at 40,000 tokens per second. The extra activity bought a memory trade, not 20 percentage points of extra model progress.
 
 <a id="the-denominator-has-to-match-the-experiment"></a>
 
 ## The denominator has to match the experiment
 
-Comparing a rate with a hardware peak requires the relevant arithmetic precision and operation assumptions. Dense and sparse peaks are not interchangeable. A model's architecture and sequence length also affect the calculation of its required operations. A convenient formula is not a universal account of every training workload.
+Comparing a rate with a hardware peak requires the relevant arithmetic precision and operation assumptions. Dense and sparse peaks are not interchangeable. A model's architecture and sequence length also affect the calculation of its required operations. A convenient formula does not account for every training workload.
 
-The comparison must preserve the experiment. If a configuration processes more tokens by changing sequence lengths, quality conditions or the training plan, the resulting rate is not automatically an improvement for the original job. Faster execution is useful only when the work being executed remains the work we need. This is also why one published run should not become a universal procurement threshold. It is evidence for that model, system, software and measurement. It can motivate a test on another system; it cannot replace the test.
+The comparison must preserve the experiment. If a configuration processes more tokens by changing sequence lengths, quality conditions or the training plan, the resulting rate is not automatically an improvement for the original job. Faster execution is useful only when the work being executed remains the work we need. A published run can guide what you test on another system. Its result belongs to the model, hardware, software and measurement the authors used.
 
 <a id="relative-improvement-and-cost-reduction-are-different"></a>
 
 ## Relative improvement and cost reduction are different
 
-Take an arithmetic illustration in which the same workload on the same paid hardware moves from 40% to 50% MFU. Under fixed model work and otherwise unchanged conditions, throughput rises by 25%, because 50 divided by 40 is 1.25. Time falls by 20%, because the reciprocal is 0.8. Those are not two ways of saying a 25% cost reduction. If accelerator billing is proportional to run duration, the accelerator charge can fall with that time. A prepaid window may not yield an immediate cash saving, though it can free time for another experiment. Setup, storage and engineering costs may remain unchanged. The performance claim and the financial consequence therefore need separate calculations.
+Take an arithmetic illustration in which the same workload on the same paid hardware moves from 40% to 50% MFU. Under fixed model work and otherwise unchanged conditions, throughput rises by 25%, because 50 divided by 40 is 1.25. Time falls by 20%, because the reciprocal is 0.8. Neither is a 25% cost reduction. If accelerator billing is proportional to run duration, the accelerator charge falls with that time. A prepaid window may give no immediate cash saving, though it can free time for another experiment. Setup, storage and engineering costs may remain unchanged. The performance claim and the financial consequence therefore need separate calculations.
 
 $$
 \frac{r_{\text{new}}}{r_{\text{old}}}=\frac{0.50}{0.40}=1.25,
@@ -57,7 +57,7 @@ $$
 
 A supplier can keep most of its devices allocated while customers run inefficient jobs. A customer can run an efficient model on a fleet that spends much of the month unallocated. The supplier's capacity planning and the customer's optimisation need different interventions.
 
-Multiplying occupancy by a training-efficiency ratio can sometimes help build a deliberately defined aggregate model. It does not create a new observed quantity, and it is misleading if the workloads or time boundaries differ. A mixed fleet running training, inference and other tasks needs more than one model of useful output.
+Multiplying occupancy by a training-efficiency ratio sometimes helps build a deliberately defined aggregate model. The product is a modelled number rather than a new observed quantity, and it misleads when the workloads or time boundaries differ. A mixed fleet running training, inference and other tasks needs more than one model of useful output.
 
 <a id="efficiency-as-an-operating-question"></a>
 

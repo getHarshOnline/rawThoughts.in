@@ -30,7 +30,7 @@ For the creator considering daily clips, the model can help parse the pasted ann
 
 ## Choose how the graph is kept
 
-Source development can use a deterministic in-process memory mock without Neo4j. Graphiti mode uses Neo4j and its own model, embedding and reranking clients to work with the graph. Those clients have separate settings from the report model. Check each one's recipient and the material it processes and retains.
+When you work from the source, a built-in memory mock can run inside the application in place of graph memory: it needs no Neo4j and gives the same result every time. Graphiti mode stores the graph in Neo4j through Graphiti, a library that keeps facts over time, and uses its own model, embedding and reranking clients to work with the graph. Those clients have separate settings from the report model. Check each one's recipient and the material it processes and retains.
 
 Match the embedding dimension to its model, and choose the reranking model separately. The prototype's locked Neo4j dependency falls outside Graphiti's declared supported range, so this arrangement remains experimental. The local Docker recipe selects Graphiti; choosing mock memory in a host-side setting does not change that recipe.
 

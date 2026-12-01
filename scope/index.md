@@ -12,7 +12,9 @@ Scope gives an agent the smallest fresh account it needs to continue a task. It 
 
 ## Remember the world around the task
 
-A new session should not mean explaining the project again. Among [the products](https://rawthoughts.in/products/), Scope brings the context a task needs. It works with [Pale](https://rawthoughts.in/pale/), [Weave](https://rawthoughts.in/weave/) or both: Weave keeps the records and points to the files around them, Pale keeps the history of what work relied on and what followed, and Scope combines them into one account an agent can ask for what it needs. Without Pale, Scope is how an agent reads Weave. With Pale, Scope reranks as the history of what work relied on and what followed updates, and writes back a pointer to the context it gave each agent, so the chain from what an agent was given to what it did stays whole. It helps an agent find the owning account, understand why a choice was made and see what remains open. Scope selects from snapshots supplied by their owners. The original knowledge stays with those owners, so rebuilding an index must not lose the thought. Its first use is to help Claude and Codex resume work across [Harsh Joshi](https://getharsh.in/about/) (on getHarsh)'s connected writing and projects.
+A new session should not mean explaining the project again. Among [the products](https://rawthoughts.in/products/), Scope brings the context a task needs. It works with [Pale](https://rawthoughts.in/pale/), [Weave](https://rawthoughts.in/weave/) or both: Weave keeps the records and points to the files around them, Pale keeps the history of what work relied on and what followed, and Scope combines them into one account an agent can ask for what it needs. Without Pale, Scope is how an agent reads Weave. With Pale, Scope reorders what it offers as that history updates, and writes back a pointer to the context it gave each agent, so the chain from what an agent was given to what it did stays whole.
+
+It helps an agent find the owning account, understand why a choice was made and see what remains open. Scope selects from snapshots supplied by their owners. The original knowledge stays with those owners, so rebuilding an index must not lose the thought. Its first use is to help Claude and Codex resume work across [Harsh Joshi](https://getharsh.in/about/) (on getHarsh)'s connected writing and projects.
 
 People and circumstances belong in that account too. How a colleague prefers a decision explained can improve a draft; it cannot give an agent permission to send it.
 
@@ -78,13 +80,13 @@ Consider returning to an essay in a fresh agent session. Its title is not enough
 
 **Does Scope grant access to a source?**
 
-Scope gives a task its context at every step, bounded by what that task may see. Access stays with the source's owner: owners supply copies with secrets removed, and Scope checks what the caller may use for the task before it searches anything, so it widens no boundary of its own. On the integrated path, [Pale](https://rawthoughts.in/pale/) carries the request and response.
+No. Scope gives a task its context at every step, bounded by what that task may see. Access stays with the source's owner: owners supply copies with secrets removed, and Scope checks what the caller may use for the task before it searches anything, so it widens no boundary of its own. On the integrated path, [Pale](https://rawthoughts.in/pale/) carries the request and response.
 
-**Does it need a model?**
+**Does Scope need a model?**
 
 Scope can bring a task its context with or without a model; the choice decides what material may go into the account. Strict mode excludes all model-made material, including cached summaries and embeddings, so every line comes from a source owner's copy. Full mode can use [Counsel's memory host](https://rawthoughts.in/counsel/) through Pale, or through a direct library connection when Scope works with Weave alone. Scope and the host each check permission. The [mode guide](https://rawthoughts.in/scope/strict-and-model-assisted-context/) explains that route and permitted fallback.
 
-**Where should I start?**
+**Where should I start with Scope?**
 
 Follow the [equipment-order walkthrough](https://rawthoughts.in/scope/context-for-a-task/) to see what a useful answer must preserve, how a changed source affects it and what missing information leaves unresolved.
 

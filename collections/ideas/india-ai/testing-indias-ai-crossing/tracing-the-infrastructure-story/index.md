@@ -46,9 +46,9 @@ This is the weakness in treating a sector label as a causal explanation. The lab
 
 An input that is scarce during a construction rush can become abundant after supply expands. The company selling it may benefit from the bottleneck without retaining the same advantage once the bottleneck eases. Conversely, an expensive early investment can be commercially disappointing while creating a capability that proves valuable later. The original investor and the later user need not be the same beneficiary. These possibilities make a boom difficult to summarise with one valuation. Financing, construction, operation and later reuse happen at different times. Their gains and losses can be distributed among different people.
 
-The IEA's April 2026 analysis describes constraints in chips, grid connections and energy equipment within its discussion of AI's energy demand.<sup><a id="fnref-note-696561"></a>[1](#fn-note-696561)</sup> Those are specific supply constraints, not a promise that every business adjacent to them earns an exceptional return.
+The IEA's April 2026 analysis describes constraints in chips, grid connections and energy equipment within its discussion of AI's energy demand.<sup><a id="fnref-note-696561"></a>[1](#fn-note-696561)</sup> Those are real supply constraints, and they do not promise that every business beside them earns an exceptional return.
 
-The distinction follows the story into an investment product too. A company can supply an essential component while earning most of its revenue elsewhere; two funds can carry the same supplier under different labels. [Following the holdings back to the business](https://rawthoughts.in/collections/ideas/india-ai/following-the-exposure/) makes that another question, rather than treating a convincing campus as a convincing security.
+The distinction follows the story into an investment product too. A company can supply an essential component while earning most of its revenue elsewhere; two funds can carry the same supplier under different labels. [Following the holdings back to the business](https://rawthoughts.in/collections/ideas/india-ai/following-the-exposure/) takes that up as its own question, because a convincing campus can still be an unconvincing security.
 
 <a id="a-thesis-needs-a-way-to-change"></a>
 
@@ -74,7 +74,7 @@ This is why the national infrastructure story eventually led me to the questions
 
 The useful object is not a shopping list of companies. It is a transmission map: this workload requires this input; this participant supplies it; this relationship determines the payment; this cost or risk remains with that participant; and this group eventually receives the gain.
 
-Such a map also makes disagreement productive. One person can accept the growth of a workload while doubting a supplier's ability to retain its margin. Another can believe that a campus will operate successfully while questioning how widely its benefits will spread. They are disagreeing about different links, not necessarily about the existence of AI.
+Such a map also makes disagreement productive. One person can accept the growth of a workload while doubting a supplier's ability to retain its margin. Another can believe that a campus will operate successfully while questioning how widely its benefits will spread. Each is questioning a different link, not necessarily the existence of AI, and the map shows which one.
 
 The claim on value sits on [an operating chain](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/), and its durability depends on [what happens when that chain is disrupted](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/the-stress-test/). A component can be physically necessary while another participant holds the contract, currency exposure or residual income. Mapping those relationships connects the infrastructure story to the economic claim someone actually owns. That is the change in my own inquiry: from finding assets near a compelling story to understanding what actually carries the story's value.
 

@@ -48,7 +48,7 @@ Take an account review. The customer system holds the account and a reporting to
    
    ### Let Pale compile it
    
-   Pale checks the description and fixes it as one version. That version is the boundary your agents work inside: their permissions and their context come from the same source. Before a change takes over, you can see what it would affect.
+   Pale checks the description and pins it as one version. That version is the boundary your agents work inside: their permissions and their context come from the same source. Before a change takes over, you can see what it would affect.
 
 3. 
    
@@ -97,7 +97,7 @@ Pale is for your world, not a default one, so you describe your own people, proj
 
 PaleUniverse is for seeing your world as Pale compiled it and following any result back to the description behind it; it is planned for a coming release. Its first views show your World, open the Source behind it and compare a proposed Change. Later views follow work in progress (Now), system health (Doctor) and a result's genealogy: what it relied on, what changed and what followed (Trace).
 
-**Where should I start?**
+**Where should I start with Pale?**
 
 Start with a repository you already use. Pale installs shared coding instructions for Claude Code or Codex beside the ones the repository keeps, and shows what a proposed workspace change would affect before you apply it. The [Pale guide](https://rawthoughts.in/pale/understand-your-world/) takes you through choosing a task and using your workspace.
 

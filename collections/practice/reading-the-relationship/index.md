@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 A customer has two opportunities in progress: one team is exploring a new service while another renews an existing engagement. Someone maintains continuity across the account, someone handles each opportunity, and someone else can promise delivery. Which of them is "the owner"?
 
-An organisation chart cannot answer that question alone. The useful unit is the particular relationship: what somebody may promise, why the customer is interested, who carries the next responsibility and who can accept its result. A commercial system becomes more intelligible when those relationships have room to be recorded in their own right, instead of competing for one field. [Weave](https://rawthoughts.in/weave/) is designed to carry that commercial world together with the work it creates, for people and agents alike.
+An organisation chart cannot answer that question alone. The useful unit is the particular relationship: what somebody may promise, why the customer is interested, who carries the next responsibility and who can accept its result. A commercial system makes more sense when each of those relationships has its own record, instead of all of them competing for one field. [Weave](https://rawthoughts.in/weave/) is designed to carry that commercial world together with the work it creates, for people and agents alike.
 
 <a id="continuity-and-mandate-answer-different-questions"></a>
 
@@ -25,7 +25,7 @@ The account manager can preserve the relationship's history: who matters, which 
 | Renewal opportunity | Resolve the existing service's renewal question | This renewal, not every future sale |
 | Delivery authority | Accept a commitment the team can fulfil | The particular scope and terms approved |
 
-One person may hold several of these roles. The record still needs to say which relationship they are acting on. A change in the renewal contact should not rewrite who qualified the new service, and an account-wide conversation should not quietly commit the delivery team. Weave's intended commercial model gives accounts, people, opportunities, mandates and dated relationships separate objects so those changes remain intelligible.
+One person may hold several of these roles. The record still needs to say which relationship they are acting on. A change in the renewal contact should not rewrite who qualified the new service, and an account-wide conversation should not quietly commit the delivery team. Weave's commercial design gives accounts, people, opportunities, mandates and dated relationships their own records, so each of those changes still makes sense later.
 
 <a id="finding-a-fit-that-can-become-work"></a>
 
@@ -59,7 +59,7 @@ A small team with clear standing authority may need only a concise record of the
 
 The next account review can now begin somewhere definite. The renewal is proceeding under its existing mandate. The new service has a narrower dataset and a proposed workshop, with a named person still needed to accept that work. The account manager can carry that history into the conversation without promising delivery on either opportunity's behalf.
 
-The two teams also need different parts of the history. The renewal team may need the customer's recurring concern but not the new-service team's restricted technical records. A useful shared picture connects those references while showing where a team has to ask for access. Weave's intended model would make that position available to people and to [Pale](https://rawthoughts.in/pale/): what changed, which commitment remains and who can take the next step. One account can then have continuity without forcing every opportunity, promise and private conversation into one owner field.
+The two teams also need different parts of the history. The renewal team may need the customer's recurring concern but not the new-service team's restricted technical records. A useful shared picture connects those references while showing where a team has to ask for access. In Weave's design, that position is available to people and to [Pale](https://rawthoughts.in/pale/): what changed, which commitment remains and who can take the next step. One account can then have continuity without forcing every opportunity, promise and private conversation into one owner field.
 
 
 Reading path: [Practice](https://rawthoughts.in/collections/practice/) > [The relationship inside the account](https://rawthoughts.in/collections/practice/reading-the-relationship/)

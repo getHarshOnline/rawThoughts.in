@@ -145,7 +145,7 @@ kind = 'collection'
 purpose = 'documentation'
 ```
 
-Keep the collection’s identity, title, slug and placement. If it has an explicit address exception, retain that declaration too. Its children still join a collection or journey as usual. They can appear in search and stay out of Blog and ordinary collection listings. Order them by what a reader needs to understand or do. For architecture and code reference, [publish developer documentation separately](https://rawthoughts.in/gazette/publish-developer-documentation/).
+With that purpose set, the collection’s pages can appear in search and stay out of Blog and ordinary collection listings. Keep the collection’s identity, title, slug and placement, and any explicit address exception it has. Its children still join a collection or journey as usual. Order them by what a reader needs to understand or do. For architecture and code reference, [publish developer documentation separately](https://rawthoughts.in/gazette/publish-developer-documentation/).
 
 <a id="keep-a-useful-reference-without-claiming-membership"></a>
 

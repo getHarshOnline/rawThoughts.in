@@ -8,7 +8,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # Keep a task current
 
-A supplier has sent a new delivery report. Before rewriting the whole update, find the sentence that depends on the old one. Scope keeps the earlier answer and prepares a fresh account on request. The approval may be unchanged even though the delivery has moved on. The service that answers an agent is the work in front of Scope; the example follows what its design asks of a refresh.
+A supplier has sent a new delivery report, so a sentence in your delivery update now rests on the old one. Find that sentence first; the approval may still be current. In Scope’s design, you ask for a fresh answer, and Scope keeps the earlier bundle under its retention policy so you can see which records it used.
 
 <a id="refresh-the-part-that-changed"></a>
 

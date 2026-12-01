@@ -23,9 +23,9 @@
 
 - [Counsel](https://rawthoughts.in/counsel/index.md): Local judgment where rules leave a choice, with a separate model service to help Scope find useful context. ([HTML](https://rawthoughts.in/counsel/))
 
-- [Gazette](https://rawthoughts.in/gazette/index.md): Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette builds connected publications from the writing and sources you choose. ([HTML](https://rawthoughts.in/gazette/))
+- [Gazette](https://rawthoughts.in/gazette/index.md): Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette is open source and builds connected publications from the writing and sources you choose. ([HTML](https://rawthoughts.in/gazette/))
 
-- [Pale](https://rawthoughts.in/pale/index.md): See which review instructions apply in a repository and what would change before you install them. Pale compiles those instructions and permissions from one workspace. ([HTML](https://rawthoughts.in/pale/))
+- [Pale](https://rawthoughts.in/pale/index.md): See which review instructions apply in a repository and what would change before you install them. Pale is open source and compiles those instructions and permissions from one workspace. ([HTML](https://rawthoughts.in/pale/))
 
 - [RawFish](https://rawthoughts.in/rawfish/index.md): Try a creator, workplace or civic decision in a simulated setting before anyone decides, then investigate what the reactions suggest. ([HTML](https://rawthoughts.in/rawfish/))
 

@@ -8,7 +8,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # Why an article has one home
 
-An article can answer more than one reader's question without becoming several copies. The challenge is to represent its different contexts without making each context another authority over its words. Take an article about the cost of a completed inference request. A reader comparing infrastructure suppliers might encounter it in a collection about procurement. A reader learning how serving works might reach the same article after pieces on batching and latency. Its argument is unchanged, but the route through it is different.
+An article can answer more than one reader's question without becoming several copies. The difficulty is to put it in front of each of those readers without creating a second place where its words can be changed. Take an article about the cost of a completed inference request. A reader comparing infrastructure suppliers might encounter it in a collection about procurement. A reader learning how serving works might reach the same article after pieces on batching and latency. Its argument is unchanged, but the route through it is different.
 
 <a id="one-placement-more-than-one-way-to-arrive"></a>
 
@@ -22,9 +22,9 @@ The procurement journey might begin with the workload, move to the capacity prom
 
 That is why a journey is not just a collection sorted by date. The order carries an editorial argument. A later article can supply a premise that the reader needs first; an older article can become the final comparison. When order is meaningful, it deserves an authored decision rather than a filename convention.
 
-An independent blog article also remains legitimate. Not every useful thought needs a series, and a collection should not exist merely to surround one short page with navigation. The structure should express the work's actual depth.
+An independent blog article has its place too. Not every useful thought needs a series, and one short page needs no collection built around it just for navigation. The structure should express the work's actual depth.
 
-There is an example in this publication. [Serving tokens is a service problem](https://rawthoughts.in/blog/serving-tokens-is-a-service-problem/) stands alone. [Useful compute](https://rawthoughts.in/collections/useful-compute/) refers to it because request arrivals and accepted outputs affect a compute purchase. The article about [runtime portability](https://rawthoughts.in/blog/a-portable-model-needs-a-runtime/) reaches it through a different question: what happens to live memory and scheduling when the backend changes? Neither reference turns the serving article into a chapter of another container. Its argument stays at one address, while the surrounding questions give the arrival different meaning.
+There is an example in this publication. [Serving tokens is a service problem](https://rawthoughts.in/blog/serving-tokens-is-a-service-problem/) stands alone. [Useful compute](https://rawthoughts.in/collections/useful-compute/) refers to it because request arrivals and accepted outputs affect a compute purchase. The article about [runtime portability](https://rawthoughts.in/blog/a-portable-model-needs-a-runtime/) reaches it through a different question: what happens to live memory and scheduling when the backend changes? Neither reference makes the serving article a chapter of something else. Its argument stays at one address, and each surrounding question gives the reader a different reason for arriving.
 
 <a id="a-page-has-one-home"></a>
 
@@ -49,7 +49,7 @@ rich-documents/
 | Workspace selection | Gazette's content source is composed into the RawThoughts publication |
 | `/gazette/figures-notes-and-math/` | The guide's reader-facing address, independent of its source-folder name |
 
-Gazette brings the saved notebook and declared resource into the same article. A reader can study the complete calculation or change the selected subset without arriving at a competing version of the guide. The controls leave the saved result intact, and the table remains readable without them. A `notes.md` companion can similarly extend an article with a longer derivation under the same identity. These files have different jobs within one authored work; their presence does not create additional articles or collection memberships.
+Gazette brings the saved notebook and declared resource into the same article. A reader can study the complete calculation or change the selected subset without arriving at a competing version of the guide. The controls leave the saved result intact, and the table remains readable without them. A `notes.md` companion can similarly extend an article with a longer derivation under the same identity. These files do different jobs within one authored work; they add no articles or collection memberships.
 
 The pattern also works across publications. A personal essay can lead into a formal treatment of a question; a technical account can lead into its economic consequences. Each publication can frame the connection in its own voice, while the destination gives the other argument room to develop. A useful crossing tells the reader what they will find there, not merely that the two pages mention similar things.
 

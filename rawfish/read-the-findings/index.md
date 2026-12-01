@@ -14,15 +14,15 @@ A creator announces that daily clips will replace weekly long-form explainers. A
 
 ## Start with the run that produced the report
 
-In Findings, **Read** opens the report, **Ask** lets you question it and **Analysis** shows settings, lineage and comparisons. Keep the scenario, model and configuration alongside the claims you examine.
+In Findings, **Read** opens the report, **Ask** lets you question it and **Analysis** identifies the current settings, shows saved variants and lets you compare them. Keep the scenario, model and configuration alongside the claims you examine.
 
-The current Creator prototype asks a model to write this report after recording a completion marker. It runs no agent conversation, and its report prompt uses neither the cohort statistical settings nor the evidence catalog. Treat its proposed audience reactions as questions to investigate, including any labelled “simulated observation.” The [reference-prototype explanation](https://rawthoughts.in/rawfish/use-the-local-prototype/) follows the complete announcement through that path.
+The current Creator prototype asks a model to write this report after recording a completion marker. It runs no agent conversation, and its report prompt uses neither the cohort statistical settings nor the evidence catalogue, the run's list of seed-text lines, agent actions, interviews and cited sources that a claim can point to. Treat its proposed audience reactions as questions to investigate, including any labelled “simulated observation.” The [reference-prototype explanation](https://rawthoughts.in/rawfish/use-the-local-prototype/) follows the complete announcement through that path.
 
 <a id="ask-what-supports-each-claim"></a>
 
 ## Ask what supports each claim
 
-The report model uses five labels. In the planned rebuild, each claim would also connect to the appropriate source or simulated event. An illustrative parking-policy rehearsal shows the different kinds of support:
+The report model uses five labels. The rebuild is designed to connect each claim to its source or simulated event as well. An illustrative parking-policy rehearsal shows the different kinds of support:
 
 | Label | Example | What would support it |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Check the answer against the report and available data. You can verify that new 
 
 Suppose the creator revises the announcement to keep one long-form episode each month. Comparing that proposal with the original requires two separate runs, their other inputs aligned and both valid reports retained. Read them side by side to see whether they raise different questions about the archive, the clips or the remaining episode. Model wording can vary even when the premise stays the same; neither agreement nor disagreement tells you how many real people share a concern.
 
-The prototype's [settings comparison](https://rawthoughts.in/rawfish/use-the-local-prototype/#compare-settings-before-comparing-reactions) does a different job: it contrasts saved configuration with its parent snapshot. It helps you check what changed in the settings, but does not compare audience reactions or show an effect from changing the seed.
+If you change the seed, the prototype's [settings comparison](https://rawthoughts.in/rawfish/use-the-local-prototype/#compare-settings-before-comparing-reactions) shows how the new settings differ from the copy it saved before that change. To see whether a new seed changes what the simulated agents do, you need a separate simulation under each seed and the observations each one produced.
 
 <a id="decide-what-to-investigate-next"></a>
 

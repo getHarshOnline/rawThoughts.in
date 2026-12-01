@@ -8,7 +8,7 @@ Author: Harsh Joshi
 
 # A capacity promise needs a clock
 
-A service can be highly available after a job starts and difficult to plan around before it starts. Uptime describes continuity of an operating service. It does not, on its own, describe whether the buyer can obtain the required allocation at the required time.
+A service can be highly available once a job is running and still hard to plan around before it starts. Uptime describes the running part. A buyer planning a job also needs to know when the required allocation will be ready.
 
 This distinction becomes visible when the job needs a cluster. A request is acknowledged, fifteen machines launch, and a sixteenth remains unavailable. For a workload that can use independent smaller groups, the first fifteen may already produce value. For a coordinated sixteen-worker run, the start has not yet arrived. The promise concerns usable capacity, not merely a response from the booking system.
 
@@ -18,9 +18,9 @@ This distinction becomes visible when the job needs a cluster. A request is ackn
 
 Time from request to usable allocation and lateness against a promised start are different measures. A booking made a month ahead can have a month-long request-to-start interval and be exactly punctual. An immediate request can allocate in ten minutes and still miss a window that mattered. Describing the first as slow and the second as fast confuses intentional lead time with lateness.
 
-The required resources also shape the population. A single-device request and a large colocated cluster do not necessarily face the same availability. Pooling their starts can conceal the uncertainty that the coordinated workload is trying to price.
+What a request asks for also shapes which other requests it can fairly be compared with. A single-device request and a large colocated cluster do not necessarily face the same availability. Pooling their starts can conceal the uncertainty that the coordinated workload is trying to price.
 
-“Usable” adds another boundary. Device visibility, communication, storage access and a representative readiness check can mark different moments. A start measure acquires economic meaning when it refers to the minimum that can actually carry the promised job.
+“Usable” needs a definition too. Device visibility, communication, storage access and a readiness check that represents the job can each mark a different moment. A start measure means something to the buyer when it marks the moment enough is working to carry the promised job.
 
 <a id="the-requests-that-never-start-belong-to-the-story"></a>
 
@@ -55,9 +55,9 @@ The ending also changes the value of the beginning. A late start does more than 
 
 ## A credit prices one consequence, not every consequence
 
-A service objective and a contractual remedy have different roles. One describes performance being targeted. The other defines what happens under specified conditions when performance is missed. A credit can align incentives and compensate for a charge. It need not compensate for a delayed product launch, lost experiment or downstream commitment. The remaining uncertainty still affects what the buyer can sensibly plan.
+A service objective and a contractual remedy have different roles. One describes performance being targeted. The other defines what happens under specified conditions when performance is missed. A credit can align incentives and compensate for a charge. It need not cover a delayed product launch, a lost experiment or a downstream commitment, so the buyer still has to plan for those.
 
-That does not make a start promise worthless. It makes its value specific. A predictable interval can support coordinated work that flexible access cannot schedule confidently. A flexible arrangement can be preferable when the workload itself is still changing.
+A predictable interval can support coordinated work that flexible access cannot schedule confidently. A flexible arrangement can be preferable when the workload itself is still changing.
 
 <a id="the-clock-connects-procurement-to-the-experiment"></a>
 
@@ -94,7 +94,7 @@ On day three, simulation and training overlap. That works only if the two jobs c
 
 A late start now has a specific consequence. If simulation loses a day and the reservation still ends on day seven, the team must either shorten another phase, obtain an extension or leave the intended comparison unfinished. A saved checkpoint can preserve training progress, but it cannot supply evaluation time that no longer exists. If the variants are independent and their timings remain uncertain, reserving enough capacity for every possible branch can buy mostly idle time.
 
-Continuity here concerns progress, coordination and the promised result. Pausing a simulator does not necessarily change the physics it computes: a simulator that advances its own time and restores its state may resume the same experiment. A wall-clock-coupled or live-input system has a different interruption problem. The reservation choice should follow that actual dependency, rather than a blanket claim that every simulation must run without a pause.
+Continuity here concerns progress, coordination and the promised result. Pausing a simulator need not change the physics it computes: a simulator that advances its own time and restores its state may resume the same experiment. A wall-clock-coupled or live-input system has a different interruption problem. The reservation should follow which kind of simulation the team is running.
 
 
 

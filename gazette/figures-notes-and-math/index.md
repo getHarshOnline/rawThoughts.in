@@ -10,7 +10,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 A reader may need to see where you stood, understand a measurement’s limit or check the calculation behind your note. Add the material that answers that question: a figure, a short qualification, a longer explanation or saved working. Use the first note from [Field Notes](https://rawthoughts.in/gazette/first-publication/), `content/keep-the-context/index.md`, and keep its supporting files beside it.
 
-The figure and note examples can be used separately. The worked calculation follows a publishing question: how much do three image files add up to? It first saves the answer in a notebook, then lets readers compare combinations in the browser. Field Notes has only your one sketch, so the calculation counts three real figures from the Causality publication, recorded on a stated date. Swap in your own figures when you have them.
+The figure and note examples can be used separately. The worked calculation follows a publishing question: how much do three image files add up to? It first saves the answer in a notebook, then lets readers compare combinations in the browser. Field Notes has only your one sketch, so the calculation counts three real figures from the Causality publication, as they stood on 16 November 2026. Swap in your own figures when you have them.
 
 <a id="put-a-figure-beside-the-observation"></a>
 
@@ -171,7 +171,7 @@ The table gives each figure’s size and its share of the combined total.
 | Retrodiction horizon | 109,851 | 31.63% |
 | **All three** | **347,269** | **100%** |
 
-The largest accounts for roughly a third of the combined bytes. File size is one publishing consideration alongside the detail a reader needs to see.
+Each figure is modest on its own and accounts for roughly a third of the combined bytes. File size is one publishing consideration alongside the detail a reader needs to see.
 
 <a id="add-the-readable-comparison-first"></a>
 

@@ -58,7 +58,7 @@ You cannot burn an indefinite amount of capital running a fancy autocomplete. So
 
 I expected that pressure to favour efficient models and more deliberate adaptation. A smaller general capability, made good at the task that actually earns its place, could be a better investment than paying for the largest model on every request. The comparison has to include the work that succeeds, the retries and the people correcting the failures. A low price per token is a small part of that calculation.
 
-The “autocompletion tax” was my name for the feeling that every extra interaction brought another charge whose relationship to useful work was difficult to see. The answer was not necessarily to avoid an API. It was to make the economics intelligible enough to choose. Capital spent understanding the task and preparing good adaptation data could buy something a larger inference bill would not.
+The “autocompletion tax” was my name for the feeling that every extra interaction brought another charge whose relationship to useful work was difficult to see. The answer was to make the economics clear enough to choose, API or not. Capital spent understanding the task and preparing good adaptation data could buy something a larger inference bill would not.
 
 <a id="talk-to-me-like-i-m-five-years-old"></a>
 

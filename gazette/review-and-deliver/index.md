@@ -40,7 +40,7 @@ These values do not upload or delete files. A local export can contain all three
 
 Read the collection's introduction alongside the articles you intend to release. Changing the introduction's state does not change the states of its articles. Check their links, Notes and required resources as part of the same selection.
 
-For the [Field Notes journey](https://rawthoughts.in/gazette/organize-your-writing/), both the observation and interpretation steps need to be ready. A release candidate cannot silently omit one step or change their order. If the second step is still a draft, finish it or hold the journey; a successful preview of the first step does not establish a complete reading sequence. The [release guide](https://docs.rawthoughts.in/gazette/releasing#closed-candidates) explains how Gazette checks the selected pages and their dependencies.
+For the [Field Notes journey](https://rawthoughts.in/gazette/organize-your-writing/), both the observation and interpretation steps need to be ready. A release candidate cannot silently omit one step or change their order. If the second step is still a draft, finish it or hold the journey back; a first step that previews well still leaves the sequence incomplete. The [release guide](https://docs.rawthoughts.in/gazette/releasing#closed-candidates) explains how Gazette checks the selected pages and their dependencies.
 
 <a id="retain-a-local-result"></a>
 
@@ -74,7 +74,7 @@ Give the agent the saved request path and the full path to the output parent. Th
 
 ## Prepare a real publication with its publisher
 
-For a public release, set up the destination and agree who can approve the publication. The publication’s host serves the files from that destination. The `deployable` flag selects output for delivery. Set up hosting with its provider. [Review a publication before release](https://rawthoughts.in/gazette/review-a-publication/) follows the checks from the selected output to what readers receive. The [developer release guide](https://docs.rawthoughts.in/gazette/releasing) supplies the current release and recovery procedure. Once the site is public, repeat the reader checks there, including links between product help and developer docs.
+For a public release, set up the destination and agree who can approve the publication. The `deployable` flag selects output for delivery to that destination, and the publication’s host, which you set up with its provider, serves the files from there. [Review a publication before release](https://rawthoughts.in/gazette/review-a-publication/) follows the checks from the selected output to what readers receive. The [developer release guide](https://docs.rawthoughts.in/gazette/releasing) supplies the current release and recovery procedure. Once the site is public, repeat the reader checks there, including links between product help and developer docs.
 
 
 Reading path: [Gazette](https://rawthoughts.in/gazette/) > [Review and export a publication](https://rawthoughts.in/gazette/review-and-deliver/)

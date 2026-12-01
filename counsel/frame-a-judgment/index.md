@@ -8,7 +8,7 @@ Rights holder: RawThoughts Enterprises Private Limited
 
 # Frame a useful judgment
 
-Someone tells you they received the same notice twice. You can investigate how it was prepared, check delivery or ask for another record. Which would help you find the cause? When an agent reaches a choice like this and [Pale](https://rawthoughts.in/pale/)'s rules allow several options, something has to say which one to look at first. That is the Judgment Host's job, the first of [Counsel’s](https://rawthoughts.in/counsel/) two. No host runs yet; this example follows one recommendation through the design: the question, the evidence behind possible answers and what you can do with the advice.
+Someone tells you they received the same notice twice. Would you look at how it was prepared, check delivery or ask for another record? [Counsel](https://rawthoughts.in/counsel/) has no running host yet. In its design, when [Pale](https://rawthoughts.in/pale/)’s rules allow several options, the Judgment Host compares them and recommends where to look first. The person or system responsible still decides what to do.
 
 <a id="turn-an-open-problem-into-a-question-the-model-can-answer"></a>
 
