@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/#article","@type":"TechArticle","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-27"},"description":"A distributed workload buys a communication topology, not just a count of accelerators.","headline":"The network is part of the model","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-model-network","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/","@type":"CollectionPage","identifier":"collection:rawthoughts-cluster-efficiency","name":"Making the cluster useful","url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/"}],"keywords":["distributed training topology","collective communication","NCCL bandwidth","network contention"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/"},"name":"Useful compute","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/"},"name":"Making the cluster useful","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/"},"name":"The network is part of the model","position":3}],"numberOfItems":3}],"name":"The network is part of the model","relatedLink":["https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/a-busy-gpu-is-not-an-efficient-model/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/"],"url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/"},"name":"The network is part of the model","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"The network is part of the model\nImagine sixteen fast accelerators waiting on one another. Nothing in their individual specifications explains why the combined machine is slow. The missing description is how the work travels among them.\nOnce a model is distributed, a transfer can sit inside every layer or happen only at the end of a batch. A short synchronisation repeated thousands of times can matter more than an impressive transfer of one giant buffer. Those exchanges make the network part of the system that runs the model and completes the experiment.\nNot every transfer uses the same path\nCommunication within a host, between hosts, to storage and to the user can traverse different links. The rate inside a server and the rate between servers are separate figures, and an aggregate node figure does not establish the capacity of every path, especially under contention. The same nominal link rate can also carry different workloads. Many small operations expose latency and coordination overhead. Large transfers expose sustained bandwidth. A topology that looks strong under one test can be weak at the sizes and patterns used by a particular training step.\nGo back to the short synchronisation repeated thousands of times. For a job built on it, a faster transfer of one giant buffer may barely help. Conversely, a job dominated by large exchanges may care much more about sustained bandwidth than the time of one tiny operation. The useful benchmark reproduces the pattern that consumes the workload\u0027s time.\nCollective bandwidth needs its own interpretation\nDistributed training often uses collective operations, in which a group coordinates a reduction or exchange. The output size of the operation is not always the total traffic that traverses the links. NVIDIA\u0027s NCCL tests documentation distinguishes algorithm bandwidth, the operation\u0027s data size divided by time, from bus bandwidth, which applies an operation-dependent correction. For all-reduce the correction includes the number of ranks. Neither value should be read as a raw internet speed or compared indiscriminately with an unrelated aggregate hardware figure.\nThe benchmark needs its operation, message sizes, rank count, placement and configuration. Without them, a large number is difficult to reproduce and almost impossible to interpret. A chart of peak bandwidth can be a useful start, and training time is a separate measurement.\nFor the all-reduce convention in the same NCCL tests documentation, let S be the operation\u0027s byte count, t its measured duration and n its ranks. Then:\n\nB_{\\text{algorithm}}=\\frac{S}{t},\\qquad\nB_{\\text{bus}}=\\frac{S}{t}\\frac{2(n-1)}{n}.\n\nAn illustrative one-GB operation taking 0.02 seconds has algorithm bandwidth 50 GB/s. With four ranks the correction is 1.5, giving 75 GB/s bus bandwidth. Both figures are calculated from the same example operation. Changing the collective changes the correction; changing message size can change how much fixed overhead matters.\nThe physical path beneath the library\nWhen communication is slow, a software switch may help. It may also conceal a bad link, an unexpected route or a placement problem. NVIDIA\u0027s performance guidance separates low-level bandwidth checks from NCCL-level behaviour. The order is useful: establish what the selected physical paths can deliver, then investigate how the collective library uses them. A diagnostic should retain enough configuration to make the result comparable. If node placement or software versions change between runs, an apparent tuning gain may have another explanation. If a test fails, keep the failure rather than averaging only the successful runs.\nFollow the library test with a representative training step that includes the data path and communication overlap. Carry it far enough into an actual run to see how the workload holds up and recovers.\nTopology and parallelism must be chosen together\nIf parts of each model layer need frequent exchanges, placing them across a slow boundary can impose that boundary repeatedly. If the work can be grouped so that most frequent exchanges stay local, a different division may perform better. But changing the division can increase memory, alter scheduling or create other communication.\nThat is why parallelism moves the bottleneck. A topology is not good in isolation. It is good for the ways the workload uses it. A procurement comparison should connect those two descriptions before deriving a completion time from a device count.\nThe job is the final test\nA bandwidth test tells us something about an operation under specified conditions. A workload test tells us how that operation interacts with computation and other dependencies. An accepted output tells us whether the faster system still completed the intended work. Read together, the three measurements show what an improvement is worth. A stronger physical path matters through the exchanges it accelerates; faster exchanges matter through the workload they help complete. That chain, from a hardware choice to the experiment someone actually wants to finish, is why the network is part of the model\u0027s operating proposition.\nNCCL tests\u0027 operation-specific definitions.\n","url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/#article","@type":"TechArticle","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-27"},"description":"A distributed workload buys a communication topology, not just a count of accelerators.","headline":"The network is part of the model","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-model-network","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/","@type":"CollectionPage","identifier":"collection:rawthoughts-cluster-efficiency","name":"Making the cluster useful","url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/"}],"keywords":["distributed training topology","collective communication","NCCL bandwidth","network contention"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/"},"name":"Useful compute","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/"},"name":"Making the cluster useful","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/"},"name":"The network is part of the model","position":3}],"numberOfItems":3}],"name":"The network is part of the model","relatedLink":["https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/a-busy-gpu-is-not-an-efficient-model/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/"],"url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/"},"name":"The network is part of the model","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"The network is part of the model\nImagine sixteen fast accelerators waiting on one another. Nothing in their individual specifications explains why the combined machine is slow. The missing description is how the work travels among them.\nOnce a model is distributed, a transfer can sit inside every layer or happen only at the end of a batch. A short synchronisation repeated thousands of times can matter more than an impressive transfer of one giant buffer. Those exchanges make the network part of the system that runs the model and completes the experiment.\nNot every transfer uses the same path\nCommunication within a host, between hosts, to storage and to the user can traverse different links. The rate inside a server and the rate between servers are separate figures, and an aggregate node figure does not establish the capacity of every path, especially under contention. The same nominal link rate can also carry different workloads. Many small operations expose latency and coordination overhead. Large transfers expose sustained bandwidth. A topology that looks strong under one test can be weak at the sizes and patterns used by a particular training step.\nGo back to the short synchronisation repeated thousands of times. For a job built on it, a faster transfer of one giant buffer may barely help. Conversely, a job dominated by large exchanges may care much more about sustained bandwidth than the time of one tiny operation. The useful benchmark reproduces the pattern that consumes the workload\u0027s time.\nCollective bandwidth needs its own interpretation\nDistributed training often uses collective operations, in which a group coordinates a reduction or exchange. The output size of the operation is not always the total traffic that traverses the links. NVIDIA\u0027s NCCL tests documentation distinguishes algorithm bandwidth, the operation\u0027s data size divided by time, from bus bandwidth, which applies an operation-dependent correction. For all-reduce the correction includes the number of ranks. Neither value should be read as a raw internet speed or compared indiscriminately with an unrelated aggregate hardware figure.\nThe benchmark needs its operation, message sizes, rank count, placement and configuration. Without them, a large number is difficult to reproduce and almost impossible to interpret. A chart of peak bandwidth can be a useful start, and training time is a separate measurement.\nFor the all-reduce convention in the same NCCL tests documentation, let S be the operation\u0027s byte count, t its measured duration and n its ranks. Then:\n\nB_{\\text{algorithm}}=\\frac{S}{t},\\qquad\nB_{\\text{bus}}=\\frac{S}{t}\\frac{2(n-1)}{n}.\n\nAn illustrative one-GB operation taking 0.02 seconds has algorithm bandwidth 50 GB/s. With four ranks the correction is 1.5, giving 75 GB/s bus bandwidth. Both figures are calculated from the same example operation. Changing the collective changes the correction; changing message size can change how much fixed overhead matters.\nThe physical path beneath the library\nWhen communication is slow, a software switch may help. It may also conceal a bad link, an unexpected route or a placement problem. NVIDIA\u0027s performance guidance separates low-level bandwidth checks from NCCL-level behaviour. The order is useful: establish what the selected physical paths can deliver, then investigate how the collective library uses them. A diagnostic should retain enough configuration to make the result comparable. If node placement or software versions change between runs, an apparent tuning gain may have another explanation. If a test fails, keep the failure rather than averaging only the successful runs.\nFollow the library test with a representative training step that includes the data path and communication overlap. Carry it far enough into an actual run to see how the workload holds up and recovers.\nTopology and parallelism must be chosen together\nIf parts of each model layer need frequent exchanges, placing them across a slow boundary can impose that boundary repeatedly. If the work can be grouped so that most frequent exchanges stay local, a different division may perform better. But changing the division can increase memory, alter scheduling or create other communication.\nThat is why parallelism moves the bottleneck. A topology is not good in isolation. It is good for the ways the workload uses it. A procurement comparison should connect those two descriptions before deriving a completion time from a device count.\nThe job is the final test\nA bandwidth test tells us something about an operation under specified conditions. A workload test tells us how that operation interacts with computation and other dependencies. An accepted output tells us whether the faster system still completed the intended work. Read together, the three measurements show what an improvement is worth. A stronger physical path matters through the exchanges it accelerates; faster exchanges matter through the workload they help complete. That chain, from a hardware choice to the experiment someone actually wants to finish, is why the network is part of the model\u0027s operating proposition.\nNCCL tests\u0027 operation-specific definitions.\n","url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -929,8 +950,189 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  <div class="reading-byline"><dt>By</dt> <dd>
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="cross-site"
+ data-relationship="crossing"
+
+ data-gazette-destination-site="site:getharsh"
+ data-gazette-destination-content="content:getharsh-about"
+
+
+ data-gazette-destination-theme="theme:chronicle"
+ 
+
+
+ rel="author"
+
+
+
+ aria-describedby=" crossing-description"
+>Harsh Joshi</a>
+</dd></div>
+  
+  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-27">27 October 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>4</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=distributed%20training%20topology" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>distributed training topology</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=collective%20communication" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>collective communication</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=NCCL%20bandwidth" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>NCCL bandwidth</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=network%20contention" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>network contention</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1262,187 +1464,22 @@ B_{\text{bus}}=\frac{S}{t}\frac{2(n-1)}{n}.
   </span>
 </div>
 
-      
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
-      
+    </div>
+    <div class="reading-tail">
+    
 
 
 
 
+    
 
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="cross-site"
- data-relationship="crossing"
-
- data-gazette-destination-site="site:getharsh"
- data-gazette-destination-content="content:getharsh-about"
-
-
- data-gazette-destination-theme="theme:chronicle"
- 
-
-
- rel="author"
-
-
-
- aria-describedby=" crossing-description"
->Harsh Joshi</a>
-</dd></div>
-  
-  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-27">27 October 2026</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
-</dl>
-
-
-
-      
-
-
-      
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>4</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=distributed%20training%20topology" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->distributed training topology</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=collective%20communication" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->collective communication</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=NCCL%20bandwidth" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->NCCL bandwidth</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=network%20contention" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->network contention</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -1465,8 +1502,8 @@ B_{\text{bus}}=\frac{S}{t}\frac{2(n-1)}{n}.
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="The network is part of the model" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="The network is part of the model" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -1604,21 +1641,7 @@ B_{\text{bus}}=\frac{S}{t}\frac{2(n-1)}{n}.
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-    </article>
     
     
     
@@ -1627,10 +1650,10 @@ B_{\text{bus}}=\frac{S}{t}\frac{2(n-1)}{n}.
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -1846,6 +1869,8 @@ B_{\text{bus}}=\frac{S}{t}\frac{2(n-1)}{n}.
         
           
             
+          
+        
           
         
           

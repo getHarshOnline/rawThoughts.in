@@ -10,13 +10,13 @@ Your AI pilot gives good answers, and nobody on the team can say what it actuall
 
 Bring us one workflow whose delays, rework or failures cost your business.
 
- Fix one workflow
+- ###  Fix one workflow
+  
+  Start with a paid audit of one costly workflow. We trace a real request through its handovers and exceptions and agree what a good result looks like. You get a baseline and a recommendation, so you can decide whether to go ahead with a sprint.
 
-Start with a paid audit of one costly workflow. We trace a real request through its handovers and exceptions and agree what a good result looks like. You get a baseline and a recommendation, so you can decide whether to go ahead with a sprint.
-
- Pale for one team
-
-Set up Pale to coordinate one team's agent work, shaped around the people, tools and permissions that team already has. We agree the scope with you, starting from the work that matters most to that team.
+- ###  Pale for one team
+  
+  Set up Pale to coordinate one team's agent work, shaped around the people, tools and permissions that team already has. We agree the scope with you, starting from the work that matters most to that team.
 
 <a id="discuss-your-workflow"></a>
 
@@ -72,45 +72,7 @@ Know what a completed handover should contain and what result your team would ac
 
 Compare a process change, better configuration, a connection between existing tools and new software. Take a recommendation you can use to choose the next step.
 
-<a id="before-we-work-together"></a>
-
-## Before we work together
-
-**Is this right for our business?**
-
-It fits recurring work whose delays, rework or failures cost the business. Bring a sponsor who can approve change and an operating owner who knows the daily work. We start with one workflow and a result worth improving.
-
-**What should we send you to get started?**
-
-Send a recent example: what should happen, what happens instead and what it costs your team or customers. Include who owns the workflow and the result you want to improve. No technical specification needed.
-
-**Does the audit commit us to a build?**
-
-No. You receive a diagnosis and recommendation as a separate paid engagement. If a sprint is worthwhile, we agree its scope and acceptance conditions before building.
-
-**When is a retainer useful?**
-
-When changing requirements, growing use or recurring problems need continuing product and architecture work. It is optional, with a scope agreed around that work.
-
-**Do we need AI or new software?**
-
-Often the useful change is a better process, configuration or connection between existing tools. We build software or use AI where it closes a real gap and improves the result.
-
-**How will we know it worked?**
-
-Agree the baseline and measures before building: perhaps fewer repeat visits, less rework or a shorter gap between completed work and billing. Test those measures across routine work and failure cases.
-
-**Can we ask about one of your products?**
-
-Yes. Tell us which [product](https://rawthoughts.in/products/) interests you and what you need it to do, and we shape the engagement around your work. A [Pale](https://rawthoughts.in/pale/) pilot starts with one team. [DAO Studio's](https://daostudio.in/) (on DAO Studio) products are also available through RawThoughts consulting, with scope, integration, deployment and licensing agreed for each engagement. DAO Studio retains its product ownership.
-
-**When is this a poor fit?**
-
-When nobody can own the workflow, provide access to the people doing it or approve change. “Add AI” also needs a problem behind it. We need one useful result we can agree and test together.
-
-**Who will we work with?**
-
-[Harsh Joshi](https://getharsh.in/about/) (on getHarsh), Principal Consultant at RawThoughts, leads the product, architecture and hands-on engineering work alongside your operating and technical owners.
+<section class="faq" itemscope="" itemtype="https://schema.org/FAQPage"><h2 id="before-we-work-together">Before we work together</h2>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>Is this right for our business?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p>It fits recurring work whose delays, rework or failures cost the business. Bring a sponsor who can approve change and an operating owner who knows the daily work. We start with one workflow and a result worth improving.</p>&#10;</div></div>&#10;</details>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>What should we send you to get started?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p>Send a recent example: what should happen, what happens instead and what it costs your team or customers. Include who owns the workflow and the result you want to improve. No technical specification needed.</p>&#10;</div></div>&#10;</details>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>Does the audit commit us to a build?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p>No. You receive a diagnosis and recommendation as a separate paid engagement. If a sprint is worthwhile, we agree its scope and acceptance conditions before building.</p>&#10;</div></div>&#10;</details>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>When is a retainer useful?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p>When changing requirements, growing use or recurring problems need continuing product and architecture work. It is optional, with a scope agreed around that work.</p>&#10;</div></div>&#10;</details>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>Do we need AI or new software?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p>Often the useful change is a better process, configuration or connection between existing tools. We build software or use AI where it closes a real gap and improves the result.</p>&#10;</div></div>&#10;</details>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>How will we know it worked?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p>Agree the baseline and measures before building: perhaps fewer repeat visits, less rework or a shorter gap between completed work and billing. Test those measures across routine work and failure cases.</p>&#10;</div></div>&#10;</details>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>Can we ask about one of your products?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p>Yes. Tell us which <a href="https://rawthoughts.in/products/" data-gazette-link="content:rawthoughts-services#link-2" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:rawthoughts-products" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">product</a> interests you and what you need it to do, and we shape the engagement around your work. A <a href="https://rawthoughts.in/pale/" data-gazette-link="content:rawthoughts-services#link-3" data-gazette-destination-kind="internal-native" data-gazette-destination-content="content:pale-project" data-gazette-destination-site="site:rawthoughts" data-gazette-destination-theme="theme:carrier">Pale</a> pilot starts with one team. <a href="https://daostudio.in/" data-gazette-link="content:rawthoughts-services#link-4" data-gazette-destination-kind="cross-site" data-gazette-destination-content="content:dao-studio-home" data-gazette-destination-site="site:dao-studio" data-gazette-destination-site-name="DAO Studio" data-gazette-destination-theme="theme:chassis">DAO Studio's</a> products are also available through RawThoughts consulting, with scope, integration, deployment and licensing agreed for each engagement. DAO Studio retains its product ownership.</p>&#10;</div></div>&#10;</details>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>When is this a poor fit?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p>When nobody can own the workflow, provide access to the people doing it or approve change. “Add AI” also needs a problem behind it. We need one useful result we can agree and test together.</p>&#10;</div></div>&#10;</details>&#10;<details class="faq-item" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">&#10;<summary itemprop="name"><h3>Who will we work with?</h3></summary>&#10;<div class="faq-item__answer" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><div class="prose-flow" itemprop="text"><p><a href="https://getharsh.in/about/" data-gazette-link="content:rawthoughts-services#link-5" data-gazette-destination-kind="cross-site" data-gazette-destination-content="content:getharsh-about" data-gazette-destination-site="site:getharsh" data-gazette-destination-site-name="getHarsh" data-gazette-destination-theme="theme:chronicle">Harsh Joshi</a>, Principal Consultant at RawThoughts, leads the product, architecture and hands-on engineering work alongside your operating and technical owners.</p>&#10;</div></div>&#10;</details>&#10;</section>
 
 <a id="discuss-your-workflow-1"></a>
 

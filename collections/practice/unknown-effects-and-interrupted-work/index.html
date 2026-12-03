@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/#article","@type":"TechArticle","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-07"},"description":"A ticket may exist even when its reply never arrives; recovery connects the original request to the provider\u0027s state.","headline":"Unknown effects and interrupted work","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-lost-response","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/practice/","@type":"CollectionPage","identifier":"collection:rawthoughts-practice","name":"Practice","url":"https://rawthoughts.in/collections/practice/"}],"keywords":["lost response","idempotent retries","request identity","request deduplication","timeout recovery"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/practice/"},"name":"Practice","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/"},"name":"Unknown effects and interrupted work","position":2}],"numberOfItems":2}],"name":"Unknown effects and interrupted work","relatedLink":["https://rawthoughts.in/collections/practice/two-meanings-of-done/"],"url":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/"},"mentions":[{"@id":"https://rawthoughts.in/pale/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"See which review instructions apply in a repository and what would change before you install them. Pale is open source and compiles those instructions and permissions from one workspace.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/pale","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person"},"citation":{"@id":"https://github.com/getHarshOnline/pale/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/pale","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/pale/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/pale/#entity"}},"identifier":"project:pale","name":"Pale","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/pale/","@type":"CollectionPage","identifier":"content:pale-project","name":"Pale","url":"https://rawthoughts.in/pale/"},{"@id":"https://rawthoughts.in/pale/understand-your-world/#article","identifier":"content:pale-docs","name":"Introduction to Pale","url":"https://rawthoughts.in/pale/understand-your-world/"},{"@id":"https://rawthoughts.in/pale/mentions/","@type":"CollectionPage","identifier":"content:pale-mentions","name":"Pale mentions","url":"https://rawthoughts.in/pale/mentions/"},{"@id":"https://docs.rawthoughts.in/pale/overview","@type":"WebPage","name":"Pale","url":"https://docs.rawthoughts.in/pale/overview"}]}],"name":"Unknown effects and interrupted work","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Unknown effects and interrupted work\nA request to create a ticket leaves the caller, and the connection fails before the reply arrives. Somewhere on the other side, the ticket may already exist. The caller sees an error; the provider may have completed the work. What should happen next?\nA retry feels like the natural repair because it makes the interface move again. But a new request can create a second ticket while leaving the first unexplained. Before trying again, the caller needs to find out whether the provider created the first ticket, or keep that question open if it cannot find out.\nA log saying \"timeout\" tells us what happened to the connection, not what happened to the ticket. The same uncertainty appears in a payment, a deployment or a booking, though duplication has different consequences in each. Recovery therefore begins with the original request and the provider\u0027s state, rather than a fresh attempt whose apparent success could hide both effects.\nAn identity helps only if the provider honours it\nA stable request identity can let a provider recognise repeated delivery of the same request, under a contract stating what is deduplicated, for how long and in which scope. When the outcome is ambiguous, a read-only lookup of that original request can turn the caller\u0027s uncertainty into a useful observation: it confirms the effect, shows it was not applied or leaves the case open for another kind of reconciliation.\nSuppose the caller records request create-42 before sending it. The provider creates ticket T-19, but the reply is lost. Reading back create-42 can reveal T-19 if the provider supports that lookup. The useful next step is now to inspect that ticket, not to create T-20. If lookup is unavailable or inconclusive, the caller still has an unresolved request; a fresh identifier would conceal rather than settle it.\nGive this fictional provider a more precise contract: it retains a create request\u0027s deduplication record for twenty-four hours, within the same account, and requires the same semantic body for a repeated key. Its ticket index is eventually updated. Under those terms, the caller can come back with one of three observations:\nObservation about create-42\tWhat it establishes\tWhere that leaves the work\t\nAuthoritative request lookup returns T-19 with the matching account and body\tThe original creation occurred\tInspect that ticket and continue from the observed result\t\nAn early search returns no ticket while the index may still be behind\tThe search found nothing yet\tCreation remains unknown; preserve the original request and seek a stronger observation\t\nThe deduplication window expires before the result is resolved\tThe provider no longer promises to recognise the key\tCreation remains unknown; a resubmission could now create another ticket\t\nCaution\nAn expired key can allow a duplicate. The third row is particularly easy to misread. Expiry removes a recovery guarantee; it does not undo T-19 or prove it never existed. A retry with the same key can create a second ticket after the provider forgets the first request. Changing accounts can lose the guarantee even earlier. The recovery record therefore needs the account, original request and body, the provider\u0027s promised horizon and the observation that was actually obtained.\nPale’s effect path records the intention to dispatch before calling the provider. If the reply is lost, it keeps the outcome unresolved while the owner’s read-only check investigates what happened within its allowed scope and deadline. An inconclusive lookup leaves the case open. Evidence that the effect was not applied can support another course. A further change must stay within the owner’s existing permission or receive a new decision; changing the target or business action is not merely repairing the connection. Pale already keeps records for effects and reconciliation, and this complete path has yet to be proved against a real provider.\nRecovery is still work\nAn unresolved effect needs an accountable place to remain open. Ending a session, cancelling a task or expiring a timeout does not make the external consequence disappear. Someone must own the next observation and any decision to accept, compensate or restore the provider\u0027s state. Compensation is itself another consequential action. It can require new authority, introduce a new failure and fail to restore every consequence of the first action. Calling it rollback does not make it harmless.\nA recovery record is not accepted completion\nConfirming that the ticket exists resolves the question of whether the create effect happened. It does not establish that the ticket is correct or that the broader workflow has achieved its purpose. Delivery and acceptance remain separate after reconciliation.\nPale\u0027s design gives an unknown effect a durable place in the work still owed. The same obligation exists in a manual process. A person following up an uncertain ticket needs to know which request to investigate and what observation would settle it. Reliable recovery preserves that unfinished question across the interruption.\n","url":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/#article","@type":"TechArticle","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-07"},"description":"A ticket may exist even when its reply never arrives; recovery connects the original request to the provider\u0027s state.","headline":"Unknown effects and interrupted work","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-lost-response","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/practice/","@type":"CollectionPage","identifier":"collection:rawthoughts-practice","name":"Practice","url":"https://rawthoughts.in/collections/practice/"}],"keywords":["lost response","idempotent retries","request identity","request deduplication","timeout recovery"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/practice/"},"name":"Practice","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/"},"name":"Unknown effects and interrupted work","position":2}],"numberOfItems":2}],"name":"Unknown effects and interrupted work","relatedLink":["https://rawthoughts.in/collections/practice/two-meanings-of-done/"],"url":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/"},"mentions":[{"@id":"https://rawthoughts.in/pale/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"See which review instructions apply in a repository and what would change before you install them. Pale is open source and compiles those instructions and permissions from one workspace.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/pale","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person"},"citation":{"@id":"https://github.com/getHarshOnline/pale/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/pale","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/pale/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/pale/#entity"}},"identifier":"project:pale","name":"Pale","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/pale/","@type":"CollectionPage","identifier":"content:pale-project","name":"Pale","url":"https://rawthoughts.in/pale/"},{"@id":"https://rawthoughts.in/pale/understand-your-world/#article","identifier":"content:pale-docs","name":"Introduction to Pale","url":"https://rawthoughts.in/pale/understand-your-world/"},{"@id":"https://rawthoughts.in/pale/mentions/","@type":"CollectionPage","identifier":"content:pale-mentions","name":"Pale mentions","url":"https://rawthoughts.in/pale/mentions/"},{"@id":"https://docs.rawthoughts.in/pale/overview","@type":"WebPage","name":"Pale","url":"https://docs.rawthoughts.in/pale/overview"}]}],"name":"Unknown effects and interrupted work","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Unknown effects and interrupted work\nA request to create a ticket leaves the caller, and the connection fails before the reply arrives. Somewhere on the other side, the ticket may already exist. The caller sees an error; the provider may have completed the work. What should happen next?\nA retry feels like the natural repair because it makes the interface move again. But a new request can create a second ticket while leaving the first unexplained. Before trying again, the caller needs to find out whether the provider created the first ticket, or keep that question open if it cannot find out.\nA log saying \"timeout\" tells us what happened to the connection, not what happened to the ticket. The same uncertainty appears in a payment, a deployment or a booking, though duplication has different consequences in each. Recovery therefore begins with the original request and the provider\u0027s state, rather than a fresh attempt whose apparent success could hide both effects.\nAn identity helps only if the provider honours it\nA stable request identity can let a provider recognise repeated delivery of the same request, under a contract stating what is deduplicated, for how long and in which scope. When the outcome is ambiguous, a read-only lookup of that original request can turn the caller\u0027s uncertainty into a useful observation: it confirms the effect, shows it was not applied or leaves the case open for another kind of reconciliation.\nSuppose the caller records request create-42 before sending it. The provider creates ticket T-19, but the reply is lost. Reading back create-42 can reveal T-19 if the provider supports that lookup. The useful next step is now to inspect that ticket, not to create T-20. If lookup is unavailable or inconclusive, the caller still has an unresolved request; a fresh identifier would conceal rather than settle it.\nGive this fictional provider a more precise contract: it retains a create request\u0027s deduplication record for twenty-four hours, within the same account, and requires the same semantic body for a repeated key. Its ticket index is eventually updated. Under those terms, the caller can come back with one of three observations:\nObservation about create-42\tWhat it establishes\tWhere that leaves the work\t\nAuthoritative request lookup returns T-19 with the matching account and body\tThe original creation occurred\tInspect that ticket and continue from the observed result\t\nAn early search returns no ticket while the index may still be behind\tThe search found nothing yet\tCreation remains unknown; preserve the original request and seek a stronger observation\t\nThe deduplication window expires before the result is resolved\tThe provider no longer promises to recognise the key\tCreation remains unknown; a resubmission could now create another ticket\t\nCaution\nAn expired key can allow a duplicate. The third row is particularly easy to misread. Expiry removes a recovery guarantee; it does not undo T-19 or prove it never existed. A retry with the same key can create a second ticket after the provider forgets the first request. Changing accounts can lose the guarantee even earlier. The recovery record therefore needs the account, original request and body, the provider\u0027s promised horizon and the observation that was actually obtained.\nPale’s effect path records the intention to dispatch before calling the provider. If the reply is lost, it keeps the outcome unresolved while the owner’s read-only check investigates what happened within its allowed scope and deadline. An inconclusive lookup leaves the case open. Evidence that the effect was not applied can support another course. A further change must stay within the owner’s existing permission or receive a new decision; changing the target or business action is not merely repairing the connection. Pale already keeps records for effects and reconciliation, and this complete path has yet to be proved against a real provider.\nRecovery is still work\nAn unresolved effect needs an accountable place to remain open. Ending a session, cancelling a task or expiring a timeout does not make the external consequence disappear. Someone must own the next observation and any decision to accept, compensate or restore the provider\u0027s state. Compensation is itself another consequential action. It can require new authority, introduce a new failure and fail to restore every consequence of the first action. Calling it rollback does not make it harmless.\nA recovery record is not accepted completion\nConfirming that the ticket exists resolves the question of whether the create effect happened. It does not establish that the ticket is correct or that the broader workflow has achieved its purpose. Delivery and acceptance remain separate after reconciliation.\nPale\u0027s design gives an unknown effect a durable place in the work still owed. The same obligation exists in a manual process. A person following up an uncertain ticket needs to know which request to investigate and what observation would settle it. Reliable recovery preserves that unfinished question across the interruption.\n","url":"https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -899,8 +920,217 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  <div class="reading-byline"><dt>By</dt> <dd>
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="cross-site"
+ data-relationship="crossing"
+
+ data-gazette-destination-site="site:getharsh"
+ data-gazette-destination-content="content:getharsh-about"
+
+
+ data-gazette-destination-theme="theme:chronicle"
+ 
+
+
+ rel="author"
+
+
+
+ aria-describedby=" crossing-description"
+>Harsh Joshi</a>
+</dd></div>
+  
+  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-07">7 October 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>5</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=lost%20response" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>lost response</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=idempotent%20retries" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>idempotent retries</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=request%20identity" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>request identity</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=request%20deduplication" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>request deduplication</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=timeout%20recovery" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>timeout recovery</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1229,215 +1459,22 @@
   </span>
 </div>
 
-      
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
-      
+    </div>
+    <div class="reading-tail">
+    
 
 
 
 
+    
 
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="cross-site"
- data-relationship="crossing"
-
- data-gazette-destination-site="site:getharsh"
- data-gazette-destination-content="content:getharsh-about"
-
-
- data-gazette-destination-theme="theme:chronicle"
- 
-
-
- rel="author"
-
-
-
- aria-describedby=" crossing-description"
->Harsh Joshi</a>
-</dd></div>
-  
-  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-07">7 October 2026</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
-</dl>
-
-
-
-      
-
-
-      
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>5</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=lost%20response" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->lost response</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=idempotent%20retries" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->idempotent retries</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=request%20identity" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->request identity</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=request%20deduplication" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->request deduplication</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=timeout%20recovery" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->timeout recovery</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -1462,8 +1499,8 @@
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="Unknown effects and interrupted work" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="Unknown effects and interrupted work" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -1633,21 +1670,7 @@
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-    </article>
     
     
     
@@ -1656,10 +1679,10 @@
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -1875,6 +1898,8 @@
         
           
             
+          
+        
           
         
           

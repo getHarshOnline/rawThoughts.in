@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/pale/materialize-repository-guidance/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/pale/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"See which review instructions apply in a repository and what would change before you install them. Pale is open source and compiles those instructions and permissions from one workspace.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/pale","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/pale/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/pale","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/pale/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/pale/#entity"}},"identifier":"project:pale","name":"Pale","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/pale/","@type":"CollectionPage","identifier":"content:pale-project","name":"Pale","url":"https://rawthoughts.in/pale/"},{"@id":"https://rawthoughts.in/pale/understand-your-world/#article","identifier":"content:pale-docs","name":"Introduction to Pale","url":"https://rawthoughts.in/pale/understand-your-world/"},{"@id":"https://rawthoughts.in/pale/mentions/","@type":"CollectionPage","identifier":"content:pale-mentions","name":"Pale mentions","url":"https://rawthoughts.in/pale/mentions/"},{"@id":"https://docs.rawthoughts.in/pale/overview","@type":"WebPage","name":"Pale","url":"https://docs.rawthoughts.in/pale/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Add shared coding methods for Codex or Claude Code while keeping your repository\u0027s own instructions.","headline":"Add coding instructions to a repository","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:pale-materialize-repository-guidance","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/pale/","@type":"CollectionPage","identifier":"content:pale-project","name":"Pale","url":"https://rawthoughts.in/pale/"}],"keywords":["Pale","repository guidance","AGENTS.md","agent skills","managed blocks","guidance drift"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/pale/materialize-repository-guidance/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/pale/"},"name":"Pale","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/pale/materialize-repository-guidance/"},"name":"Add coding instructions to a repository","position":2}],"numberOfItems":2}],"name":"Add coding instructions to a repository","url":"https://rawthoughts.in/pale/materialize-repository-guidance/"},"name":"Add coding instructions to a repository","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Add coding instructions to a repository\nPale supports two coding hosts today, Claude Code and Codex. Give either a shared way to review changes and check its work. Pale adds links to that guidance in the repository’s AGENTS.md and keeps the project instructions you already wrote there, including your build commands and conventions. Both hosts use this one entry file, with separate skills and references for each.\nThis setup installs guidance for your coding host. It does not start Pale’s resident service; your host reads and uses the installed instructions in its own session.\nSet up a starter workspace\nUse a Git repository you can write to and a local build of Pale. In the same terminal, replace the three example paths below. Use a new folder name for GUIDANCE_WORKSPACE so the starter copies into that folder directly.\nexport PALE_SOURCE=\u0027/absolute/path/to/pale\u0027\nexport PALE=\"$PALE_SOURCE/target/debug/pale\"\nexport GUIDANCE_WORKSPACE=\u0027/absolute/path/to/new-guidance-workspace\u0027\nexport REPOSITORY=\"$(cd \u0027/absolute/path/to/your/repository\u0027 \u0026\u0026 pwd -P)\"\ncp -R \"$PALE_SOURCE/docs/examples/guidance-workspace\" \"$GUIDANCE_WORKSPACE\"\n\nIf you built the executable elsewhere, set PALE to its actual path. In $GUIDANCE_WORKSPACE/machines/local.toml, set distribution_root to your Pale checkout and checkout_root to the path from printf \u0027%s\\n\u0027 \"$REPOSITORY\". Leave the other settings as they are.\nUse this helper for the remaining commands. It keeps them pointed at the same starter and repository settings.\npale_here() {\n  \"$PALE\" --workspace \"$GUIDANCE_WORKSPACE/pale-workspace.toml\" \\\n    --project repository --execution-workspace local-guidance --machine local \"$@\"\n}\n\npale_here distribution-info --lockfile \u003e \"$GUIDANCE_WORKSPACE/distribution.lock.toml\"\n\nKeep distribution.lock.toml with the starter. If you update the Pale checkout, regenerate the lock and review a new plan before applying it.\nChoose your coding host\nSet PALE_HOST for the host you want to use. The remaining commands use that choice throughout planning, installation, checking and removal.\nHost\tRun this assignment\tGenerated guidance and skills\t\nCodex\tPALE_HOST=codex\t.pale/guidance/codex/index.md and .codex/skills/\t\nClaude Code\tPALE_HOST=claude-code\t.pale/guidance/claude-code/index.md and .claude/skills/\t\nChoose one row and run its assignment in the same terminal. Read AGENTS.md before planning if it exists. If your repository points to shared rules elsewhere, keep that link and the rules it supplies. Existing client or upstream instructions keep their own conventions.\nFor Claude Code, use version 2.1.285 or later with its built-in AGENTS.md support enabled. Open /config and set Project instructions to claude-md-and-agents-md so Claude Code loads the shared file even when there are also CLAUDE.md instructions in the project or its parent directories. This is a host setting; putting it in the repository’s project or local settings will not enable it. See Claude’s instruction-file settings for user, managed or invocation configuration. Pale leaves your host settings and existing CLAUDE.md alone.\nIf an earlier Pale installation added its guidance to CLAUDE.md, first follow Remove generated guidance below with PALE_HOST=claude-code and that installation’s original workspace, project and repository selections. A newly copied starter cannot take over another installation. Review that removal, apply it, then return here for a fresh installation plan. Your own text stays in CLAUDE.md; the new contribution goes into AGENTS.md. Resolve any interrupted write before either operation, using the recovery link below.\nReview the changes\npale_here guidance plan --repository source --host \"$PALE_HOST\"\n\nThe plan lists files to add, update, keep or remove, followed by their text differences. Lines starting with + are additions; lines starting with - are removals. The surrounding text helps you see where each change belongs.\nFind the proposed change to AGENTS.md. Check that your own instructions and any other host’s contribution are still there. Match each new link to a file in the plan.\nRead the role and policies. The starter covers how to investigate a change, respect project rules and safety, and verify and review the work. Pale includes the instructions those policies depend on. For other roles or policies, see choose Package guidance.\nReview the .gitignore change. Pale adds a block for its local lock, recovery record and remembered plans, preserving your existing rules. This works in ordinary repositories and linked worktrees.\nCheck every proposed path, especially removals. If Pale reports a conflict with an existing file, open it and agree on the change with the repository maintainer. Keep the existing instructions while you resolve it.\nThe plan leaves your instructions unchanged and remembers the proposal for this host. Each new plan replaces the previous one for that host. You can review the output in your terminal or save it by adding \u003e \"$GUIDANCE_WORKSPACE/guidance-plan.txt\" to the command and opening that file. Keep saved output with the project: it can contain your project’s instructions.\nApply the plan\nWhen the changes look right, apply the plan with the same host and workspace settings:\npale_here guidance apply --repository source --host \"$PALE_HOST\"\n\nPale checks the files and settings again before it writes. If the plan has changed, generate and review a fresh one. When the command succeeds, it reports Published source guidance and the number of changed files.\nOpen AGENTS.md and follow the new role and index links. Check the guidance and skills at the paths in the host table. Start a fresh session of that host in this repository. In Claude Code, use /memory to confirm that AGENTS.md appears among the loaded files.\nThen ask the agent running in that host to use the instructions for a small task, such as checking the links in a README. Follow its findings back to the actual links and destinations. Check which instructions it used and whether the result helps you fix the page. Seeing a file in the loaded list confirms that it reached the host; the task shows how the agent used it.\nCheck for drift\nRun the planning command again. If the files and settings still match, every file is marked keep. Applying that fresh plan reports 0 changed files. The plan from before installation is now out of date, so run a new one even when you expect no changes.\nReview any proposed update before applying it. Pale can refuse to overwrite a file someone edited by hand, including its block in .gitignore. Compare that file with the proposed version and resolve the difference before you retry.\nWarning\nKeep the interrupted-write record. If a write was interrupted, keep .pale-source-guidance-recovery.json and review the recovery choices before running another apply. The CLI can help you restore the earlier files or finish cleanup after a completed write.\nRemove generated guidance\nPlan the removal, review its output, then apply it:\npale_here guidance plan --repository source --host \"$PALE_HOST\" --intent remove\npale_here guidance apply --repository source --host \"$PALE_HOST\" --intent remove\n\nPale removes the selected host’s generated files and its contribution to AGENTS.md. Your own project text and the other host’s contribution stay. For an earlier installation recorded in CLAUDE.md, removal uses that recorded location. The local lock, remembered plan and their .gitignore rules also stay, ready for the next installation.\nAdd the other host\nChange PALE_HOST to the other value in the table. If you are adding Claude Code, first set its Project instructions as described in Choose your coding host. Then start again at Review the changes: read that host’s proposed files, apply its plan and try a small task in that host. Pale remembers a separate plan for each host; removing one host’s guidance leaves the other’s in place. The command-line reference covers automation and recovery.\n","url":"https://rawthoughts.in/pale/materialize-repository-guidance/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/pale/materialize-repository-guidance/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/pale/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"See which review instructions apply in a repository and what would change before you install them. Pale is open source and compiles those instructions and permissions from one workspace.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/pale","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/pale/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/pale","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/pale/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/pale/#entity"}},"identifier":"project:pale","name":"Pale","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/pale/","@type":"CollectionPage","identifier":"content:pale-project","name":"Pale","url":"https://rawthoughts.in/pale/"},{"@id":"https://rawthoughts.in/pale/understand-your-world/#article","identifier":"content:pale-docs","name":"Introduction to Pale","url":"https://rawthoughts.in/pale/understand-your-world/"},{"@id":"https://rawthoughts.in/pale/mentions/","@type":"CollectionPage","identifier":"content:pale-mentions","name":"Pale mentions","url":"https://rawthoughts.in/pale/mentions/"},{"@id":"https://docs.rawthoughts.in/pale/overview","@type":"WebPage","name":"Pale","url":"https://docs.rawthoughts.in/pale/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Add shared coding methods for Codex or Claude Code while keeping your repository\u0027s own instructions.","headline":"Add coding instructions to a repository","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:pale-materialize-repository-guidance","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/pale/","@type":"CollectionPage","identifier":"content:pale-project","name":"Pale","url":"https://rawthoughts.in/pale/"}],"keywords":["Pale","repository guidance","AGENTS.md","agent skills","managed blocks","guidance drift"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/pale/materialize-repository-guidance/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/pale/"},"name":"Pale","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/pale/materialize-repository-guidance/"},"name":"Add coding instructions to a repository","position":2}],"numberOfItems":2}],"name":"Add coding instructions to a repository","url":"https://rawthoughts.in/pale/materialize-repository-guidance/"},"name":"Add coding instructions to a repository","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Add coding instructions to a repository\nPale supports two coding hosts today, Claude Code and Codex. Give either a shared way to review changes and check its work. Pale adds links to that guidance in the repository’s AGENTS.md and keeps the project instructions you already wrote there, including your build commands and conventions. Both hosts use this one entry file, with separate skills and references for each.\nThis setup installs guidance for your coding host. It does not start Pale’s resident service; your host reads and uses the installed instructions in its own session.\nSet up a starter workspace\nUse a Git repository you can write to and a local build of Pale. In the same terminal, replace the three example paths below. Use a new folder name for GUIDANCE_WORKSPACE so the starter copies into that folder directly.\nexport PALE_SOURCE=\u0027/absolute/path/to/pale\u0027\nexport PALE=\"$PALE_SOURCE/target/debug/pale\"\nexport GUIDANCE_WORKSPACE=\u0027/absolute/path/to/new-guidance-workspace\u0027\nexport REPOSITORY=\"$(cd \u0027/absolute/path/to/your/repository\u0027 \u0026\u0026 pwd -P)\"\ncp -R \"$PALE_SOURCE/docs/examples/guidance-workspace\" \"$GUIDANCE_WORKSPACE\"\n\nIf you built the executable elsewhere, set PALE to its actual path. In $GUIDANCE_WORKSPACE/machines/local.toml, set distribution_root to your Pale checkout and checkout_root to the path from printf \u0027%s\\n\u0027 \"$REPOSITORY\". Leave the other settings as they are.\nUse this helper for the remaining commands. It keeps them pointed at the same starter and repository settings.\npale_here() {\n  \"$PALE\" --workspace \"$GUIDANCE_WORKSPACE/pale-workspace.toml\" \\\n    --project repository --execution-workspace local-guidance --machine local \"$@\"\n}\n\npale_here distribution-info --lockfile \u003e \"$GUIDANCE_WORKSPACE/distribution.lock.toml\"\n\nKeep distribution.lock.toml with the starter. If you update the Pale checkout, regenerate the lock and review a new plan before applying it.\nChoose your coding host\nSet PALE_HOST for the host you want to use. The remaining commands use that choice throughout planning, installation, checking and removal.\nHost\tRun this assignment\tGenerated guidance and skills\t\nCodex\tPALE_HOST=codex\t.pale/guidance/codex/index.md and .codex/skills/\t\nClaude Code\tPALE_HOST=claude-code\t.pale/guidance/claude-code/index.md and .claude/skills/\t\nChoose one row and run its assignment in the same terminal. Read AGENTS.md before planning if it exists. If your repository points to shared rules elsewhere, keep that link and the rules it supplies. Existing client or upstream instructions keep their own conventions.\nFor Claude Code, use version 2.1.285 or later with its built-in AGENTS.md support enabled. Open /config and set Project instructions to claude-md-and-agents-md so Claude Code loads the shared file even when there are also CLAUDE.md instructions in the project or its parent directories. This is a host setting; putting it in the repository’s project or local settings will not enable it. See Claude’s instruction-file settings for user, managed or invocation configuration. Pale leaves your host settings and existing CLAUDE.md alone.\nIf an earlier Pale installation added its guidance to CLAUDE.md, first follow Remove generated guidance below with PALE_HOST=claude-code and that installation’s original workspace, project and repository selections. A newly copied starter cannot take over another installation. Review that removal, apply it, then return here for a fresh installation plan. Your own text stays in CLAUDE.md; the new contribution goes into AGENTS.md. Resolve any interrupted write before either operation, using the recovery link below.\nReview the changes\npale_here guidance plan --repository source --host \"$PALE_HOST\"\n\nThe plan lists files to add, update, keep or remove, followed by their text differences. Lines starting with + are additions; lines starting with - are removals. The surrounding text helps you see where each change belongs.\nFind the proposed change to AGENTS.md. Check that your own instructions and any other host’s contribution are still there. Match each new link to a file in the plan.\nRead the role and policies. The starter covers how to investigate a change, respect project rules and safety, and verify and review the work. Pale includes the instructions those policies depend on. For other roles or policies, see choose Package guidance.\nReview the .gitignore change. Pale adds a block for its local lock, recovery record and remembered plans, preserving your existing rules. This works in ordinary repositories and linked worktrees.\nCheck every proposed path, especially removals. If Pale reports a conflict with an existing file, open it and agree on the change with the repository maintainer. Keep the existing instructions while you resolve it.\nThe plan leaves your instructions unchanged and remembers the proposal for this host. Each new plan replaces the previous one for that host. You can review the output in your terminal or save it by adding \u003e \"$GUIDANCE_WORKSPACE/guidance-plan.txt\" to the command and opening that file. Keep saved output with the project: it can contain your project’s instructions.\nApply the plan\nWhen the changes look right, apply the plan with the same host and workspace settings:\npale_here guidance apply --repository source --host \"$PALE_HOST\"\n\nPale checks the files and settings again before it writes. If the plan has changed, generate and review a fresh one. When the command succeeds, it reports Published source guidance and the number of changed files.\nOpen AGENTS.md and follow the new role and index links. Check the guidance and skills at the paths in the host table. Start a fresh session of that host in this repository. In Claude Code, use /memory to confirm that AGENTS.md appears among the loaded files.\nThen ask the agent running in that host to use the instructions for a small task, such as checking the links in a README. Follow its findings back to the actual links and destinations. Check which instructions it used and whether the result helps you fix the page. Seeing a file in the loaded list confirms that it reached the host; the task shows how the agent used it.\nCheck for drift\nRun the planning command again. If the files and settings still match, every file is marked keep. Applying that fresh plan reports 0 changed files. The plan from before installation is now out of date, so run a new one even when you expect no changes.\nReview any proposed update before applying it. Pale can refuse to overwrite a file someone edited by hand, including its block in .gitignore. Compare that file with the proposed version and resolve the difference before you retry.\nWarning\nKeep the interrupted-write record. If a write was interrupted, keep .pale-source-guidance-recovery.json and review the recovery choices before running another apply. The CLI can help you restore the earlier files or finish cleanup after a completed write.\nRemove generated guidance\nPlan the removal, review its output, then apply it:\npale_here guidance plan --repository source --host \"$PALE_HOST\" --intent remove\npale_here guidance apply --repository source --host \"$PALE_HOST\" --intent remove\n\nPale removes the selected host’s generated files and its contribution to AGENTS.md. Your own project text and the other host’s contribution stay. For an earlier installation recorded in CLAUDE.md, removal uses that recorded location. The local lock, remembered plan and their .gitignore rules also stay, ready for the next installation.\nAdd the other host\nChange PALE_HOST to the other value in the table. If you are adding Claude Code, first set its Project instructions as described in Choose your coding host. Then start again at Review the changes: read that host’s proposed files, apply its plan and try a small task in that host. Pale remembers a separate plan for each host; removing one host’s guidance leaves the other’s in place. The command-line reference covers automation and recovery.\n","url":"https://rawthoughts.in/pale/materialize-repository-guidance/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -896,8 +917,243 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  
+  <div class="reading-subject"><dt>About</dt> <dd><ul><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;pale&#x2F;" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:pale-project"
+ data-gazette-destination-relationships="collection"
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Pale</a></li></ul></dd></div>
+  
+  
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=Pale" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Pale</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=repository%20guidance" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>repository guidance</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=AGENTS.md" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>AGENTS.md</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=agent%20skills" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>agent skills</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=managed%20blocks" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>managed blocks</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=guidance%20drift" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>guidance drift</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1390,241 +1646,22 @@
   </span>
 </div>
 
-      
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
-      
+    </div>
+    <div class="reading-tail">
+    
 
 
 
 
+    
 
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  
-  <div class="reading-subject"><dt>About</dt> <dd><ul><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;pale&#x2F;" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:pale-project"
- data-gazette-destination-relationships="collection"
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->Pale</a></li></ul></dd></div>
-  
-  
-</dl>
-
-
-
-      
-
-
-      
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=Pale" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->Pale</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=repository%20guidance" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->repository guidance</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=AGENTS.md" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->AGENTS.md</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=agent%20skills" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->agent skills</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=managed%20blocks" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->managed blocks</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=guidance%20drift" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->guidance drift</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -1649,8 +1686,8 @@
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="Add coding instructions to a repository" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="Add coding instructions to a repository" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -1820,21 +1857,7 @@
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-    </article>
     
     
     
@@ -1843,10 +1866,10 @@
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -2062,6 +2085,8 @@
         
           
             
+          
+        
           
         
           

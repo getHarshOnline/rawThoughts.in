@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/gazette/select-owned-sources/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/gazette/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette is open source and builds connected publications from the writing and sources you choose.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/gazette","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/gazette","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/gazette/#entity"}},"identifier":"project:gazette","name":"Gazette","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"},{"@id":"https://rawthoughts.in/gazette/first-publication/#article","identifier":"content:gazette-docs","name":"Your first publication","url":"https://rawthoughts.in/gazette/first-publication/"},{"@id":"https://rawthoughts.in/gazette/mentions/","@type":"CollectionPage","identifier":"content:gazette-mentions","name":"Gazette mentions","url":"https://rawthoughts.in/gazette/mentions/"},{"@id":"https://docs.rawthoughts.in/gazette/overview","@type":"WebPage","name":"Gazette developer guide","url":"https://docs.rawthoughts.in/gazette/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Bring a separately held article into your publication while keeping its address and reading relationships.","headline":"Select content sources","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:gazette-sources","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"}],"keywords":["independently owned content","filesystem sources","source selection","article identity"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/gazette/select-owned-sources/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/"},"name":"Gazette","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/select-owned-sources/"},"name":"Select content sources","position":2}],"numberOfItems":2}],"name":"Select content sources","url":"https://rawthoughts.in/gazette/select-owned-sources/"},"name":"Select content sources","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Select content sources\nMove the second Field Notes article into a research/ folder. Readers can still find it in the same collection and at the same address. The same setup lets you publish a note from a separate project without copying it into this one; Why an article has one home explains how its reading paths can change while the article stays together.\nGive the second note its own source\nStop the preview. From your publication directory:\ncd \"$GAZETTE_PUBLICATION\"\nmkdir research\nmv content/review-a-note research/\npwd -P\n\nUse the directory printed by pwd -P plus /research as the new source path.\nIn gazette.toml, add the research binding to the existing publication\u0027s authored array. For an unchanged starter, the result is:\nauthored = [\n  { source = \u0027source:field-notes\u0027, target = \u0027content\u0027 },\n  { source = \u0027source:research-notes\u0027, target = \u0027research\u0027 }\n]\n\nKeep the options on your existing source records. If the moved note uses figures or math, give its new source the same static_assets or markdown_profile settings it needs.\nAdd the new source declaration, substituting the actual absolute path:\n[[sources]]\nid = \u0027source:research-notes\u0027\nlocation = { kind = \u0027filesystem\u0027, root = \u0027/absolute/path/to/gazette-notes/research\u0027 }\n\nWrite the full path in TOML. Gazette does not expand $HOME. target names the folder within the build input. Keep the note’s identity, slug and membership as they are. Its new source is bound to the same publication, so the address stays the same. The first note’s [[id:content:review-a-note|Read the next note]] link still reaches it, including if you already placed it in a journey.\nRead the result\nRestart with your current command and GAZETTE_REQUEST. Keep preview-math-request.json if you enabled math. In the preview, follow the first note into Review a note before drawing a conclusion. It should open at the same address, now built from research/review-a-note/index.md.\nIn the current Field Notes starter, open research/review-a-note/index.md in the Gazette-enabled VS Code window. The editor discovers it from the source you added to gazette.toml; there is no per-page list to update. If feedback is missing, follow the editor recovery steps. An older workspace using explicit file lists still needs its old entry replaced with the new path; follow the same guide before changing that discovery mode.\nChoose a source deliberately\nImportant\nPoint each source at material you mean to include. Use filesystem exclusions for unrelated files. To build from a fixed revision, see the Git source options. Before delivery, check the pages and resources the build will expose.\nWith the sources in place, Articles, collections and journeys shows how to choose how the pieces read together.\n","url":"https://rawthoughts.in/gazette/select-owned-sources/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/gazette/select-owned-sources/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/gazette/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette is open source and builds connected publications from the writing and sources you choose.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/gazette","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/gazette","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/gazette/#entity"}},"identifier":"project:gazette","name":"Gazette","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"},{"@id":"https://rawthoughts.in/gazette/first-publication/#article","identifier":"content:gazette-docs","name":"Your first publication","url":"https://rawthoughts.in/gazette/first-publication/"},{"@id":"https://rawthoughts.in/gazette/mentions/","@type":"CollectionPage","identifier":"content:gazette-mentions","name":"Gazette mentions","url":"https://rawthoughts.in/gazette/mentions/"},{"@id":"https://docs.rawthoughts.in/gazette/overview","@type":"WebPage","name":"Gazette developer guide","url":"https://docs.rawthoughts.in/gazette/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Bring a separately held article into your publication while keeping its address and reading relationships.","headline":"Select content sources","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:gazette-sources","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"}],"keywords":["independently owned content","filesystem sources","source selection","article identity"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/gazette/select-owned-sources/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/"},"name":"Gazette","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/select-owned-sources/"},"name":"Select content sources","position":2}],"numberOfItems":2}],"name":"Select content sources","url":"https://rawthoughts.in/gazette/select-owned-sources/"},"name":"Select content sources","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Select content sources\nMove the second Field Notes article into a research/ folder. Readers can still find it in the same collection and at the same address. The same setup lets you publish a note from a separate project without copying it into this one; Why an article has one home explains how its reading paths can change while the article stays together.\nGive the second note its own source\nStop the preview. From your publication directory:\ncd \"$GAZETTE_PUBLICATION\"\nmkdir research\nmv content/review-a-note research/\npwd -P\n\nUse the directory printed by pwd -P plus /research as the new source path.\nIn gazette.toml, add the research binding to the existing publication\u0027s authored array. For an unchanged starter, the result is:\nauthored = [\n  { source = \u0027source:field-notes\u0027, target = \u0027content\u0027 },\n  { source = \u0027source:research-notes\u0027, target = \u0027research\u0027 }\n]\n\nKeep the options on your existing source records. If the moved note uses figures or math, give its new source the same static_assets or markdown_profile settings it needs.\nAdd the new source declaration, substituting the actual absolute path:\n[[sources]]\nid = \u0027source:research-notes\u0027\nlocation = { kind = \u0027filesystem\u0027, root = \u0027/absolute/path/to/gazette-notes/research\u0027 }\n\nWrite the full path in TOML. Gazette does not expand $HOME. target names the folder within the build input. Keep the note’s identity, slug and membership as they are. Its new source is bound to the same publication, so the address stays the same. The first note’s [[id:content:review-a-note|Read the next note]] link still reaches it, including if you already placed it in a journey.\nRead the result\nRestart with your current command and GAZETTE_REQUEST. Keep preview-math-request.json if you enabled math. In the preview, follow the first note into Review a note before drawing a conclusion. It should open at the same address, now built from research/review-a-note/index.md.\nIn the current Field Notes starter, open research/review-a-note/index.md in the Gazette-enabled VS Code window. The editor discovers it from the source you added to gazette.toml; there is no per-page list to update. If feedback is missing, follow the editor recovery steps. An older workspace using explicit file lists still needs its old entry replaced with the new path; follow the same guide before changing that discovery mode.\nChoose a source deliberately\nImportant\nPoint each source at material you mean to include. Use filesystem exclusions for unrelated files. To build from a fixed revision, see the Git source options. Before delivery, check the pages and resources the build will expose.\nWith the sources in place, Articles, collections and journeys shows how to choose how the pieces read together.\n","url":"https://rawthoughts.in/gazette/select-owned-sources/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -896,8 +917,187 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  
+  <div class="reading-subject"><dt>About</dt> <dd><ul><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;gazette&#x2F;" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:gazette-introduction"
+ data-gazette-destination-relationships="collection"
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Gazette</a></li></ul></dd></div>
+  
+  
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>4</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=independently%20owned%20content" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>independently owned content</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=filesystem%20sources" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>filesystem sources</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=source%20selection" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>source selection</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=article%20identity" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>article identity</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1806,185 +2006,22 @@
   </span>
 </div>
 
-      
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
-      
+    </div>
+    <div class="reading-tail">
+    
 
 
 
 
+    
 
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  
-  <div class="reading-subject"><dt>About</dt> <dd><ul><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;gazette&#x2F;" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:gazette-introduction"
- data-gazette-destination-relationships="collection"
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->Gazette</a></li></ul></dd></div>
-  
-  
-</dl>
-
-
-
-      
-
-
-      
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>4</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=independently%20owned%20content" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->independently owned content</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=filesystem%20sources" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->filesystem sources</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=source%20selection" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->source selection</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=article%20identity" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->article identity</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -2009,8 +2046,8 @@
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="Select content sources" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="Select content sources" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -2180,21 +2217,7 @@
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-    </article>
     
     
     
@@ -2203,10 +2226,10 @@
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -2422,6 +2445,8 @@
         
           
             
+          
+        
           
         
           

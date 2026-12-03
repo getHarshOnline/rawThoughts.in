@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/#article","@type":"Article","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-27"},"description":"Measure usable starts, not just allocation messages or uptime after the job begins.","headline":"A capacity promise needs a clock","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-capacity-clock","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/useful-compute/","@type":"CollectionPage","identifier":"collection:rawthoughts-useful-compute","name":"Useful compute","url":"https://rawthoughts.in/collections/useful-compute/"}],"keywords":["cluster allocation","start windows","queue wait","capacity guarantees","checkpoint export"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/"},"name":"Useful compute","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/"},"name":"A capacity promise needs a clock","position":2}],"numberOfItems":2}],"name":"A capacity promise needs a clock","relatedLink":["https://rawthoughts.in/collections/useful-compute/a-gpu-price-is-not-a-job-cost/","https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"],"url":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/"},"name":"A capacity promise needs a clock","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"A capacity promise needs a clock\nA service can be highly available once a job is running and still hard to plan around before it starts. Uptime describes the running part. A buyer planning a job also needs to know when the required allocation will be ready.\nThis distinction becomes visible when the job needs a cluster. A request is acknowledged, fifteen machines launch, and a sixteenth remains unavailable. For a workload that can use independent smaller groups, the first fifteen may already produce value. For a coordinated sixteen-worker run, the start has not yet arrived. The promise concerns usable capacity, not merely a response from the booking system.\nTwo intervals can tell opposite stories\nTime from request to usable allocation and lateness against a promised start are different measures. A booking made a month ahead can have a month-long request-to-start interval and be exactly punctual. An immediate request can allocate in ten minutes and still miss a window that mattered. Describing the first as slow and the second as fast confuses intentional lead time with lateness.\nWhat a request asks for also shapes which other requests it can fairly be compared with. A single-device request and a large colocated cluster do not necessarily face the same availability. Pooling their starts can conceal the uncertainty that the coordinated workload is trying to price.\n“Usable” needs a definition too. Device visibility, communication, storage access and a readiness check that represents the job can each mark a different moment. A start measure means something to the buyer when it marks the moment enough is working to carry the promised job.\nThe requests that never start belong to the story\nSuppose nine illustrative requests each start in ten minutes and one does not start before the observation ends. A report containing only completed starts can truthfully report ten minutes for every observation it retained. It has still omitted a tenth of the attempted demand. The unfinished request has no completed waiting duration yet. Assigning it zero or removing it changes the result. A customer cancellation may also follow an unacceptable delay rather than an unrelated change of plan. Its meaning depends on why it happened.\nAt a declared thirty-minute cutoff, the same record can say both things plainly:\nOutcome at the cutoff\tRequests\tWaiting-time observation\t\nUsable allocation obtained\t9\tEach started after 10 minutes\t\nStill waiting\t1\tAt least 30 minutes; final wait not observed\t\nThe fulfilled fraction is 9/10 by that cutoff. The completed-start mean is ten minutes. The mean final wait across all ten requests is not known. Those three statements describe the same cohort without substituting the most flattering one for the others.\nThe operating record is consequently more than a percentile. It includes fulfilled requests, partial starts, failed paths, cancellations and requests still waiting at the cutoff. The proportion fulfilled and the speed of fulfilled starts answer different questions. This matters commercially because an excellent percentile can coexist with a substantial probability of never obtaining the required resource within the useful window.\nThe allocation has a usable ending\nThe other edge of the reservation is easy to overlook. A job needs time to complete, retain its result and leave the resource in a recoverable state.\nAWS\u0027s current Capacity Blocks documentation says termination begins thirty minutes before the nominal end for instance blocks and sixty minutes before it for UltraServer blocks. The booking duration is therefore not identical to the interval in which the customer can continue running.\nA workload finishing its last computation just before that boundary may still need to write a checkpoint, transfer output or verify the result. An extension helps only if another allocation is actually available on the required terms.\nThe ending also changes the value of the beginning. A late start does more than add delay if the reserved end remains fixed: it shortens the usable interval. A job can then fail to finish despite receiving all the promised devices.\nA credit prices one consequence, not every consequence\nA service objective and a contractual remedy have different roles. One describes performance being targeted. The other defines what happens under specified conditions when performance is missed. A credit can align incentives and compensate for a charge. It need not cover a delayed product launch, a lost experiment or a downstream commitment, so the buyer still has to plan for those.\nA predictable interval can support coordinated work that flexible access cannot schedule confidently. A flexible arrangement can be preferable when the workload itself is still changing.\nThe clock connects procurement to the experiment\nA reservation may protect a sequence as well as one run. Generating simulation trajectories, training a policy and evaluating its artifact depend on one another. A late start can leave the checkpoint intact while removing the time needed to evaluate it. Independent exploratory variants need not share that protected interval. The booking should follow the actual dependency, not treat every GPU-hour as interchangeable.\nA small exploratory allocation, a reproducible environment and a transferable checkpoint can reduce the risk around a later large booking. They cannot make an unobserved queue into a scheduled resource.\nThe clock brings that uncertainty into the cost of the finished job. It distinguishes a billable wait from an unbilled delay, an acknowledgement from a usable cluster, and a long planned lead time from a missed start. Those distinctions give capacity a practical meaning: a resource with a place, configuration and interval in which the intended work can happen.\nAWS\u0027s Capacity Blocks terms.\n","url":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/#article","@type":"Article","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-27"},"description":"Measure usable starts, not just allocation messages or uptime after the job begins.","headline":"A capacity promise needs a clock","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-capacity-clock","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/useful-compute/","@type":"CollectionPage","identifier":"collection:rawthoughts-useful-compute","name":"Useful compute","url":"https://rawthoughts.in/collections/useful-compute/"}],"keywords":["cluster allocation","start windows","queue wait","capacity guarantees","checkpoint export"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/"},"name":"Useful compute","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/"},"name":"A capacity promise needs a clock","position":2}],"numberOfItems":2}],"name":"A capacity promise needs a clock","relatedLink":["https://rawthoughts.in/collections/useful-compute/a-gpu-price-is-not-a-job-cost/","https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/"],"url":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/"},"name":"A capacity promise needs a clock","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"A capacity promise needs a clock\nA service can be highly available once a job is running and still hard to plan around before it starts. Uptime describes the running part. A buyer planning a job also needs to know when the required allocation will be ready.\nThis distinction becomes visible when the job needs a cluster. A request is acknowledged, fifteen machines launch, and a sixteenth remains unavailable. For a workload that can use independent smaller groups, the first fifteen may already produce value. For a coordinated sixteen-worker run, the start has not yet arrived. The promise concerns usable capacity, not merely a response from the booking system.\nTwo intervals can tell opposite stories\nTime from request to usable allocation and lateness against a promised start are different measures. A booking made a month ahead can have a month-long request-to-start interval and be exactly punctual. An immediate request can allocate in ten minutes and still miss a window that mattered. Describing the first as slow and the second as fast confuses intentional lead time with lateness.\nWhat a request asks for also shapes which other requests it can fairly be compared with. A single-device request and a large colocated cluster do not necessarily face the same availability. Pooling their starts can conceal the uncertainty that the coordinated workload is trying to price.\n“Usable” needs a definition too. Device visibility, communication, storage access and a readiness check that represents the job can each mark a different moment. A start measure means something to the buyer when it marks the moment enough is working to carry the promised job.\nThe requests that never start belong to the story\nSuppose nine illustrative requests each start in ten minutes and one does not start before the observation ends. A report containing only completed starts can truthfully report ten minutes for every observation it retained. It has still omitted a tenth of the attempted demand. The unfinished request has no completed waiting duration yet. Assigning it zero or removing it changes the result. A customer cancellation may also follow an unacceptable delay rather than an unrelated change of plan. Its meaning depends on why it happened.\nAt a declared thirty-minute cutoff, the same record can say both things plainly:\nOutcome at the cutoff\tRequests\tWaiting-time observation\t\nUsable allocation obtained\t9\tEach started after 10 minutes\t\nStill waiting\t1\tAt least 30 minutes; final wait not observed\t\nThe fulfilled fraction is 9/10 by that cutoff. The completed-start mean is ten minutes. The mean final wait across all ten requests is not known. Those three statements describe the same cohort without substituting the most flattering one for the others.\nThe operating record is consequently more than a percentile. It includes fulfilled requests, partial starts, failed paths, cancellations and requests still waiting at the cutoff. The proportion fulfilled and the speed of fulfilled starts answer different questions. This matters commercially because an excellent percentile can coexist with a substantial probability of never obtaining the required resource within the useful window.\nThe allocation has a usable ending\nThe other edge of the reservation is easy to overlook. A job needs time to complete, retain its result and leave the resource in a recoverable state.\nAWS\u0027s current Capacity Blocks documentation says termination begins thirty minutes before the nominal end for instance blocks and sixty minutes before it for UltraServer blocks. The booking duration is therefore not identical to the interval in which the customer can continue running.\nA workload finishing its last computation just before that boundary may still need to write a checkpoint, transfer output or verify the result. An extension helps only if another allocation is actually available on the required terms.\nThe ending also changes the value of the beginning. A late start does more than add delay if the reserved end remains fixed: it shortens the usable interval. A job can then fail to finish despite receiving all the promised devices.\nA credit prices one consequence, not every consequence\nA service objective and a contractual remedy have different roles. One describes performance being targeted. The other defines what happens under specified conditions when performance is missed. A credit can align incentives and compensate for a charge. It need not cover a delayed product launch, a lost experiment or a downstream commitment, so the buyer still has to plan for those.\nA predictable interval can support coordinated work that flexible access cannot schedule confidently. A flexible arrangement can be preferable when the workload itself is still changing.\nThe clock connects procurement to the experiment\nA reservation may protect a sequence as well as one run. Generating simulation trajectories, training a policy and evaluating its artifact depend on one another. A late start can leave the checkpoint intact while removing the time needed to evaluate it. Independent exploratory variants need not share that protected interval. The booking should follow the actual dependency, not treat every GPU-hour as interchangeable.\nA small exploratory allocation, a reproducible environment and a transferable checkpoint can reduce the risk around a later large booking. They cannot make an unobserved queue into a scheduled resource.\nThe clock brings that uncertainty into the cost of the finished job. It distinguishes a billable wait from an unbilled delay, an acknowledgement from a usable cluster, and a long planned lead time from a missed start. Those distinctions give capacity a practical meaning: a resource with a place, configuration and interval in which the intended work can happen.\nAWS\u0027s Capacity Blocks terms.\n","url":"https://rawthoughts.in/collections/useful-compute/a-capacity-promise-needs-a-clock/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -899,8 +920,217 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  <div class="reading-byline"><dt>By</dt> <dd>
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="cross-site"
+ data-relationship="crossing"
+
+ data-gazette-destination-site="site:getharsh"
+ data-gazette-destination-content="content:getharsh-about"
+
+
+ data-gazette-destination-theme="theme:chronicle"
+ 
+
+
+ rel="author"
+
+
+
+ aria-describedby=" crossing-description"
+>Harsh Joshi</a>
+</dd></div>
+  
+  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-27">27 October 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>5</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=cluster%20allocation" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>cluster allocation</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=start%20windows" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>start windows</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=queue%20wait" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>queue wait</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=capacity%20guarantees" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>capacity guarantees</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=checkpoint%20export" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>checkpoint export</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1256,215 +1486,70 @@
   </span>
 </div>
 
+    </div>
+    <div class="reading-tail">
+    
+
+
+
+
+    
+
+    
+    
+    
+    
       
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
+    
+    <aside class="reading-apparatus">
       
-
-
-
-
-
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="cross-site"
- data-relationship="crossing"
-
- data-gazette-destination-site="site:getharsh"
- data-gazette-destination-content="content:getharsh-about"
-
-
- data-gazette-destination-theme="theme:chronicle"
- 
-
-
- rel="author"
-
-
-
- aria-describedby=" crossing-description"
->Harsh Joshi</a>
-</dd></div>
-  
-  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-27">27 October 2026</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
-</dl>
-
-
-
       
-
-
+      <details class="reading-notes" id="article-notes">
+        <summary>Notes</summary>
+        <div class="reading-notes__body"><h2 id="gazette-notes-a-seven-day-robotics-experiment">A seven-day robotics experiment</h2>
+<p>Consider an imagined robotics experiment with seven days available. The team wants to generate trajectories in simulation, train a policy and evaluate it under a fixed set of challenges. Exploratory variants can run beside that core sequence, but the evaluation depends on a particular trained artifact, and training depends on usable trajectories. The reservation protects a chain of work, not seven interchangeable daily GPU quotas.</p>
+<section class="reading-comparison" aria-label="A seven-day plan for simulation, training and evaluation"><div data-gazette-table>
+<table>
+<thead>
+<tr>
+<th>Planned interval</th>
+<th>Core work</th>
+<th>What must survive the transition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days 1–3</td>
+<td>Generate the selected simulation trajectories</td>
+<td>Scenario settings, simulator revision and saved trajectories</td>
+</tr>
+<tr>
+<td>Days 3–5</td>
+<td>Train the candidate policy, while the last selected trajectories arrive</td>
+<td>Dataset revision, run configuration and recoverable checkpoints</td>
+</tr>
+<tr>
+<td>Days 5–7</td>
+<td>Evaluate the selected policy on the fixed challenge set</td>
+<td>Policy artifact, evaluation conditions and results</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<p>On day three, simulation and training overlap. That works only if the two jobs can share the available resources without delaying the core training run. A burst of exploratory work can use spare or separate capacity. If it competes for the same memory, devices or storage path, the team has to account for it in the protected schedule.</p>
+<p>A late start now has a specific consequence. If simulation loses a day and the reservation still ends on day seven, the team must either shorten another phase, obtain an extension or leave the intended comparison unfinished. A saved checkpoint can preserve training progress, but it cannot supply evaluation time that no longer exists. If the variants are independent and their timings remain uncertain, reserving enough capacity for every possible branch can buy mostly idle time.</p>
+<p>Continuity here concerns progress, coordination and the promised result. Pausing a simulator need not change the physics it computes: a simulator that advances its own time and restores its state may resume the same experiment. A wall-clock-coupled or live-input system has a different interruption problem. The reservation should follow which kind of simulation the team is running.</p>
+</div>
+      </details>
       
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>5</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=cluster%20allocation" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->cluster allocation</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=start%20windows" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->start windows</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=queue%20wait" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->queue wait</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=capacity%20guarantees" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->capacity guarantees</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=checkpoint%20export" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->checkpoint export</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    </aside>
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -1489,8 +1574,8 @@
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="A capacity promise needs a clock" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="A capacity promise needs a clock" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -1660,69 +1745,7 @@
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-      
-    
-    <aside class="reading-apparatus">
-      
-      
-      <details class="reading-notes" id="article-notes">
-        <summary>Notes</summary>
-        <div class="reading-notes__body"><h2 id="gazette-notes-a-seven-day-robotics-experiment">A seven-day robotics experiment</h2>
-<p>Consider an imagined robotics experiment with seven days available. The team wants to generate trajectories in simulation, train a policy and evaluate it under a fixed set of challenges. Exploratory variants can run beside that core sequence, but the evaluation depends on a particular trained artifact, and training depends on usable trajectories. The reservation protects a chain of work, not seven interchangeable daily GPU quotas.</p>
-<section class="reading-comparison" aria-label="A seven-day plan for simulation, training and evaluation"><div data-gazette-table>
-<table>
-<thead>
-<tr>
-<th>Planned interval</th>
-<th>Core work</th>
-<th>What must survive the transition</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Days 1–3</td>
-<td>Generate the selected simulation trajectories</td>
-<td>Scenario settings, simulator revision and saved trajectories</td>
-</tr>
-<tr>
-<td>Days 3–5</td>
-<td>Train the candidate policy, while the last selected trajectories arrive</td>
-<td>Dataset revision, run configuration and recoverable checkpoints</td>
-</tr>
-<tr>
-<td>Days 5–7</td>
-<td>Evaluate the selected policy on the fixed challenge set</td>
-<td>Policy artifact, evaluation conditions and results</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<p>On day three, simulation and training overlap. That works only if the two jobs can share the available resources without delaying the core training run. A burst of exploratory work can use spare or separate capacity. If it competes for the same memory, devices or storage path, the team has to account for it in the protected schedule.</p>
-<p>A late start now has a specific consequence. If simulation loses a day and the reservation still ends on day seven, the team must either shorten another phase, obtain an extension or leave the intended comparison unfinished. A saved checkpoint can preserve training progress, but it cannot supply evaluation time that no longer exists. If the variants are independent and their timings remain uncertain, reserving enough capacity for every possible branch can buy mostly idle time.</p>
-<p>Continuity here concerns progress, coordination and the promised result. Pausing a simulator need not change the physics it computes: a simulator that advances its own time and restores its state may resume the same experiment. A wall-clock-coupled or live-input system has a different interruption problem. The reservation should follow which kind of simulation the team is running.</p>
-</div>
-      </details>
-      
-    </aside>
-    
-    
-    
-    </article>
     
     
     
@@ -1731,10 +1754,10 @@
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -1953,6 +1976,8 @@
         
           
             
+          
+        
           
         
           

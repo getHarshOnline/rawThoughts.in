@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/#article","@type":"TechArticle","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-27"},"description":"Dividing a training job changes its memory, communication and scheduling costs rather than simply multiplying its speed.","headline":"Parallelism moves the bottleneck","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-parallelism","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/","@type":"CollectionPage","identifier":"collection:rawthoughts-cluster-efficiency","name":"Making the cluster useful","url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/"}],"keywords":["distributed training","data parallelism","tensor parallelism","pipeline parallelism","ZeRO","recovery"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/"},"name":"Useful compute","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/"},"name":"Making the cluster useful","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/"},"name":"Parallelism moves the bottleneck","position":3}],"numberOfItems":3}],"name":"Parallelism moves the bottleneck","relatedLink":["https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/a-busy-gpu-is-not-an-efficient-model/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/"],"url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/"},"name":"Parallelism moves the bottleneck","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Parallelism moves the bottleneck\nA model does not fit on one device. Adding another seems obvious, until we ask what the two devices should share: a copy of the model, its state, parts of a layer or successive stages of the computation.\nEach arrangement makes a different resource available. It also creates a different conversation between devices. More memory can make the experiment possible while the new exchanges make it slow; a faster division can make recovery harder. Parallelism is interesting because it changes the shape of the work, not merely the number of machines doing it.\nCopies, state and model size\nIn ordinary data-parallel training, workers process different portions of the data with copies of the model, then coordinate the updates. That can increase the amount of data processed per step. It does not, by itself, make a model fit when the state of each full copy exceeds a device\u0027s memory. The state matters. Parameters are not the whole training footprint: gradients, optimiser state and activations also consume memory. A model-size comparison that counts only parameter bytes can therefore predict a feasible run that cannot actually start.\nThe ZeRO paper addresses redundant model state through partitioning across workers. Partitioning reduces repeated storage and changes what workers need to exchange.\nTake an assumed mixed-precision training layout for one billion parameters: two bytes each for working parameters and gradients, four for a master parameter copy, and four each for two optimiser moments. That is 16 billion bytes, or about 14.9 GiB, before activations, buffers and temporary workspace. Ordinary data parallelism retains that state on each worker. Ideally partitioning just the master copy and optimiser moments across four workers reduces this part of each worker\u0027s accounting to 4 + 12/4 = 7 billion bytes. That figure covers the listed state. Activations, buffers and temporary workspace still add to the peak, and workers must exchange state when they need it.\nSplitting a layer makes communication more frequent\nTensor parallelism divides work within model layers. The resulting pieces need to exchange information as the layers execute. The relevant topology is therefore the one used repeatedly within a step, not merely the route used once to load the model.\nPipeline parallelism divides the model into stages. Data passes through those stages, and a schedule keeps different portions of the batch moving. Stage imbalance and the periods spent filling and draining the pipeline can leave devices waiting. A model that fits across stages can still use the devices poorly.\nEven a forward-only toy pipeline shows the scheduling cost. With four equal stages, eight microbatches and one time unit per stage, the last microbatch exits after 8 + 4 - 1 = 11 units. Useful work occupies 32 of the 44 available stage-time slots, about 73%. This is not a training schedule, which must also place backward work and manage stored activations. It isolates the fill-and-drain loss: equal stages and perfect communication do not remove it, and an imbalanced stage makes the toy assumption less favourable.\nThe occupancy is visible in the schedule. Each number identifies a microbatch; a dot is an idle stage-time slot.\nStage / time unit\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t\nStage 1\t1\t2\t3\t4\t5\t6\t7\t8\t·\t·\t·\t\nStage 2\t·\t1\t2\t3\t4\t5\t6\t7\t8\t·\t·\t\nStage 3\t·\t·\t1\t2\t3\t4\t5\t6\t7\t8\t·\t\nStage 4\t·\t·\t·\t1\t2\t3\t4\t5\t6\t7\t8\t\nThe twelve dots are not slow kernels. They come from the order in which work becomes available and leaves the pipeline. With m microbatches and the same four-stage assumptions, the occupied fraction is m/(m+3). Sixteen microbatches would give 16/19, about 84%, but sending more pieces through this forward-only sketch does not settle the activation storage, backward schedule or batch-size consequences of real training. It reveals which loss the schedule creates before those other costs enter.\nThe Megatron-LM large-scale training study examines combinations of data, tensor and pipeline parallelism rather than treating them as interchangeable. Its reported system shows that a deliberate combination can scale on the topology and workload its authors used.\nDivision of work\tWhat each worker holds or does\tCoordination introduced\t\nData parallel\tA model copy processing different examples\tCombine updates across replicas\t\nState sharding\tA partition of selected model state\tGather or exchange the state required for the next computation\t\nTensor parallel\tA portion of a layer\u0027s computation\tExchanges inside the layer\u0027s execution\t\nPipeline parallel\tSuccessive model stages\tActivation transfer and a schedule across stages\t\nThese descriptions expose why the choices can be combined. They divide different objects. A proposal to “split across eight GPUs” remains incomplete until it says which of these objects is split and where the resulting exchanges run.\nThe constraint determines the useful division\nSuppose a job fails because optimiser state exhausts memory. A state-sharding approach directly addresses that constraint. Suppose instead that activations dominate at the required sequence length. The same change may leave the main problem intact; recomputation, activation handling or another division of the work might need investigation. Now suppose a model that fits spends much of each step waiting for communication. Increasing the number of workers can make the situation worse. A memory solution can become a communication problem, just as a communication-saving choice can retain more memory.\nTest the suspected constraint by holding the model, data and acceptance conditions stable while changing the division. Memory, step time and the full run then reveal different consequences of that change. When an arrangement fits and its first step succeeds, it is worth investigating further, including the checkpoint and recovery costs that appear later.\nFrom fast steps to learning\nChanging batch sizes and schedules can change how training progresses. A comparison based only on step time can reward a configuration that needs more steps or reaches a different quality result. The relevant endpoint is the agreed experiment, not the fastest isolated loop. There are two legitimate measurements here. A controlled systems comparison can hold a workload fixed and measure execution. An end-to-end training comparison can ask how long each configuration takes to reach a quality condition. Each answers its own question, and neither should borrow the other\u0027s conclusion without the missing evidence.\nRecovery is part of the design\nThe way state is divided also affects how it is checkpointed and restored. A checkpoint is useful only if the intended recovery path can consume it. Restarting with another device count, topology or environment may need support that an ordinary same-shape restart does not prove. That matters when capacity ends with its window. A configuration that squeezes into memory and runs quickly can still be a poor procurement choice if it cannot preserve progress before that window ends.\nParallelism is best understood as a set of explicit trades between memory, communication, scheduling and recovery. Once those trades are visible, efficiency becomes something to investigate rather than a percentage to imitate.\n","url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/#article","@type":"TechArticle","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-27"},"description":"Dividing a training job changes its memory, communication and scheduling costs rather than simply multiplying its speed.","headline":"Parallelism moves the bottleneck","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-parallelism","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/","@type":"CollectionPage","identifier":"collection:rawthoughts-cluster-efficiency","name":"Making the cluster useful","url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/"}],"keywords":["distributed training","data parallelism","tensor parallelism","pipeline parallelism","ZeRO","recovery"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/"},"name":"Useful compute","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/"},"name":"Making the cluster useful","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/"},"name":"Parallelism moves the bottleneck","position":3}],"numberOfItems":3}],"name":"Parallelism moves the bottleneck","relatedLink":["https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/a-busy-gpu-is-not-an-efficient-model/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/"],"url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/"},"name":"Parallelism moves the bottleneck","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Parallelism moves the bottleneck\nA model does not fit on one device. Adding another seems obvious, until we ask what the two devices should share: a copy of the model, its state, parts of a layer or successive stages of the computation.\nEach arrangement makes a different resource available. It also creates a different conversation between devices. More memory can make the experiment possible while the new exchanges make it slow; a faster division can make recovery harder. Parallelism is interesting because it changes the shape of the work, not merely the number of machines doing it.\nCopies, state and model size\nIn ordinary data-parallel training, workers process different portions of the data with copies of the model, then coordinate the updates. That can increase the amount of data processed per step. It does not, by itself, make a model fit when the state of each full copy exceeds a device\u0027s memory. The state matters. Parameters are not the whole training footprint: gradients, optimiser state and activations also consume memory. A model-size comparison that counts only parameter bytes can therefore predict a feasible run that cannot actually start.\nThe ZeRO paper addresses redundant model state through partitioning across workers. Partitioning reduces repeated storage and changes what workers need to exchange.\nTake an assumed mixed-precision training layout for one billion parameters: two bytes each for working parameters and gradients, four for a master parameter copy, and four each for two optimiser moments. That is 16 billion bytes, or about 14.9 GiB, before activations, buffers and temporary workspace. Ordinary data parallelism retains that state on each worker. Ideally partitioning just the master copy and optimiser moments across four workers reduces this part of each worker\u0027s accounting to 4 + 12/4 = 7 billion bytes. That figure covers the listed state. Activations, buffers and temporary workspace still add to the peak, and workers must exchange state when they need it.\nSplitting a layer makes communication more frequent\nTensor parallelism divides work within model layers. The resulting pieces need to exchange information as the layers execute. The relevant topology is therefore the one used repeatedly within a step, not merely the route used once to load the model.\nPipeline parallelism divides the model into stages. Data passes through those stages, and a schedule keeps different portions of the batch moving. Stage imbalance and the periods spent filling and draining the pipeline can leave devices waiting. A model that fits across stages can still use the devices poorly.\nEven a forward-only toy pipeline shows the scheduling cost. With four equal stages, eight microbatches and one time unit per stage, the last microbatch exits after 8 + 4 - 1 = 11 units. Useful work occupies 32 of the 44 available stage-time slots, about 73%. This is not a training schedule, which must also place backward work and manage stored activations. It isolates the fill-and-drain loss: equal stages and perfect communication do not remove it, and an imbalanced stage makes the toy assumption less favourable.\nThe occupancy is visible in the schedule. Each number identifies a microbatch; a dot is an idle stage-time slot.\nStage / time unit\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t\nStage 1\t1\t2\t3\t4\t5\t6\t7\t8\t·\t·\t·\t\nStage 2\t·\t1\t2\t3\t4\t5\t6\t7\t8\t·\t·\t\nStage 3\t·\t·\t1\t2\t3\t4\t5\t6\t7\t8\t·\t\nStage 4\t·\t·\t·\t1\t2\t3\t4\t5\t6\t7\t8\t\nThe twelve dots are not slow kernels. They come from the order in which work becomes available and leaves the pipeline. With m microbatches and the same four-stage assumptions, the occupied fraction is m/(m+3). Sixteen microbatches would give 16/19, about 84%, but sending more pieces through this forward-only sketch does not settle the activation storage, backward schedule or batch-size consequences of real training. It reveals which loss the schedule creates before those other costs enter.\nThe Megatron-LM large-scale training study examines combinations of data, tensor and pipeline parallelism rather than treating them as interchangeable. Its reported system shows that a deliberate combination can scale on the topology and workload its authors used.\nDivision of work\tWhat each worker holds or does\tCoordination introduced\t\nData parallel\tA model copy processing different examples\tCombine updates across replicas\t\nState sharding\tA partition of selected model state\tGather or exchange the state required for the next computation\t\nTensor parallel\tA portion of a layer\u0027s computation\tExchanges inside the layer\u0027s execution\t\nPipeline parallel\tSuccessive model stages\tActivation transfer and a schedule across stages\t\nThese descriptions expose why the choices can be combined. They divide different objects. A proposal to “split across eight GPUs” remains incomplete until it says which of these objects is split and where the resulting exchanges run.\nThe constraint determines the useful division\nSuppose a job fails because optimiser state exhausts memory. A state-sharding approach directly addresses that constraint. Suppose instead that activations dominate at the required sequence length. The same change may leave the main problem intact; recomputation, activation handling or another division of the work might need investigation. Now suppose a model that fits spends much of each step waiting for communication. Increasing the number of workers can make the situation worse. A memory solution can become a communication problem, just as a communication-saving choice can retain more memory.\nTest the suspected constraint by holding the model, data and acceptance conditions stable while changing the division. Memory, step time and the full run then reveal different consequences of that change. When an arrangement fits and its first step succeeds, it is worth investigating further, including the checkpoint and recovery costs that appear later.\nFrom fast steps to learning\nChanging batch sizes and schedules can change how training progresses. A comparison based only on step time can reward a configuration that needs more steps or reaches a different quality result. The relevant endpoint is the agreed experiment, not the fastest isolated loop. There are two legitimate measurements here. A controlled systems comparison can hold a workload fixed and measure execution. An end-to-end training comparison can ask how long each configuration takes to reach a quality condition. Each answers its own question, and neither should borrow the other\u0027s conclusion without the missing evidence.\nRecovery is part of the design\nThe way state is divided also affects how it is checkpointed and restored. A checkpoint is useful only if the intended recovery path can consume it. Restarting with another device count, topology or environment may need support that an ordinary same-shape restart does not prove. That matters when capacity ends with its window. A configuration that squeezes into memory and runs quickly can still be a poor procurement choice if it cannot preserve progress before that window ends.\nParallelism is best understood as a set of explicit trades between memory, communication, scheduling and recovery. Once those trades are visible, efficiency becomes something to investigate rather than a percentage to imitate.\n","url":"https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -929,8 +950,245 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  <div class="reading-byline"><dt>By</dt> <dd>
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="cross-site"
+ data-relationship="crossing"
+
+ data-gazette-destination-site="site:getharsh"
+ data-gazette-destination-content="content:getharsh-about"
+
+
+ data-gazette-destination-theme="theme:chronicle"
+ 
+
+
+ rel="author"
+
+
+
+ aria-describedby=" crossing-description"
+>Harsh Joshi</a>
+</dd></div>
+  
+  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-27">27 October 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=distributed%20training" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>distributed training</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=data%20parallelism" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>data parallelism</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=tensor%20parallelism" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>tensor parallelism</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=pipeline%20parallelism" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>pipeline parallelism</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=ZeRO" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>ZeRO</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=recovery" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>recovery</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1367,243 +1625,22 @@
   </span>
 </div>
 
-      
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
-      
+    </div>
+    <div class="reading-tail">
+    
 
 
 
 
+    
 
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="cross-site"
- data-relationship="crossing"
-
- data-gazette-destination-site="site:getharsh"
- data-gazette-destination-content="content:getharsh-about"
-
-
- data-gazette-destination-theme="theme:chronicle"
- 
-
-
- rel="author"
-
-
-
- aria-describedby=" crossing-description"
->Harsh Joshi</a>
-</dd></div>
-  
-  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-27">27 October 2026</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
-</dl>
-
-
-
-      
-
-
-      
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=distributed%20training" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->distributed training</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=data%20parallelism" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->data parallelism</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=tensor%20parallelism" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->tensor parallelism</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=pipeline%20parallelism" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->pipeline parallelism</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=ZeRO" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->ZeRO</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=recovery" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->recovery</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -1628,8 +1665,8 @@
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="Parallelism moves the bottleneck" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="Parallelism moves the bottleneck" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -1799,21 +1836,7 @@
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-    </article>
     
     
     
@@ -1822,10 +1845,10 @@
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -2041,6 +2064,8 @@
         
           
             
+          
+        
           
         
           

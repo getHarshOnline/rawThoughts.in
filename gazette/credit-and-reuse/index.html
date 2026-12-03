@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/gazette/credit-and-reuse/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/gazette/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette is open source and builds connected publications from the writing and sources you choose.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/gazette","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/gazette","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/gazette/#entity"}},"identifier":"project:gazette","name":"Gazette","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"},{"@id":"https://rawthoughts.in/gazette/first-publication/#article","identifier":"content:gazette-docs","name":"Your first publication","url":"https://rawthoughts.in/gazette/first-publication/"},{"@id":"https://rawthoughts.in/gazette/mentions/","@type":"CollectionPage","identifier":"content:gazette-mentions","name":"Gazette mentions","url":"https://rawthoughts.in/gazette/mentions/"},{"@id":"https://docs.rawthoughts.in/gazette/overview","@type":"WebPage","name":"Gazette developer guide","url":"https://docs.rawthoughts.in/gazette/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Credit the people behind an article, supply a citation and record its content licence.","headline":"Authorship, citation and reuse","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:gazette-credit-and-reuse","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"}],"keywords":["Gazette","author attribution","copyright holders","article citations","BibTeX downloads","content licences"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/gazette/credit-and-reuse/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/"},"name":"Gazette","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/credit-and-reuse/"},"name":"Authorship, citation and reuse","position":2}],"numberOfItems":2}],"name":"Authorship, citation and reuse","url":"https://rawthoughts.in/gazette/credit-and-reuse/"},"name":"Authorship, citation and reuse","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Authorship, citation and reuse\nAdd a byline, citation and content licence to the first Field Notes article, content/keep-the-context/index.md. Use its current title and address if you changed them in an earlier guide.\nThese fields answer different questions:\nYou want to\tUse\t\nCredit the writer\tAn author attribution\t\nIdentify the copyright holder\tA rights-holder attribution\t\nGive readers a citation for this article\tcitation\t\nCite another work in your argument\tA link or footnote in the article\t\nState the article\u0027s reuse terms\tlicense with the content licence\u0027s URL\t\nCredit the writer\nThe starter already credits owner:field-notes as the article\u0027s author. In gazette.toml, find that principal and add your display name:\n[[principals]]\nid = \u0027owner:field-notes\u0027\nkind = \u0027person\u0027\nname = \u0027Your name\u0027\n\nReplace Your name with the byline name. Edit the existing owner:field-notes entry and keep its key. The key points to the same person even if you change the name later.\nIn the article\u0027s existing [content] table, keep its attribution:\nattributions = [{ principal = \u0027owner:field-notes\u0027, role = \u0027author\u0027 }]\n\nFor several writers, declare each in the workspace and list their attributions in byline order. To credit a different copyright holder, declare them and give them the rights-holder role. If the writer also holds copyright, use their key for both roles. Enter the article\u0027s own credits. Gazette cannot fill in a missing author from the publisher or collection.\nRestart the preview. Your name should appear under the heading. A named rights holder appears below the article. These credits also reach structured data.\nSupply a citation for the article\nWrite the citation readers should use. At the end of the article\u0027s frontmatter, before the closing +++, add:\n[content.citation]\ntext = \u0027Keep the observation with its context. Field Notes. https://field-notes.example/keep-the-context/\u0027\n\nFor your own publication, use the article\u0027s current title, public address and any real author or date details. Gazette displays the citation as you wrote it. If the title or address changes, update the citation too. Save and refresh after the rebuild, then open Cite this article to see it.\nTo offer a BibTeX download, save this as content/keep-the-context/reference.bib, adjusting the title and public address to the article you are publishing:\n@misc{field_notes_context,\n  title = {Keep the observation with its context},\n  url = {https://field-notes.example/keep-the-context/}\n}\n\nAdd bibtex = \u0027reference.bib\u0027 inside [content.citation]. After the rebuild, use Cite this article → Download BibTeX to check the file. This download works without static_assets. For a named format or a PDF, see citation downloads. To cite work you used, put the reference in the body or in a footnote.\nRecord the content licence\nOnce the owner has chosen the article\u0027s reuse terms, record the licence\u0027s actual URL in the article\u0027s [content] table, above any [content.citation] table:\nlicense = \u0027https://your-site.example/licenses/writing/\u0027\n\nImportant\nUse the URL of the terms that apply to the article. Leave license out if none were declared. The article has its own licence, independent of the collection, theme or Gazette\u0027s software.\nSave and refresh. Content licence appears beneath the citation and Notes. Follow it to check the terms. Gazette also adds that URL to structured data. Confirm that you can publish any work you reuse, and put its required credit beside it. For example, use Image: [creator\u0027s name], [work title], used under [licence](the-actual-licence-url). The article\u0027s licence leaves the image\u0027s own terms in place.\nSee the licence field rules or Review and export a publication.\n","url":"https://rawthoughts.in/gazette/credit-and-reuse/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/gazette/credit-and-reuse/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/gazette/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Maintain one article and let readers reach it on its own, in a collection or in a product guide. Gazette is open source and builds connected publications from the writing and sources you choose.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/gazette","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"},"citation":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/gazette","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/gazette/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/gazette/#entity"}},"identifier":"project:gazette","name":"Gazette","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"},{"@id":"https://rawthoughts.in/gazette/first-publication/#article","identifier":"content:gazette-docs","name":"Your first publication","url":"https://rawthoughts.in/gazette/first-publication/"},{"@id":"https://rawthoughts.in/gazette/mentions/","@type":"CollectionPage","identifier":"content:gazette-mentions","name":"Gazette mentions","url":"https://rawthoughts.in/gazette/mentions/"},{"@id":"https://docs.rawthoughts.in/gazette/overview","@type":"WebPage","name":"Gazette developer guide","url":"https://docs.rawthoughts.in/gazette/overview"}]}],"copyrightHolder":[{"@id":"https://rawthoughts.in/#organization"}],"creativeWorkStatus":"published","description":"Credit the people behind an article, supply a citation and record its content licence.","headline":"Authorship, citation and reuse","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:gazette-credit-and-reuse","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/gazette/","@type":"CollectionPage","identifier":"content:gazette-introduction","name":"Gazette","url":"https://rawthoughts.in/gazette/"}],"keywords":["Gazette","author attribution","copyright holders","article citations","BibTeX downloads","content licences"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/gazette/credit-and-reuse/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/"},"name":"Gazette","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/gazette/credit-and-reuse/"},"name":"Authorship, citation and reuse","position":2}],"numberOfItems":2}],"name":"Authorship, citation and reuse","url":"https://rawthoughts.in/gazette/credit-and-reuse/"},"name":"Authorship, citation and reuse","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Authorship, citation and reuse\nAdd a byline, citation and content licence to the first Field Notes article, content/keep-the-context/index.md. Use its current title and address if you changed them in an earlier guide.\nThese fields answer different questions:\nYou want to\tUse\t\nCredit the writer\tAn author attribution\t\nIdentify the copyright holder\tA rights-holder attribution\t\nGive readers a citation for this article\tcitation\t\nCite another work in your argument\tA link or footnote in the article\t\nState the article\u0027s reuse terms\tlicense with the content licence\u0027s URL\t\nCredit the writer\nThe starter already credits owner:field-notes as the article\u0027s author. In gazette.toml, find that principal and add your display name:\n[[principals]]\nid = \u0027owner:field-notes\u0027\nkind = \u0027person\u0027\nname = \u0027Your name\u0027\n\nReplace Your name with the byline name. Edit the existing owner:field-notes entry and keep its key. The key points to the same person even if you change the name later.\nIn the article\u0027s existing [content] table, keep its attribution:\nattributions = [{ principal = \u0027owner:field-notes\u0027, role = \u0027author\u0027 }]\n\nFor several writers, declare each in the workspace and list their attributions in byline order. To credit a different copyright holder, declare them and give them the rights-holder role. If the writer also holds copyright, use their key for both roles. Enter the article\u0027s own credits. Gazette cannot fill in a missing author from the publisher or collection.\nRestart the preview. Your name should appear under the heading. A named rights holder appears below the article. These credits also reach structured data.\nSupply a citation for the article\nWrite the citation readers should use. At the end of the article\u0027s frontmatter, before the closing +++, add:\n[content.citation]\ntext = \u0027Keep the observation with its context. Field Notes. https://field-notes.example/keep-the-context/\u0027\n\nFor your own publication, use the article\u0027s current title, public address and any real author or date details. Gazette displays the citation as you wrote it. If the title or address changes, update the citation too. Save and refresh after the rebuild, then open Cite this article to see it.\nTo offer a BibTeX download, save this as content/keep-the-context/reference.bib, adjusting the title and public address to the article you are publishing:\n@misc{field_notes_context,\n  title = {Keep the observation with its context},\n  url = {https://field-notes.example/keep-the-context/}\n}\n\nAdd bibtex = \u0027reference.bib\u0027 inside [content.citation]. After the rebuild, use Cite this article → Download BibTeX to check the file. This download works without static_assets. For a named format or a PDF, see citation downloads. To cite work you used, put the reference in the body or in a footnote.\nRecord the content licence\nOnce the owner has chosen the article\u0027s reuse terms, record the licence\u0027s actual URL in the article\u0027s [content] table, above any [content.citation] table:\nlicense = \u0027https://your-site.example/licenses/writing/\u0027\n\nImportant\nUse the URL of the terms that apply to the article. Leave license out if none were declared. The article has its own licence, independent of the collection, theme or Gazette\u0027s software.\nSave and refresh. Content licence appears beneath the citation and Notes. Follow it to check the terms. Gazette also adds that URL to structured data. Confirm that you can publish any work you reuse, and put its required credit beside it. For example, use Image: [creator\u0027s name], [work title], used under [licence](the-actual-licence-url). The article\u0027s licence leaves the image\u0027s own terms in place.\nSee the licence field rules or Review and export a publication.\n","url":"https://rawthoughts.in/gazette/credit-and-reuse/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -896,8 +917,243 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  
+  <div class="reading-subject"><dt>About</dt> <dd><ul><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;gazette&#x2F;" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:gazette-introduction"
+ data-gazette-destination-relationships="collection"
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Gazette</a></li></ul></dd></div>
+  
+  
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=Gazette" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Gazette</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=author%20attribution" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>author attribution</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=copyright%20holders" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>copyright holders</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=article%20citations" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>article citations</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=BibTeX%20downloads" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>BibTeX downloads</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=content%20licences" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>content licences</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1845,241 +2101,22 @@
   </span>
 </div>
 
-      
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
-      
+    </div>
+    <div class="reading-tail">
+    
 
 
 
 
+    
 
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  
-  <div class="reading-subject"><dt>About</dt> <dd><ul><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;gazette&#x2F;" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:gazette-introduction"
- data-gazette-destination-relationships="collection"
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->Gazette</a></li></ul></dd></div>
-  
-  
-</dl>
-
-
-
-      
-
-
-      
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>6</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=Gazette" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->Gazette</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=author%20attribution" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->author attribution</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=copyright%20holders" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->copyright holders</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=article%20citations" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->article citations</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=BibTeX%20downloads" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->BibTeX downloads</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=content%20licences" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->content licences</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -2104,8 +2141,8 @@
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="Authorship, citation and reuse" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="Authorship, citation and reuse" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -2275,21 +2312,7 @@
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-    </article>
     
     
     
@@ -2298,10 +2321,10 @@
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -2517,6 +2540,8 @@
         
           
             
+          
+        
           
         
           

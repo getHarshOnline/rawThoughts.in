@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/blog/distributed-rollouts-and-the-learning-loop/#article","@type":"TechArticle","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-27"},"description":"Remote generation changes the learning loop: policy lag, execution checks and admission costs determine which work becomes useful training data.","headline":"Distribute the rollouts, keep the learning loop coherent","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-distributed-rollouts","inLanguage":"en","keywords":["distributed reinforcement learning","rollout staleness","policy versions","trajectory validity"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/blog/distributed-rollouts-and-the-learning-loop/","@type":"WebPage","name":"Distribute the rollouts, keep the learning loop coherent","relatedLink":["https://rawthoughts.in/blog/checking-generated-code/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/"],"url":"https://rawthoughts.in/blog/distributed-rollouts-and-the-learning-loop/"},"name":"Distribute the rollouts, keep the learning loop coherent","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Distribute the rollouts, keep the learning loop coherent\nImagine a training system with a learner in one cluster and generation workers in several locations. The learner improves a model. The workers use copies of that model to attempt tasks and return the resulting sequences. A remote worker can be busy, produce a genuine result and still contribute nothing to the next update: by the time its work arrives, the learner may no longer admit data from that version.\nThat is a different problem from finding a faster link between GPUs. Geography changes when information becomes available, while learning changes which information remains useful. The opportunity is to separate work that can proceed independently from work that needs tight coordination. The cost is keeping those pieces part of the same experiment.\nIndependent generation around a connected learner\nA rollout records a policy attempting a task: generated tokens, or actions and observations in an environment, together with the information needed to evaluate and learn from that attempt. It is data produced for learning: a record of what the policy did, right or wrong, without an account of how the model thinks.\nDistributing rollout generation need not mean distributing every gradient update across the same wide-area network. The learner can retain its tightly connected training cluster while remote workers generate sequences independently. The expensive coordination boundary then moves: model versions travel out; training data comes back. This sits alongside the questions about parallelism inside a cluster.\nThere is a concrete public example. The May 2025 INTELLECT-2 report separates trusted central policy updates from geographically distributed inference workers, with weight broadcasts and checks on returned data. Orchestration and discovery stayed central. INTELLECT-2 technical report, sections 2 and 3.\nThis arrangement makes geography less restrictive for one part of the experiment. Generating independent attempts can move towards available compute while the learner retains the tightly coordinated update. Its usefulness depends on which exchanges must block progress and which can overlap with other work.\nTwo versions can both be genuine\nConsider an illustrative sequence. A worker receives policy version 10 and begins a long task. While it works, the learner advances to version 12. The worker returns a sequence genuinely generated by version 10. An execution check confirms that fact. The result is authentic, but authenticity has not answered whether it belongs in a version-12 update.\nEvent\tWorker\tLearner\tQuestion carried forward\t\nDispatch\tStarts with version 10\tPublishes version 10\tWhich task, environment and reward definition apply?\t\nOverlapping work\tContinues its attempt\tAdvances through versions 11 and 12\tHow much policy mismatch does this recipe tolerate?\t\nReturn\tSupplies the version-10 trajectory\tReceives it under version 12\tIs execution genuine, and is this trajectory admissible?\t\nUpdate decision\tWaits for its recorded disposition\tUses or rejects the returned data\tDid checking and lag consume the economic advantage?\t\nWith that record, a rejection can be explained. “Late” otherwise compresses a coordination problem, a learning constraint and possibly a payment dispute into one word.\nPolicy lag is more than a stale file. Different policies assign different probabilities to actions. Using data produced by one policy to update another changes the learning problem. IMPALA made this distinction explicit in 2018: actors send experience to learners, and the learner can advance while an actor is still collecting it. The paper\u0027s V-trace correction addresses that actor-critic mismatch. Another learning recipe still needs its own justified treatment of policy lag. IMPALA paper, sections 3 and 4.\nThe returned record needs to identify the policy, task, environment and reward definition that produced it, along with behaviour probabilities where the learning algorithm requires them. Those facts give the learner something a timestamp cannot: the relationship between the attempt it received and the update it is about to make.\nAn admission rule can then say what lag is supported and what happens outside it. That rule needs evidence from the selected learning recipe. A tolerated lag, counted in versions and shown for one model, task distribution and update rate, holds for that setting. Two updates can represent a small or a large change; one long rollout can span very different amounts of learning in different runs.\nThe INTELLECT-2 report describes delayed rollout generation and the rejection or disposal of outdated-checkpoint data. That is a managed trade-off: the system tolerates some delay and discards data that arrives beyond it. INTELLECT-2 technical report, sections 2.2 and 3.2.\nThree questions about one returned answer\nSuppose the task is to multiply 14 by 17. The worker returns 243, while the expected answer is 238. The first check concerns execution: did the worker run the prescribed model configuration on the prescribed input? A genuine computation can produce that wrong answer.\nSecond, does the answer meet the task\u0027s criterion? Here an arithmetic checker can reject it. In a coding task, tests check their specified cases. In an open-ended task, the reward may be a much less direct proxy. Reward design has its own adequacy problem, just as the judge of generated code needs the right contract.\nThird, is the returned record suitable for this update? A correct answer generated by a disallowed version may fail admission. Conversely, an incorrect answer may be useful learning data. Reinforcement learning can learn from unsuccessful attempts; filtering every failure away is not synonymous with improving the training set.\nThe learning loop needs all three distinctions. It can admit a genuine failure because that failure contains useful information, reject a correct answer because it arrived under an unsupported policy, or reject fabricated work before task evaluation begins.\nTOPLOC addresses the execution question through compact representations of intermediate activations, checking consistency with the authorised model configuration. Its paper evaluates detection of changes to models, prompts and precision. That is narrower than proving an answer true, and its reported coverage holds for the changes the paper tested. TOPLOC, ICML 2025.\nA worker can optimize the wrong thing\nOnce contributors receive compensation, the returned data is also an economic object. A payment rule changes what it is rational to submit.\nConsider three possible payment rules. Paying only for correct answers can favour easy tasks if workers choose the tasks themselves. Paying only for long sequences can encourage useless length. Paying for every delivered file can encourage duplicates. Test the payment rule alongside task assignment, execution checking and admission.\nA penalty is only as useful as the evidence that triggers it. The operator must distinguish cheating from a corrupted transfer, an unsupported configuration or work that became stale while in flight. Otherwise, a mechanism intended to improve trust can punish honest work for a coordination failure. Sampling checks also require a threat model: what is sampled, when contributors can learn the selection, and which attacks that selection can expose.\nTask selection also determines where generation can run. A worker that sees a prompt has received its contents, regardless of whether its output is later checked. Public mathematical problems can have a wider permitted execution boundary than a private customer workflow or proprietary weights. Correct execution is useful evidence about the work, but supplies no confidentiality for material already disclosed to the worker.\nThe economics of admitted trajectories\nAsynchrony can let a worker generate while a learner trains or a new checkpoint travels. That overlap can shorten the wait. The system still pays to transfer and check each result, and data can still arrive too late.\nSuppose remote workers complete long independent tasks, model updates are comparatively infrequent, and the admitted lag is well tested. There may be substantial time to overlap communication with useful generation. Now change the conditions: tasks are short, checkpoints change frequently, and the learner needs tightly current data. Workers may spend much of their time downloading versions or returning sequences that cannot enter the update. The same network can be attractive for the first workload and poor for the second.\nThe comparison spans the complete loop: generation, weight distribution, result transport, checking, retry and duplicate handling, plus any learner idle time. A low worker-hour price can be consumed by frequent checkpoint downloads or by cheap sequences that reach the learner too late. Conversely, a long independent task may give the system enough time to overlap those exchanges and put otherwise unsuitable compute to useful work.\nThe first useful intermediate measure is the cost of obtaining data that the learning recipe actually admits and uses. \"Useful\" must include legitimate negative examples where appropriate, not just positively rewarded answers. The eventual measure is the cost and time of reaching the same independently evaluated learning target. More admitted trajectories are not automatically more learning, particularly if their diversity or reward information differs.\nThat puts the network in the workload\u0027s economics without requiring every communication path to be local. The opportunity lies in a deliberate asymmetry: varied resources produce independent experience, while a coherent learner decides how that experience enters the experiment. The return is measured in progress towards the learning target, after the cost of keeping both sides connected.\n","url":"https://rawthoughts.in/blog/distributed-rollouts-and-the-learning-loop/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/blog/distributed-rollouts-and-the-learning-loop/#article","@type":"TechArticle","author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-27"},"description":"Remote generation changes the learning loop: policy lag, execution checks and admission costs determine which work becomes useful training data.","headline":"Distribute the rollouts, keep the learning loop coherent","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:rawthoughts-distributed-rollouts","inLanguage":"en","keywords":["distributed reinforcement learning","rollout staleness","policy versions","trajectory validity"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/blog/distributed-rollouts-and-the-learning-loop/","@type":"WebPage","name":"Distribute the rollouts, keep the learning loop coherent","relatedLink":["https://rawthoughts.in/blog/checking-generated-code/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/the-network-is-part-of-the-model/","https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/"],"url":"https://rawthoughts.in/blog/distributed-rollouts-and-the-learning-loop/"},"name":"Distribute the rollouts, keep the learning loop coherent","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"Distribute the rollouts, keep the learning loop coherent\nImagine a training system with a learner in one cluster and generation workers in several locations. The learner improves a model. The workers use copies of that model to attempt tasks and return the resulting sequences. A remote worker can be busy, produce a genuine result and still contribute nothing to the next update: by the time its work arrives, the learner may no longer admit data from that version.\nThat is a different problem from finding a faster link between GPUs. Geography changes when information becomes available, while learning changes which information remains useful. The opportunity is to separate work that can proceed independently from work that needs tight coordination. The cost is keeping those pieces part of the same experiment.\nIndependent generation around a connected learner\nA rollout records a policy attempting a task: generated tokens, or actions and observations in an environment, together with the information needed to evaluate and learn from that attempt. It is data produced for learning: a record of what the policy did, right or wrong, without an account of how the model thinks.\nDistributing rollout generation need not mean distributing every gradient update across the same wide-area network. The learner can retain its tightly connected training cluster while remote workers generate sequences independently. The expensive coordination boundary then moves: model versions travel out; training data comes back. This sits alongside the questions about parallelism inside a cluster.\nThere is a concrete public example. The May 2025 INTELLECT-2 report separates trusted central policy updates from geographically distributed inference workers, with weight broadcasts and checks on returned data. Orchestration and discovery stayed central. INTELLECT-2 technical report, sections 2 and 3.\nThis arrangement makes geography less restrictive for one part of the experiment. Generating independent attempts can move towards available compute while the learner retains the tightly coordinated update. Its usefulness depends on which exchanges must block progress and which can overlap with other work.\nTwo versions can both be genuine\nConsider an illustrative sequence. A worker receives policy version 10 and begins a long task. While it works, the learner advances to version 12. The worker returns a sequence genuinely generated by version 10. An execution check confirms that fact. The result is authentic, but authenticity has not answered whether it belongs in a version-12 update.\nEvent\tWorker\tLearner\tQuestion carried forward\t\nDispatch\tStarts with version 10\tPublishes version 10\tWhich task, environment and reward definition apply?\t\nOverlapping work\tContinues its attempt\tAdvances through versions 11 and 12\tHow much policy mismatch does this recipe tolerate?\t\nReturn\tSupplies the version-10 trajectory\tReceives it under version 12\tIs execution genuine, and is this trajectory admissible?\t\nUpdate decision\tWaits for its recorded disposition\tUses or rejects the returned data\tDid checking and lag consume the economic advantage?\t\nWith that record, a rejection can be explained. “Late” otherwise compresses a coordination problem, a learning constraint and possibly a payment dispute into one word.\nPolicy lag is more than a stale file. Different policies assign different probabilities to actions. Using data produced by one policy to update another changes the learning problem. IMPALA made this distinction explicit in 2018: actors send experience to learners, and the learner can advance while an actor is still collecting it. The paper\u0027s V-trace correction addresses that actor-critic mismatch. Another learning recipe still needs its own justified treatment of policy lag. IMPALA paper, sections 3 and 4.\nThe returned record needs to identify the policy, task, environment and reward definition that produced it, along with behaviour probabilities where the learning algorithm requires them. Those facts give the learner something a timestamp cannot: the relationship between the attempt it received and the update it is about to make.\nAn admission rule can then say what lag is supported and what happens outside it. That rule needs evidence from the selected learning recipe. A tolerated lag, counted in versions and shown for one model, task distribution and update rate, holds for that setting. Two updates can represent a small or a large change; one long rollout can span very different amounts of learning in different runs.\nThe INTELLECT-2 report describes delayed rollout generation and the rejection or disposal of outdated-checkpoint data. That is a managed trade-off: the system tolerates some delay and discards data that arrives beyond it. INTELLECT-2 technical report, sections 2.2 and 3.2.\nThree questions about one returned answer\nSuppose the task is to multiply 14 by 17. The worker returns 243, while the expected answer is 238. The first check concerns execution: did the worker run the prescribed model configuration on the prescribed input? A genuine computation can produce that wrong answer.\nSecond, does the answer meet the task\u0027s criterion? Here an arithmetic checker can reject it. In a coding task, tests check their specified cases. In an open-ended task, the reward may be a much less direct proxy. Reward design has its own adequacy problem, just as the judge of generated code needs the right contract.\nThird, is the returned record suitable for this update? A correct answer generated by a disallowed version may fail admission. Conversely, an incorrect answer may be useful learning data. Reinforcement learning can learn from unsuccessful attempts; filtering every failure away is not synonymous with improving the training set.\nThe learning loop needs all three distinctions. It can admit a genuine failure because that failure contains useful information, reject a correct answer because it arrived under an unsupported policy, or reject fabricated work before task evaluation begins.\nTOPLOC addresses the execution question through compact representations of intermediate activations, checking consistency with the authorised model configuration. Its paper evaluates detection of changes to models, prompts and precision. That is narrower than proving an answer true, and its reported coverage holds for the changes the paper tested. TOPLOC, ICML 2025.\nA worker can optimize the wrong thing\nOnce contributors receive compensation, the returned data is also an economic object. A payment rule changes what it is rational to submit.\nConsider three possible payment rules. Paying only for correct answers can favour easy tasks if workers choose the tasks themselves. Paying only for long sequences can encourage useless length. Paying for every delivered file can encourage duplicates. Test the payment rule alongside task assignment, execution checking and admission.\nA penalty is only as useful as the evidence that triggers it. The operator must distinguish cheating from a corrupted transfer, an unsupported configuration or work that became stale while in flight. Otherwise, a mechanism intended to improve trust can punish honest work for a coordination failure. Sampling checks also require a threat model: what is sampled, when contributors can learn the selection, and which attacks that selection can expose.\nTask selection also determines where generation can run. A worker that sees a prompt has received its contents, regardless of whether its output is later checked. Public mathematical problems can have a wider permitted execution boundary than a private customer workflow or proprietary weights. Correct execution is useful evidence about the work, but supplies no confidentiality for material already disclosed to the worker.\nThe economics of admitted trajectories\nAsynchrony can let a worker generate while a learner trains or a new checkpoint travels. That overlap can shorten the wait. The system still pays to transfer and check each result, and data can still arrive too late.\nSuppose remote workers complete long independent tasks, model updates are comparatively infrequent, and the admitted lag is well tested. There may be substantial time to overlap communication with useful generation. Now change the conditions: tasks are short, checkpoints change frequently, and the learner needs tightly current data. Workers may spend much of their time downloading versions or returning sequences that cannot enter the update. The same network can be attractive for the first workload and poor for the second.\nThe comparison spans the complete loop: generation, weight distribution, result transport, checking, retry and duplicate handling, plus any learner idle time. A low worker-hour price can be consumed by frequent checkpoint downloads or by cheap sequences that reach the learner too late. Conversely, a long independent task may give the system enough time to overlap those exchanges and put otherwise unsuitable compute to useful work.\nThe first useful intermediate measure is the cost of obtaining data that the learning recipe actually admits and uses. \"Useful\" must include legitimate negative examples where appropriate, not just positively rewarded answers. The eventual measure is the cost and time of reaching the same independently evaluated learning target. More admitted trajectories are not automatically more learning, particularly if their diversity or reward information differs.\nThat puts the network in the workload\u0027s economics without requiring every communication path to be local. The opportunity lies in a deliberate asymmetry: varied resources produce independent experience, while a coherent learner decides how that experience enters the experiment. The return is measured in progress towards the learning target, after the cost of keeping both sides connected.\n","url":"https://rawthoughts.in/blog/distributed-rollouts-and-the-learning-loop/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -864,8 +885,189 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  <div class="reading-byline"><dt>By</dt> <dd>
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="cross-site"
+ data-relationship="crossing"
+
+ data-gazette-destination-site="site:getharsh"
+ data-gazette-destination-content="content:getharsh-about"
+
+
+ data-gazette-destination-theme="theme:chronicle"
+ 
+
+
+ rel="author"
+
+
+
+ aria-describedby=" crossing-description"
+>Harsh Joshi</a>
+</dd></div>
+  
+  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-27">27 October 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>4</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=distributed%20reinforcement%20learning" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>distributed reinforcement learning</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=rollout%20staleness" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>rollout staleness</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=policy%20versions" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>policy versions</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=trajectory%20validity" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>trajectory validity</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1131,187 +1333,22 @@
   </span>
 </div>
 
-      
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
-      
+    </div>
+    <div class="reading-tail">
+    
 
 
 
 
+    
 
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="cross-site"
- data-relationship="crossing"
-
- data-gazette-destination-site="site:getharsh"
- data-gazette-destination-content="content:getharsh-about"
-
-
- data-gazette-destination-theme="theme:chronicle"
- 
-
-
- rel="author"
-
-
-
- aria-describedby=" crossing-description"
->Harsh Joshi</a>
-</dd></div>
-  
-  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-27">27 October 2026</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
-</dl>
-
-
-
-      
-
-
-      
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>4</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=distributed%20reinforcement%20learning" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->distributed reinforcement learning</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=rollout%20staleness" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->rollout staleness</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=policy%20versions" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->policy versions</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=trajectory%20validity" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->trajectory validity</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -1334,8 +1371,8 @@
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="Distribute the rollouts, keep the learning loop coherent" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="Distribute the rollouts, keep the learning loop coherent" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -1473,21 +1510,7 @@
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-    </article>
     
     
     
@@ -1496,10 +1519,10 @@
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -1715,6 +1738,8 @@
         
           
             
+          
+        
           
         
           

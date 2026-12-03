@@ -68,7 +68,7 @@
 
   
     
-  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon-placeholder.svg">
+  <link rel="icon" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;assets&#x2F;site-icon.png">
     
   
   
@@ -450,7 +450,7 @@
   
 
   
-  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/scope/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"The smallest fresh account of a task, with its sources, decisions, people and open questions intact.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/scope","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person"},"citation":{"@id":"https://github.com/getHarshOnline/scope/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/scope","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/scope/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/scope/#entity"}},"identifier":"project:scope","name":"Scope","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/scope/","@type":"CollectionPage","identifier":"content:scope-introduction","name":"Scope","url":"https://rawthoughts.in/scope/"},{"@id":"https://rawthoughts.in/scope/context-for-a-task/#article","identifier":"content:scope-docs","name":"Context for a task","url":"https://rawthoughts.in/scope/context-for-a-task/"},{"@id":"https://rawthoughts.in/scope/mentions/","@type":"CollectionPage","identifier":"content:scope-mentions","name":"Scope mentions","url":"https://rawthoughts.in/scope/mentions/"},{"@id":"https://docs.rawthoughts.in/scope/overview","@type":"WebPage","name":"Scope","url":"https://docs.rawthoughts.in/scope/overview"}]}],"author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-13"},"description":"One agent changes a service decision while another drafts from the old one. Scope asks how to catch that dependency without stopping unrelated work.","headline":"When an agent\u0027s context changes underneath it","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:scope-context-change","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/","@type":"CollectionPage","identifier":"journey:scope-context-work","name":"Context that helps the work","url":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/"}],"keywords":["semantic dependencies","parallel agents","semantic transactions","stale premises","consistency classes"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/"},"name":"Systems","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/"},"name":"Context that helps the work","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/"},"name":"When an agent\u0027s context changes underneath it","position":3}],"numberOfItems":3}],"name":"When an agent\u0027s context changes underneath it","relatedLink":["https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/","https://rawthoughts.in/scope/","https://rawthoughts.in/scope/keep-context-current/","https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-helps/","https://rawthoughts.in/collections/systems/context-that-helps-the-work/finding-the-right-context-for-the-work/"],"url":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/"},"name":"When an agent\u0027s context changes underneath it","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"When an agent\u0027s context changes underneath it\nAn agent is drafting a product page from a decision to offer a service. Another agent records a new decision: the service is no longer being offered. The draft still reads well. Nobody has edited the same file, so there is no file conflict to catch. Yet publishing it would offer something that is no longer available.\nAgents decide far more often than people, so by the time one writes, what it read has usually changed. Distributed systems have long handled the gap between a read and the action taken on it as an occasional fault; with agents it becomes the ordinary case. Scope’s semantic-transaction research asks whether recording what the draft depends on would catch this kind of change better than a simpler system that checks source versions. The task is to notice the changed service decision while letting unrelated work continue.\nThe text being edited may be untouched\nCall the drafting agent A and the agent recording the new decision B. To catch the problem, A\u0027s record of what it read must include the service decision and its revision. Recording only the draft file would miss the change. Recording merely the project name would not tell us which claim needs another look.\nThe same problem arises when an owner changes, a permission is revoked or a required contract is revised. Each can change what the draft may say or what someone may do with it. Keeping the particular dependency gives the check something to inspect; locking the whole project would also stop work that never relied on that decision.\nStale reasoning can continue as speculation\nA may have written a useful explanation of how the service works. Pausing the offer does not necessarily make that explanation wrong. It does make the invitation to buy wrong. A can keep developing the draft as speculative work, but the old decision can no longer authorise its publication. Checking the new decision might require changing one sentence, recasting the page as a historical account or abandoning it. We have to read what changed to know which.\nRecord what the draft depends on\nThe proposed protocol works on a scope, which here means a declared set of items and who has authority over them. It has five operations: open a transaction for the relevant scope, query its context, propose a change, respond to that proposal and watch the dependencies. The record of what was read includes the source revisions, which items belonged to the scope and who had authority over the decision. Those last two can change even when the wording stays the same.\nA records that its draft used availability decision r1 within the scope where that decision applies. B proposes r2 through the scope\u0027s designated writer; the design permits only that writer to make the accepted change. Once r2 is accepted, A\u0027s watch reports that its dependency has changed. Before publication, the proposal must be checked against r2. Cancellation, abort and expiry also have explicit outcomes. Silence cannot stand in for a successful response.\nFour consistency choices describe different uses of this record:\nConsistency class\tWhat the reader asks for\t\nSnapshot\tA coherent account at the selected revision\t\nCausal\tThe declared dependency order, so a derived result does not come before the premise it used\t\nStrong\tA fresh check of the visible source revisions, scope and authority before the next consequential step\t\nSpeculative\tContinued reasoning whose changed premise has not yet been reconciled\t\nNote\nThese names describe consistency guarantees. Here “causal” means respecting the declared dependency order, not identifying scientific causes. A “strong” check can confirm that the visible context is current; it cannot prove the claims in that context true.\nOne writer per scope and a fixed ordering rule where scopes overlap would make it possible to replay the same changes and get the same result. The experiment must show whether those rules catch the stale dependency more precisely, or at less cost, than the simpler version-checking system.\nA newer revision is not a truer one\nA revision records an accepted change and its place in the history. Whether the newer wording is true, whether its author had the relevant authority and whether every dependent claim must change are questions for the source and its decision process.\nAgents on unrelated work should not wait for each other\nWhile A revises the service page, agent C may be working on an unrelated essay. C should keep going without waiting for one global agent to approve everyone\u0027s next step. Where scopes overlap, the system needs a rule for rejecting conflicting changes or applying them in order. It must also record changes in membership and authority: moving a source into a different scope, or changing who can decide, can invalidate A\u0027s use of it even if its paragraph is unchanged.\nChecking the decision leaves publishing to the publisher\nChecking r2 answers whether A\u0027s draft still rests on a current decision. The publisher separately decides whether it may go out. The system that performs publication keeps its credentials, checks permission and records what happened.\nIf a publication request was sent but its response was lost, rereading r2 cannot tell us whether the page went live. That unknown external effect needs a check of the provider\u0027s state and a way to recover without blindly repeating the action. Scope would identify what reasoning needs another look; the system that performed the action must establish what it actually did.\nOne changed premise, two agents\nThe first experiment can follow this case all the way through. A reads the availability decision, B changes it, and the check stops A\u0027s next attempted publication before anything goes out. A still has its draft to revise. Replaying the same sequence reaches the same result, while C\u0027s unrelated work continues.\nThe case, moment by moment:\nMoment in the proposed experiment\tAgent A\tAgent B\tUnrelated agent C\t\nInitial read\tUses availability revision r1\tPrepares a change to that decision\tWorks within another scope\t\nSource revision\tIts draft still contains the r1 claim\tRecords the accepted revision r2\tContinues\t\nRevalidation\tDetects the changed premise and revises or retains speculative work\tIts change remains in the source history\tDoes not acquire a dependency on r2 merely by running concurrently\t\nRun that case against the simpler version-checking system and compare what each detects, what it unnecessarily stops and how much coordination it costs. Explicit semantic dependencies earn their place only if they improve that comparison. The useful result is that A knows which part of its work to reconsider and C has no reason to stop.\n","url":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
+  <script type="application/ld+json">{"@context":{"@version":1.1,"@vocab":"https://schema.org/","url":{"@id":"https://schema.org/url","@type":"@id"}},"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/#article","@type":"TechArticle","about":[{"@id":"https://rawthoughts.in/scope/#entity","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"The smallest fresh account of a task, with its sources, decisions, people and open questions intact.","http://purl.org/dc/terms/isPartOf":{"@id":"https://rawthoughts.in/#brand"},"http://purl.org/dc/terms/relation":{"@id":"https://github.com/getHarshOnline/scope","@type":"SoftwareSourceCode","author":{"@id":"https://getharsh.in/#person"},"citation":{"@id":"https://github.com/getHarshOnline/scope/blob/main/CITATION.cff"},"codeRepository":"https://github.com/getHarshOnline/scope","copyrightHolder":{"@id":"https://rawthoughts.in/#organization"},"license":{"@id":"https://github.com/getHarshOnline/scope/blob/main/LICENSE"},"targetProduct":{"@id":"https://rawthoughts.in/scope/#entity"}},"identifier":"project:scope","name":"Scope","operatingSystem":"macOS, Linux","subjectOf":[{"@id":"https://rawthoughts.in/scope/","@type":"CollectionPage","identifier":"content:scope-introduction","name":"Scope","url":"https://rawthoughts.in/scope/"},{"@id":"https://rawthoughts.in/scope/context-for-a-task/#article","identifier":"content:scope-docs","name":"Context for a task","url":"https://rawthoughts.in/scope/context-for-a-task/"},{"@id":"https://rawthoughts.in/scope/mentions/","@type":"CollectionPage","identifier":"content:scope-mentions","name":"Scope mentions","url":"https://rawthoughts.in/scope/mentions/"},{"@id":"https://docs.rawthoughts.in/scope/overview","@type":"WebPage","name":"Scope","url":"https://docs.rawthoughts.in/scope/overview"}]}],"author":[{"@id":"https://getharsh.in/#person","@type":"Person","identifier":"person:harsh","name":"Harsh Joshi","sameAs":[{"@id":"https://github.com/getHarsh"},{"@id":"https://www.instagram.com/blog.getharsh.in/"},{"@id":"https://www.linkedin.com/in/getharsh/"},{"@id":"https://getharsh.medium.com/"},{"@id":"https://www.youtube.com/@getHarshOnline"},{"@id":"https://x.com/getHarshOnline"}],"url":"https://getharsh.in/about/"}],"creativeWorkStatus":"published","dateModified":{"@type":"http://www.w3.org/2001/XMLSchema#dateTime","@value":"2026-11-28T10:32:50+05:30"},"datePublished":{"@type":"http://www.w3.org/2001/XMLSchema#date","@value":"2026-10-13"},"description":"One agent changes a service decision while another drafts from the old one. Scope asks how to catch that dependency without stopping unrelated work.","headline":"When an agent\u0027s context changes underneath it","http://www.w3.org/ns/prov#wasGeneratedBy":{"@type":"http://www.w3.org/ns/prov#Activity","http://www.w3.org/ns/prov#used":[{"@id":"https://rawthoughts.in/gazette/"},{"@id":"https://github.com/getHarshOnline/gazette-theme-carrier"}]},"identifier":"content:scope-context-change","inLanguage":"en","isPartOf":[{"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/","@type":"CollectionPage","identifier":"journey:scope-context-work","name":"Context that helps the work","url":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/"}],"keywords":["semantic dependencies","parallel agents","semantic transactions","stale premises","consistency classes"],"mainEntityOfPage":{"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/","@type":"WebPage","breadcrumb":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/"},"name":"Systems","position":1},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/"},"name":"Context that helps the work","position":2},{"@type":"ListItem","item":{"@id":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/"},"name":"When an agent\u0027s context changes underneath it","position":3}],"numberOfItems":3}],"name":"When an agent\u0027s context changes underneath it","relatedLink":["https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/","https://rawthoughts.in/scope/","https://rawthoughts.in/scope/keep-context-current/","https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-helps/","https://rawthoughts.in/collections/systems/context-that-helps-the-work/finding-the-right-context-for-the-work/"],"url":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/"},"name":"When an agent\u0027s context changes underneath it","potentialAction":[{"@type":"ViewAction","target":"https://rawthoughts.in/services/"},{"@type":"CommunicateAction","name":"Contact","target":"https://meet.rawthoughts.in/"}],"publisher":{"@id":"https://rawthoughts.in/#organization","@type":"Organization","identifier":"organization:rtepl","name":"RawThoughts Enterprises Private Limited","sameAs":[{"@id":"https://github.com/getHarshOnline"}],"url":"https://rawthoughts.in/"},"text":"When an agent\u0027s context changes underneath it\nAn agent is drafting a product page from a decision to offer a service. Another agent records a new decision: the service is no longer being offered. The draft still reads well. Nobody has edited the same file, so there is no file conflict to catch. Yet publishing it would offer something that is no longer available.\nAgents decide far more often than people, so by the time one writes, what it read has usually changed. Distributed systems have long handled the gap between a read and the action taken on it as an occasional fault; with agents it becomes the ordinary case. Scope’s semantic-transaction research asks whether recording what the draft depends on would catch this kind of change better than a simpler system that checks source versions. The task is to notice the changed service decision while letting unrelated work continue.\nThe text being edited may be untouched\nCall the drafting agent A and the agent recording the new decision B. To catch the problem, A\u0027s record of what it read must include the service decision and its revision. Recording only the draft file would miss the change. Recording merely the project name would not tell us which claim needs another look.\nThe same problem arises when an owner changes, a permission is revoked or a required contract is revised. Each can change what the draft may say or what someone may do with it. Keeping the particular dependency gives the check something to inspect; locking the whole project would also stop work that never relied on that decision.\nStale reasoning can continue as speculation\nA may have written a useful explanation of how the service works. Pausing the offer does not necessarily make that explanation wrong. It does make the invitation to buy wrong. A can keep developing the draft as speculative work, but the old decision can no longer authorise its publication. Checking the new decision might require changing one sentence, recasting the page as a historical account or abandoning it. We have to read what changed to know which.\nRecord what the draft depends on\nThe proposed protocol works on a scope, which here means a declared set of items and who has authority over them. It has five operations: open a transaction for the relevant scope, query its context, propose a change, respond to that proposal and watch the dependencies. The record of what was read includes the source revisions, which items belonged to the scope and who had authority over the decision. Those last two can change even when the wording stays the same.\nA records that its draft used availability decision r1 within the scope where that decision applies. B proposes r2 through the scope\u0027s designated writer; the design permits only that writer to make the accepted change. Once r2 is accepted, A\u0027s watch reports that its dependency has changed. Before publication, the proposal must be checked against r2. Cancellation, abort and expiry also have explicit outcomes. Silence cannot stand in for a successful response.\nFour consistency choices describe different uses of this record:\nConsistency class\tWhat the reader asks for\t\nSnapshot\tA coherent account at the selected revision\t\nCausal\tThe declared dependency order, so a derived result does not come before the premise it used\t\nStrong\tA fresh check of the visible source revisions, scope and authority before the next consequential step\t\nSpeculative\tContinued reasoning whose changed premise has not yet been reconciled\t\nNote\nThese names describe consistency guarantees. Here “causal” means respecting the declared dependency order, not identifying scientific causes. A “strong” check can confirm that the visible context is current; it cannot prove the claims in that context true.\nOne writer per scope and a fixed ordering rule where scopes overlap would make it possible to replay the same changes and get the same result. The experiment must show whether those rules catch the stale dependency more precisely, or at less cost, than the simpler version-checking system.\nA newer revision is not a truer one\nA revision records an accepted change and its place in the history. Whether the newer wording is true, whether its author had the relevant authority and whether every dependent claim must change are questions for the source and its decision process.\nAgents on unrelated work should not wait for each other\nWhile A revises the service page, agent C may be working on an unrelated essay. C should keep going without waiting for one global agent to approve everyone\u0027s next step. Where scopes overlap, the system needs a rule for rejecting conflicting changes or applying them in order. It must also record changes in membership and authority: moving a source into a different scope, or changing who can decide, can invalidate A\u0027s use of it even if its paragraph is unchanged.\nChecking the decision leaves publishing to the publisher\nChecking r2 answers whether A\u0027s draft still rests on a current decision. The publisher separately decides whether it may go out. The system that performs publication keeps its credentials, checks permission and records what happened.\nIf a publication request was sent but its response was lost, rereading r2 cannot tell us whether the page went live. That unknown external effect needs a check of the provider\u0027s state and a way to recover without blindly repeating the action. Scope would identify what reasoning needs another look; the system that performed the action must establish what it actually did.\nOne changed premise, two agents\nThe first experiment can follow this case all the way through. A reads the availability decision, B changes it, and the check stops A\u0027s next attempted publication before anything goes out. A still has its draft to revise. Replaying the same sequence reaches the same result, while C\u0027s unrelated work continues.\nThe case, moment by moment:\nMoment in the proposed experiment\tAgent A\tAgent B\tUnrelated agent C\t\nInitial read\tUses availability revision r1\tPrepares a change to that decision\tWorks within another scope\t\nSource revision\tIts draft still contains the r1 claim\tRecords the accepted revision r2\tContinues\t\nRevalidation\tDetects the changed premise and revises or retains speculative work\tIts change remains in the source history\tDoes not acquire a dependency on r2 merely by running concurrently\t\nRun that case against the simpler version-checking system and compare what each detects, what it unnecessarily stops and how much coordination it costs. Explicit semantic dependencies earn their place only if they improve that comparison. The useful result is that A knows which part of its work to reconsider and C has no reason to stop.\n","url":"https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/","usageInfo":{"@id":"https://rawthoughts.in/terms/"}}</script>
   
 
   
@@ -552,7 +552,7 @@
 
   
   
-  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" data-search-label="Search" aria-label="Search, ⌘ K" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
+  <a class="control control--secondary shell__trigger shell__search-page shell__search-trigger" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;" 
 
 
   
@@ -778,6 +778,27 @@
 >About</a><p class="frame__destination-description">An applied engineering practice where ideas, systems and operating work inform one another.</p></li>
         
       
+        
+        <li><a href="https:&#x2F;&#x2F;meet.rawthoughts.in&#x2F;" data-analytics-action="contact-menu" 
+
+
+
+ data-gazette-destination-kind="external"
+ data-relationship="external"
+
+
+
+
+
+
+ rel=" external"
+
+
+
+ aria-describedby=" external-description"
+>Contact</a></li>
+        
+      
       </ul>
     </nav>
     
@@ -819,7 +840,7 @@
     <span id="reading-overflow-label" hidden>Scroll sideways to see the rest. Use the arrow keys when focused.</span>
     
 
-    <article class="reading-document">
+    <div class="reading-composition"><article class="reading-document"><div class="reading-opening">
     <header class="reading-page-header">
     
       
@@ -929,8 +950,243 @@
     </header>
     
     
+    </div>
 
     <div class="publication-layout">
+      
+      <div class="reading-metadata">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="reading-credit">
+  <div class="reading-byline"><dt>By</dt> <dd>
+<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="cross-site"
+ data-relationship="crossing"
+
+ data-gazette-destination-site="site:getharsh"
+ data-gazette-destination-content="content:getharsh-about"
+
+
+ data-gazette-destination-theme="theme:chronicle"
+ 
+
+
+ rel="author"
+
+
+
+ aria-describedby=" crossing-description"
+>Harsh Joshi</a>
+</dd></div>
+  <div class="reading-subject"><dt>About</dt> <dd><ul><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;scope&#x2F;" 
+
+
+  
+  
+  
+  
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:scope-introduction"
+ data-gazette-destination-relationships="related"
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>Scope</a></li></ul></dd></div>
+  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-13">13 October 2026</time></dd></div>
+  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
+</dl>
+
+
+
+      
+
+
+      
+
+
+
+<details class="reading-keywords"><summary><span>Keywords</span> <span>5</span></summary><ul>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=semantic%20dependencies" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>semantic dependencies</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=parallel%20agents" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>parallel agents</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=semantic%20transactions" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>semantic transactions</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=stale%20premises" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>stale premises</a></li>
+
+<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=consistency%20classes" 
+
+  
+  
+  
+
+
+  
+
+
+ data-gazette-destination-kind="internal-native"
+ data-relationship="native"
+
+ data-gazette-destination-site="site:rawthoughts"
+ data-gazette-destination-content="content:rawthoughts-search"
+
+
+ data-gazette-destination-theme="theme:carrier"
+ 
+
+
+
+
+
+
+
+>consistency classes</a></li>
+
+</ul></details>
+
+
+
+      </div>
+      
       <div class="reading-navigation">
       
       
@@ -1379,241 +1635,22 @@
   </span>
 </div>
 
-      
-      <aside class="reading-sidebar">
-      <div class="reading-metadata">
-      
+    </div>
+    <div class="reading-tail">
+    
 
 
 
 
+    
 
-
-
-
-
-
-
-
-
-<dl class="reading-credit">
-  <div class="reading-byline"><dt>By</dt> <dd>
-<a href="https:&#x2F;&#x2F;getharsh.in&#x2F;about&#x2F;" data-analytics-action="byline" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="cross-site"
- data-relationship="crossing"
-
- data-gazette-destination-site="site:getharsh"
- data-gazette-destination-content="content:getharsh-about"
-
-
- data-gazette-destination-theme="theme:chronicle"
- 
-
-
- rel="author"
-
-
-
- aria-describedby=" crossing-description"
->Harsh Joshi</a>
-</dd></div>
-  <div class="reading-subject"><dt>About</dt> <dd><ul><li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;scope&#x2F;" 
-
-
-  
-  
-  
-  
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:scope-introduction"
- data-gazette-destination-relationships="related"
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->Scope</a></li></ul></dd></div>
-  <div class="reading-date"><dt>Published</dt> <dd><time datetime="2026-10-13">13 October 2026</time></dd></div>
-  <div class="reading-date"><dt>Revised</dt> <dd><time datetime="2026-11-28T10:32:50+05:30">28 November 2026</time></dd></div>
-</dl>
-
-
-
-      
-
-
-      
-
-
-
-<details class="reading-keywords"><summary><span>Keywords</span> <span>5</span></summary><ul>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=semantic%20dependencies" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->semantic dependencies</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=parallel%20agents" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->parallel agents</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=semantic%20transactions" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->semantic transactions</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=stale%20premises" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->stale premises</a></li>
-
-<li><a href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;search&#x2F;?keyword=consistency%20classes" 
-
-  
-  
-  
-
-
-  
-
-
- data-gazette-destination-kind="internal-native"
- data-relationship="native"
-
- data-gazette-destination-site="site:rawthoughts"
- data-gazette-destination-content="content:rawthoughts-search"
-
-
- data-gazette-destination-theme="theme:carrier"
- 
-
-
-
-
-
-
-
->consistency classes</a></li>
-
-</ul></details>
-
-
-
-      </div>
-      
+    
+    
+    
+    
+    </div>
+    </article>
+    
 
 
 
@@ -1641,8 +1678,8 @@
 
 <div class="reading-resources">
 
-<h2>Continue exploring</h2>
-<nav class="reading-related discovery-explorer" aria-label="Continue exploring" data-discovery-origin="When an agent&#x27;s context changes underneath it" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
+<h2 id="base:related-heading">Continue exploring</h2>
+<nav class="reading-related discovery-explorer" aria-labelledby="base:related-heading" data-discovery-origin="When an agent&#x27;s context changes underneath it" data-discovery-previous="Previous related article" data-discovery-next="Next related article">
   <ul>
   
     <li class="reading-card card-surface">
@@ -1748,21 +1785,7 @@
 </div>
 
 
-      </aside>
-      
     </div>
-    
-
-
-
-
-    
-
-    
-    
-    
-    
-    </article>
     
     
     
@@ -1771,10 +1794,10 @@
 
 
 <div class="services-closing">
-<section class="focus-reveal focus-reveal--centred" data-focus-reveal data-focus-mode="once">
+<section class="focus-reveal focus-reveal--centred" aria-labelledby="base:services-heading" data-focus-reveal data-focus-mode="once">
 <div class="services-invitation focus-reveal__content">
-  <h2>Engage our services</h2>
-  <a class="control control--primary" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
+  <h2 id="base:services-heading">Engage our services</h2>
+  <a class="control control--primary" id="base:services-action" aria-labelledby="base:services-action base:services-heading" data-enquiry-button="services-invitation" href="https:&#x2F;&#x2F;rawthoughts.in&#x2F;services&#x2F;" 
 
 
   
@@ -1990,6 +2013,8 @@
         
           
             
+          
+        
           
         
           
