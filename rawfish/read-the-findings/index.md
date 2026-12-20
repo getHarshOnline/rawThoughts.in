@@ -32,7 +32,7 @@ The report model uses five labels. The rebuild is designed to connect each claim
 | Assumption | The traders' association will not endorse the policy | The stated premise, who supplied it and what changes if it is wrong |
 | Needs validation | A free pilot might change real traders' response | Investigation with the people affected |
 
-A label tells you what to look for; it cannot supply missing evidence. Even with recorded simulated events, claims about equity or workplace adoption, morale and dissent still need real-world validation. Generated personas are not a sample of real people.
+A label tells you what to investigate. To judge equity, workplace adoption, morale or dissent, compare what the simulated personas did with evidence from the people affected.
 
 <a id="use-ask-to-test-the-explanation"></a>
 

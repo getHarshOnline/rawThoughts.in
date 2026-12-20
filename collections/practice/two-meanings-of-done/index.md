@@ -40,7 +40,7 @@ This also limits a disagreement. If the recipient now wants a different period o
 
 The analyst's team may review its own work before delivery. It can confirm that the calculation follows the chosen method, the file contains the requested tables and the stated exclusions are visible. That is a useful acceptance on the supplier's side. It does not give the team the customer's decision about whether the comparison is enough for the renewal analysis.
 
-A publication makes the distinction particularly clear. [Gazette](https://rawthoughts.in/gazette/) can compose an article from its source, resolve its links and produce the pages. The person preparing the site can inspect those pages and establish that the requested build was delivered correctly. The publisher still has to accept the finished words, images and claims for release. After release, checking what readers actually receive answers another question again. A successful build is evidence for that sequence, not a substitute for the publisher's judgement.
+A publication makes the distinction particularly clear. [Gazette](https://rawthoughts.in/gazette/) can compose an article from its source, resolve its links and produce the pages. The person preparing the site can inspect those pages and establish that the requested build was delivered correctly. The publisher still has to accept the finished words, images and claims for release. After release, checking what readers actually receive answers another question again.
 
 In [Pale's](https://rawthoughts.in/pale/) design, coordination keeps each result with the work it shows was done and leaves each acceptance with its owner. The same distinction matters when people use Gazette directly: a draft can be ready for review while publication remains undecided.
 
@@ -48,7 +48,7 @@ In [Pale's](https://rawthoughts.in/pale/) design, coordination keeps each result
 
 ## Closing the handoff
 
-Making both events explicit gives each party something practical. The analyst can see that the handoff landed without waiting for it to stand for the entire decision. The recipient can see the outcome still needing judgement without erasing the work already delivered. If more work is needed, its reason can be stated precisely. A workflow closes through that agreement, rather than through whichever party first writes "done".
+The analyst knows the handoff landed. The recipient can see what still needs a decision. If the comparison needs another pass, both can say precisely what remains before they agree the work is done.
 
 
 Reading path: [Practice](https://rawthoughts.in/collections/practice/) > [Two meanings of done](https://rawthoughts.in/collections/practice/two-meanings-of-done/)

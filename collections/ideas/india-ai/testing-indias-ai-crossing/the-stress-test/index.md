@@ -8,7 +8,7 @@ Author: Harsh Joshi
 
 # The stress test
 
-India's AI opportunity does not become serious by avoiding pressure. It becomes serious by turning pressure into a system that can deliver. Export access, currency, memory, packaging, power, fibre and the buyer's income all meet in the same workload. A campus can be impressive and still fail because one of those connections breaks.
+Put a single AI workload in India and you bring export access, currency, memory, packaging, power, fibre and the buyer’s income into the same equation. Even an impressive campus can fail to deliver if one of those connections breaks.
 
 In September 2025, I brought [the buyer and the buildout](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/bubble-or-bridge/) together with [the operating requirements](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/) to ask what happens when the conditions turn against them. Which part of the promise breaks first, and what would let useful work continue?
 
@@ -20,11 +20,11 @@ There are three external pressures: the strategic control of capability, the cur
 
 A state will not treat frontier computing as an ordinary commodity if it believes the same capacity can change military or strategic power. My reading is that credible limits, verification and mutual dependence can make cooperation more rational than an unrestricted race. Cixin Liu's dark forest is a useful image of the fear: when another actor's intentions and future capabilities are uncertain, restraint becomes difficult to trust.
 
-It remains an analogy, not a model that proves a particular export policy will produce peace. The practical question is whether access arrangements create a credible route for legitimate capability while constraining uses the parties regard as unacceptable. An indefinite, unpredictable queue can damage that bargain as surely as a completely unenforced promise.
+The practical question is whether access arrangements create a credible route for legitimate capability while constraining uses the parties regard as unacceptable. An indefinite, unpredictable queue can damage that bargain as surely as a completely unenforced promise.
 
 The January 2025 US AI Diffusion Rule tried to structure access through country groupings and authorisations affecting advanced computing and certain model weights. By September it was no longer a settled rule operating unchanged. On 13 May 2025, BIS announced that the new compliance requirements would not be enforced and that rescission and replacement were planned.<sup><a id="fnref-note-6269732d32303235"></a>[1](#fn-note-6269732d32303235)</sup> Its May 2026 guidance distinguished that non-enforcement policy from pre-existing controls that remain applicable to specified entities and transactions.<sup><a id="fnref-note-6269732d32303236"></a>[2](#fn-note-6269732d32303236)</sup> On 19 November 2026 an interim final rule formally rescinded the Diffusion Rule. In its place, BIS requires licences for advanced chips bound for Indonesia, Malaysia, Singapore, Thailand and Brazil, and controls exports to overseas data centres that supply significant compute to companies headquartered in Country Group D:5 or Macau. India is not among the named destinations.<sup><a id="fnref-note-6269732d72756c652d32303236"></a>[3](#fn-note-6269732d72756c652d32303236)</sup>
 
-Access is conditional, and the condition can move. India's negotiating objective should be predictable access with credible safeguards and clear responsibilities. I called the desired middle ground “Tier 1.5”: a proposal for a practical relationship India could negotiate, not a legal category or an entitlement an Indian buyer can claim.
+Access is conditional, and the condition can move. India's negotiating objective should be predictable access with credible safeguards and clear responsibilities. “Tier 1.5” was my name for the middle ground I wanted India to negotiate. An Indian buyer’s rights still come from the rules in force.
 
 The effect of delay is larger than a chip's purchase price. It can idle a completed facility, consume a product window or force a different model and topology. Predictability is therefore part of productive capacity.
 
@@ -46,19 +46,19 @@ This reaches households too. A stronger export receipt does not automatically ra
 
 The growth of tokenised real-world assets extends the same question into financial infrastructure. A token representing a claim on cash, Treasury bills or a fund still depends on custody, redemption, the issuer, the assets and the applicable rules. Changing the record or settlement mechanism does not dissolve those dependencies.
 
-The US executive order of 6 March 2025 established a Strategic Bitcoin Reserve initially capitalised with qualifying forfeited bitcoin and allowed the development of budget-neutral acquisition strategies. It did not order a sale of the country's gold reserves to buy bitcoin.<sup><a id="fnref-note-626974636f696e2d72657365727665"></a>[5](#fn-note-626974636f696e2d72657365727665)</sup> Treating that more dramatic possibility as a scenario can test how reserve preferences might affect currencies and capital flows; presenting it as an enacted instruction would be false.
+The US executive order of 6 March 2025 established a Strategic Bitcoin Reserve initially capitalised with qualifying forfeited bitcoin and allowed the development of budget-neutral acquisition strategies. It did not order a sale of the country's gold reserves to buy bitcoin.<sup><a id="fnref-note-626974636f696e2d72657365727665"></a>[5](#fn-note-626974636f696e2d72657365727665)</sup> Suppose it had. What might a shift in reserve preferences on that scale do to currencies and capital flows?
 
 For India, the question is how a change in settlement, reserves or collateral would reach the cost and availability of capital. A plausible transmission path deserves analysis. A striking asset-price story does not supply the probability of the scenario, and no reserve narrative makes an individual holding an automatic hedge.
 
 <a id="the-chip-is-a-chain-not-a-single-object"></a>
 
-## The chip is a chain, not a single object
+## What does it take to make one accelerator?
 
 A leading accelerator relies on memory, packaging, fabrication, substrates and equipment from a concentrated set of capabilities. Buying the processor does not create another source of high-bandwidth memory (HBM), which supplies data to the processor at the rate demanding AI workloads need. Nor does every assembly-and-test plant perform the advanced packaging required by the same system.
 
-That distinction matters for India's semiconductor progress. Micron's Sanand project was an assembly-and-test investment for DRAM and NAND products. In February 2026 the company reported its opening and commercial production, converting wafers from its global manufacturing network into finished memory and storage products.<sup><a id="fnref-note-6d6963726f6e2d73616e616e64"></a>[6](#fn-note-6d6963726f6e2d73616e616e64)</sup> That is real later progress in assembly and test. It does not show that Sanand supplies every HBM or advanced-packaging need of an AI accelerator.
+That distinction matters for India's semiconductor progress. Micron's Sanand project was an assembly-and-test investment for DRAM and NAND products. In February 2026 the company reported its opening and commercial production, converting wafers from its global manufacturing network into finished memory and storage products.<sup><a id="fnref-note-6d6963726f6e2d73616e616e64"></a>[6](#fn-note-6d6963726f6e2d73616e616e64)</sup> Where, then, would an AI accelerator get its HBM and advanced packaging?
 
-Micron separately announced a Singapore HBM packaging facility in January 2025, with operations scheduled to begin in 2026 and meaningful additional packaging capacity from 2027.<sup><a id="fnref-note-6d6963726f6e2d68626d"></a>[7](#fn-note-6d6963726f6e2d68626d)</sup> In September 2026 Micron expected the plant's initial output in early 2027.<sup><a id="fnref-note-6d6963726f6e2d68626d2d32303236"></a>[8](#fn-note-6d6963726f6e2d68626d2d32303236)</sup> TSMC's 2024 annual account described continued expansion of Chip-on-Wafer-on-Substrate (CoWoS), its advanced packaging technology for integrating chips, and other advanced capacity in Taiwan.<sup><a id="fnref-note-74736d63"></a>[9](#fn-note-74736d63)</sup> Those are distinct stages and locations in a supply chain, not interchangeable instances of “a chip factory.”
+Micron separately announced a Singapore HBM packaging facility in January 2025, with operations scheduled to begin in 2026 and meaningful additional packaging capacity from 2027.<sup><a id="fnref-note-6d6963726f6e2d68626d"></a>[7](#fn-note-6d6963726f6e2d68626d)</sup> In September 2026 Micron expected the plant's initial output in early 2027.<sup><a id="fnref-note-6d6963726f6e2d68626d2d32303236"></a>[8](#fn-note-6d6963726f6e2d68626d2d32303236)</sup> TSMC's 2024 annual account described continued expansion of Chip-on-Wafer-on-Substrate (CoWoS), its advanced packaging technology for integrating chips, and other advanced capacity in Taiwan.<sup><a id="fnref-note-74736d63"></a>[9](#fn-note-74736d63)</sup> The label “chip factory” hides both the stage of production and where it happens.
 
 Domestic assembly, testing and packaging can build valuable skills and relationships. The next step is to identify which dependence each project actually reduces. Counting facilities without their capabilities can make the country appear more independent than the workload is.
 
@@ -66,11 +66,11 @@ Domestic assembly, testing and packaging can build valuable skills and relations
 
 ## Minerals and mundane equipment have leverage too
 
-Strategic concentration extends beyond semiconductors. China's July 2023 announcement introduced licensing for specified gallium and germanium items from August.<sup><a id="fnref-note-6d6f66636f6d"></a>[10](#fn-note-6d6f66636f6d)</sup> That was not an unconditional ban on every export of either element, and it showed how access to a small material input can become a negotiating instrument. A later step singled out one destination: in December 2024 China said it would in principle refuse licences to export both elements to the United States, and in November 2025 suspended that rule until 27 November 2026, leaving the licensing in place.<sup><a id="fnref-note-6d6f66636f6d2d32303235"></a>[11](#fn-note-6d6f66636f6d2d32303235)</sup> The treatment of any later shipment depends on the current item, destination and rules.
+Strategic concentration extends beyond semiconductors. China's July 2023 announcement introduced licensing for specified gallium and germanium items from August.<sup><a id="fnref-note-6d6f66636f6d"></a>[10](#fn-note-6d6f66636f6d)</sup> The power to grant or withhold a licence can turn a small material input into a negotiating instrument. A later step singled out one destination: in December 2024 China said it would in principle refuse licences to export both elements to the United States, and in November 2025 suspended that rule until 27 November 2026, leaving the licensing in place.<sup><a id="fnref-note-6d6f66636f6d2d32303235"></a>[11](#fn-note-6d6f66636f6d2d32303235)</sup> The treatment of any later shipment depends on the current item, destination and rules.
 
 The response can also be contractual. In July 2025, MP Materials announced a US Department of Defense arrangement with a ten-year price floor for its neodymium-praseodymium (NdPr) products, materials used in powerful permanent magnets, and commitments supporting magnet production.<sup><a id="fnref-note-6d702d6d6174657269616c73"></a>[12](#fn-note-6d702d6d6174657269616c73)</sup> That is one specific effort to make alternative supply financeable. Wider price-floor discussions should be read as proposals until their own rules exist.
 
-Copper, aluminium, cables and transformers make the connection to a data centre less glamorous and more direct. A forecast of a future material shortage is conditional on demand, substitution and new supply. The procurement queue is already an operating constraint: the IEA's February 2025 survey reported two-to-three-year cable procurement and up to four years for large power transformers.<sup><a id="fnref-note-6965612d67726964"></a>[13](#fn-note-6965612d67726964)</sup> These were survey findings, not the promised lead time for every Indian order.
+Copper, aluminium, cables and transformers make the connection to a data centre less glamorous and more direct. A forecast of a future material shortage is conditional on demand, substitution and new supply. The procurement queue is already an operating constraint: the IEA's February 2025 survey reported two-to-three-year cable procurement and up to four years for large power transformers.<sup><a id="fnref-note-6965612d67726964"></a>[13](#fn-note-6965612d67726964)</sup> An Indian project needs a delivery date from its supplier.
 
 An order book can therefore precede usable capacity by years. A subsidy that ignores the enabling equipment may fund machines that wait for the thing that lets them turn on.
 
@@ -92,7 +92,7 @@ The immediate problem is firm electricity, a connection, storage and an operatin
 
 Thorium belongs to a longer horizon. India's three-stage nuclear programme gives it a strategic place through the production and use of fissile material; the Department of Atomic Energy (DAE)'s account of the fast-breeder programme makes that sequence explicit.<sup><a id="fnref-note-6461652d73657175656e6365"></a>[14](#fn-note-6461652d73657175656e6365)</sup> Its Advanced Heavy Water Reactor (AHWR) research explores a thorium-based reactor design.<sup><a id="fnref-note-6461652d61687772"></a>[15](#fn-note-6461652d61687772)</sup> The Prototype Fast Breeder Reactor at Kalpakkam reached first criticality on 6 April 2026, a second-stage milestone that comes before it supplies power to the grid.<sup><a id="fnref-note-70666272"></a>[16](#fn-note-70666272)</sup> A research design, fuel-cycle programme and commissioned supply are different stages.
 
-That long-run possibility deserves investment without being used as today's electricity contract. An AI workload due in FY27 cannot draw from a reactor that has not been commissioned for it. Conversely, today's grid constraint does not prove long-horizon research is pointless. The clocks must remain distinct.
+That long-run possibility deserves investment. An AI workload due in FY27 still needs a plant that can supply the power that year.
 
 <a id="compliance-and-efficiency-are-capabilities"></a>
 
@@ -102,19 +102,19 @@ Predictable access to customers depends on knowing what data can be used, who is
 
 The practical aim is readiness: data handling, contracts, incident response and an accountable operating team. A compliance document cannot substitute for those behaviours, but uncertain obligations and last-minute redesign can become a real cost of delivery.
 
-Efficiency is another way to turn pressure into capacity. Model FLOPs utilisation (MFU) compares useful model arithmetic per second with the hardware’s relevant theoretical peak. My proposed training-service gate remains median MFU of at least 0.50 on a declared reference workload, paired with visible allocation windows and queue reporting. A proposed queue target below twenty-four hours needs a specified request class and observation period. Neither number is an empirical claim about the whole Indian market. [The procurement proposal](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/) explains what each measurement would have to establish.
+Efficiency is another way to turn pressure into capacity. Model FLOPs utilisation (MFU) compares useful model arithmetic per second with the hardware’s relevant theoretical peak. My proposed training-service gate remains median MFU of at least 0.50 on a declared reference workload, paired with visible allocation windows and queue reporting. A proposed queue target below twenty-four hours needs a specified request class and observation period. [The procurement proposal](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/) explains what each measurement would have to establish.
 
 <a id="recovery-is-more-than-the-outage"></a>
 
 ## Recovery is more than the outage
 
-Consider a training run interrupted for four hours. The last usable checkpoint is two hours old. After power returns, replacement capacity takes three more hours to become ready, and restart validation takes one hour. If those stages happen sequentially and useful training then resumes at the same rate, completion slips by:
+Imagine a training run interrupted for four hours. The last usable checkpoint is two hours old. After power returns, replacement capacity takes three more hours to become ready, and restart validation takes one hour. If those stages happen sequentially and useful training then resumes at the same rate, completion slips by:
 
 $$
 \Delta T=4+3+1+2=10\,\mathrm{hours}.
 $$
 
-The final two hours are repeated computation, not additional outage. Parallel recovery could shorten the total. An incompatible replacement could make the run impossible. The numbers are invented; they show why an availability percentage does not decide whether a deadline survives.
+The power was out for four hours. Repeating the lost computation accounts for the last two hours of delay. Parallel recovery could shorten the total. An incompatible replacement could make the run impossible. Which of those outcomes could you read off an availability percentage?
 
 For an inference service, the equivalent question includes the backlog that accumulated during failure. A recovered machine can still serve users too slowly. The acceptance test must follow the service back to its useful state.
 

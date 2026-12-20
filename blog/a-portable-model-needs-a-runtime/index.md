@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 An application sends a request through a familiar API and receives text. Swapping the server appears easy until the same request loses a required output constraint, handles its images differently or takes too long to finish. The envelope travelled. The useful behaviour did not necessarily travel with it.
 
-A portable interface gives an application a way to ask for the same behaviour when the implementation changes. The difficulty is deciding what the application needs each implementation to carry across. Model files, loading formats, request protocols and workload behaviour provide different kinds of portability. A successful conversion at one layer opens the next question rather than answering all of them.
+A portable interface gives an application a way to ask for the same behaviour when the implementation changes. The difficulty is deciding what the application needs each implementation to carry across. Model files, loading formats, request protocols and workload behaviour provide different kinds of portability.
 
 <a id="the-application-asks-for-a-capability"></a>
 
@@ -57,6 +57,6 @@ The opposite extreme is exposing every runtime option as a common requirement. T
 
 Imagine two hypothetical extraction configurations. A handles one hundred prepared cases and returns ninety-five valid outputs. B returns ninety-seven, but takes twice as long and misses a rare field that A consistently finds. Choosing B cannot be justified by the headline total alone if that field determines the downstream decision. Equally, retaining A solely because it is incumbent misses a possible improvement. The test needs the errors and resource costs that matter to the actual task.
 
-The comparison pins down the model revision, runtime, precision, preprocessing, workload and evaluator, so a replacement can be examined against the same required capability. A transport conformance test establishes that requests and responses cross the interface; task evaluation establishes whether the result remains useful. [A narrow judgement service](https://rawthoughts.in/collections/systems/learning-from-a-recommendation/a-recommendation-is-not-a-mandate/) makes this concrete by selecting a configuration for the questions it will face rather than for a general prestige ranking.
+The comparison pins down the model revision, runtime, precision, preprocessing, workload and evaluator, so a replacement can be examined against the same required capability. A transport conformance test establishes that requests and responses cross the interface; task evaluation establishes whether the result remains useful. [A narrow judgement service](https://rawthoughts.in/collections/systems/learning-from-a-recommendation/a-recommendation-is-not-a-mandate/) provides a case in point. It needs a configuration tested on the questions it will face.
 
 Backend neutrality is therefore a constructive constraint. It gives the application a stable way to say what it needs and the implementation room to improve how that work happens. The boundary is successful when a replacement can be evaluated and adopted without either rewriting the whole application or quietly changing the job it performs.

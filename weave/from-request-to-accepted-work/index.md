@@ -35,7 +35,7 @@ The customer’s message starts the conversation. The person allowed to commit t
 
 **Important**
 
-**That assignment does not give the investigator access to customer data or permission to send messages.** Those permissions must already cover the action. An existing work item can carry the request if it uniquely matches the responsibility; a similar title is not enough.
+**Check permissions before the investigator acts.** Access to customer data and permission to send messages must already cover the action, independently of the assignment. Reuse an existing work item only if it uniquely matches the responsibility.
 
 When the investigator supplies the trace and writes “done”, the comment keeps their report. Submitting the investigation for review is a separate action. The reviewer then decides whether the trace and explanation answer the agreed question.
 

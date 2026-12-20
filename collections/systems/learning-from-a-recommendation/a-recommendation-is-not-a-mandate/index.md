@@ -45,7 +45,7 @@ Would the answer arrive in time? Measure cold and warm calls, concurrency and pe
 
 ## The work that selects the model
 
-Choosing a model for this work requires a census of the questions it will face and a benchmark fixed before its answers are seen. A broad capability score does not establish its quality on these particular alternatives, its tendency to abstain appropriately or the cost of a wrong recommendation. A simpler baseline matters. If a deterministic rule handles most cases adequately, model judgment should earn its additional latency and uncertainty on the remainder. If a smaller local model is sufficient, prestige is not a reason to replace it. The intended deployment profile includes the actual checkpoint, [runtime and its supported capabilities](https://rawthoughts.in/blog/a-portable-model-needs-a-runtime/), precision and machine, because the tested configuration is the relevant object.
+Start with the questions Counsel will face and fix the benchmark before seeing its answers. How often does it choose well among these alternatives? When does it abstain? What does a mistake cost? If a deterministic rule handles most cases, test whether model judgment on the remainder is worth the extra latency and uncertainty. A smaller local model may be enough. Run the comparison with the checkpoint, [runtime and its supported capabilities](https://rawthoughts.in/blog/a-portable-model-needs-a-runtime/), precision and machine you intend to use.
 
 <a id="failure-should-stop-only-what-depends-on-it"></a>
 
@@ -59,7 +59,7 @@ Some questions genuinely require judgment under the owner's policy. If the servi
 
 The recommendation should say which question, permitted alternatives, evidence and model profile produced it. The owner's acceptance or rejection is a separate fact. The later effect and outcome are separate again.
 
-Retention still has boundaries. A record of an occurrence may remain when the source-derived material has to be deleted. That does not mean the earlier recommendation remains fully reconstructible. A digest records an identity; it is not a recoverable explanation.
+You may have to delete the source material and keep a record that a recommendation was made. A digest can identify that material. To reconstruct the reasoning, you’d need the material itself.
 
 <a id="useful-advice-leaves-responsibility-visible"></a>
 

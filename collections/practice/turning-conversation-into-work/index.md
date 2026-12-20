@@ -26,7 +26,7 @@ For each, keep a short account of the work, who is taking it and what would let 
 
 Now somebody writes “done”. Is the investigation done? Is the patch ready? Has the customer accepted the result? Before changing the record, the system needs to know which responsibility the person means and whether they can make that decision. They should be able to decide in the conversation where they are already working.
 
-Small teams can make these distinctions verbally. A formal system becomes useful when work crosses time, organisational boundaries or several independently acting participants. The point is to preserve the agreed meaning, not to impose ceremony on every helpful exchange.
+In a small team, a conversation may be enough to preserve that agreement. A formal record helps when the work crosses organisations, passes between people acting independently or resumes months later.
 
 In the export example, “I can look at the timeout” could become an agreed investigation: reproduce the timeout on the stated export, report its cause or the missing evidence, and return that result to the person accepting the investigation. “We need a better error message” remains a separate proposed change until someone takes it. When the investigator says “done” and supplies a trace, the investigation is ready for its agreed acceptance; the interface change has not magically finished alongside it.
 
@@ -48,7 +48,7 @@ The suggested interface fix remains beside the completed investigation. We have 
 
 <a id="handover-changes-the-future-not-the-past"></a>
 
-## Handover changes the future, not the past
+## What happens when the investigator leaves?
 
 Suppose the investigator leaves the role. Work nobody has started can move to the verified successor. Work already in progress stops accepting new effort until the handover is agreed: establish what has happened, what permission still applies and what the successor is taking on. The completed timeout investigation keeps the person who did it. Replacing their name everywhere would tidy the task list by making its history false. The handover needs its own record, whether work passes between two people, a person and an agent, or two agents.
 

@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 A service can be highly available once a job is running and still hard to plan around before it starts. Uptime describes the running part. A buyer planning a job also needs to know when the required allocation will be ready.
 
-This distinction becomes visible when the job needs a cluster. A request is acknowledged, fifteen machines launch, and a sixteenth remains unavailable. For a workload that can use independent smaller groups, the first fifteen may already produce value. For a coordinated sixteen-worker run, the start has not yet arrived. The promise concerns usable capacity, not merely a response from the booking system.
+This distinction becomes visible when the job needs a cluster. A request is acknowledged, fifteen machines launch, and a sixteenth remains unavailable. For a workload that can use independent smaller groups, the first fifteen may already produce value. For a coordinated sixteen-worker run, the start has not yet arrived.
 
 <a id="two-intervals-can-tell-opposite-stories"></a>
 
@@ -26,7 +26,7 @@ What a request asks for also shapes which other requests it can fairly be compar
 
 ## The requests that never start belong to the story
 
-Suppose nine illustrative requests each start in ten minutes and one does not start before the observation ends. A report containing only completed starts can truthfully report ten minutes for every observation it retained. It has still omitted a tenth of the attempted demand. The unfinished request has no completed waiting duration yet. Assigning it zero or removing it changes the result. A customer cancellation may also follow an unacceptable delay rather than an unrelated change of plan. Its meaning depends on why it happened.
+Suppose nine requests each start in ten minutes. The tenth is still waiting when observation ends. Report only completed starts and every request took ten minutes. A tenth of the demand just disappeared. The final wait for that last request is unknown. Even a cancellation needs a reason. Did the customer change plans or simply give up waiting?
 
 At a declared thirty-minute cutoff, the same record can say both things plainly:
 
@@ -53,7 +53,7 @@ The ending also changes the value of the beginning. A late start does more than 
 
 <a id="a-credit-prices-one-consequence-not-every-consequence"></a>
 
-## A credit prices one consequence, not every consequence
+## What does a service credit cover?
 
 A service objective and a contractual remedy have different roles. One describes performance being targeted. The other defines what happens under specified conditions when performance is missed. A credit can align incentives and compensate for a charge. It need not cover a delayed product launch, a lost experiment or a downstream commitment, so the buyer still has to plan for those.
 
@@ -63,7 +63,7 @@ A predictable interval can support coordinated work that flexible access cannot 
 
 ## The clock connects procurement to the experiment
 
-A reservation may protect a sequence as well as one run. Generating simulation trajectories, training a policy and evaluating its artifact depend on one another. A late start can leave the checkpoint intact while removing the time needed to evaluate it. Independent exploratory variants need not share that protected interval. The booking should follow the actual dependency, not treat every GPU-hour as interchangeable.
+A reservation may protect a sequence as well as one run. Generating simulation trajectories, training a policy and evaluating its artifact depend on one another. A late start can leave the checkpoint intact while removing the time needed to evaluate it. Independent exploratory variants need not share that protected interval.
 
 A small exploratory allocation, a reproducible environment and a transferable checkpoint can reduce the risk around a later large booking. They cannot make an unobserved queue into a scheduled resource.
 
@@ -82,7 +82,7 @@ The clock brings that uncertainty into [the cost of the finished job](https://ra
 
 ## A seven-day robotics experiment
 
-Consider an imagined robotics experiment with seven days available. The team wants to generate trajectories in simulation, train a policy and evaluate it under a fixed set of challenges. Exploratory variants can run beside that core sequence, but the evaluation depends on a particular trained artifact, and training depends on usable trajectories. The reservation protects a chain of work, not seven interchangeable daily GPU quotas.
+Consider an imagined robotics experiment with seven days available. The team wants to generate trajectories in simulation, train a policy and evaluate it under a fixed set of challenges. Exploratory variants can run beside that core sequence, but the evaluation depends on a particular trained artifact, and training depends on usable trajectories. The reservation has to protect that sequence across the seven days.
 
 | Planned interval | Core work | What must survive the transition |
 | --- | --- | --- |

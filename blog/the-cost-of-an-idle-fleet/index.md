@@ -14,7 +14,7 @@ The customer's [cost per accepted result](https://rawthoughts.in/collections/use
 
 <a id="idle-is-a-state-not-zero-power"></a>
 
-## Idle is a state, not zero power
+## How much power does an idle server draw?
 
 An awake server can consume energy without advancing its intended workload. [ENERGY STAR's guidance on unused servers](https://www.energystar.gov/products/data_center_equipment/5-simple-ways-avoid-energy-waste-your-data-center/identify-and-remove-unused-servers) identifies this waste and describes why removing unnecessary equipment can also reduce cooling and power-infrastructure demand. Measure the idle draw on the GPU equipment and operating states you are accounting for.
 
@@ -69,7 +69,7 @@ Conversely, equipment already paid for is not free to own indefinitely. Continui
 
 <a id="pue-measures-a-boundary-not-useful-work"></a>
 
-## PUE measures a boundary, not useful work
+## What goes into PUE?
 
 [The Green Grid defines power usage effectiveness](https://www.thegreengrid.org/node/372) as total data-centre energy divided by ICT-equipment energy:
 
@@ -101,6 +101,6 @@ Consolidating work or powering down unnecessary equipment can reduce waste. But 
 
 Moving a workload can consume the saving before useful work resumes. Its data must arrive, the destination must support the same environment, and a checkpoint must restore the right state. If the job's data must remain in a particular location, a cheaper remote machine cannot supply the booked service at all. If restarting takes longer than the recovery window, shutting down the idle spare removes capacity the customer was paying to have ready. The occupancy report alone contains none of those obligations.
 
-The useful test is whether the change reduces resources for the same accepted service, including startup, checkpointing, restoration and the deadline. An alternative that saves energy but cannot restore progress in time has changed the product. That may be an acceptable renegotiation; it is not the original promise fulfilled more efficiently.
+The useful test is whether the change reduces resources for the same accepted service, including startup, checkpointing, restoration and the deadline. An alternative that saves energy but cannot restore progress in time has changed the product. The customer would have to agree to a different service.
 
-The aim is neither to keep every device busy nor to minimise electricity at any cost. It is to match installed capacity, operating states and available demand to useful work, while keeping the commitments that make the work worth doing. The fleet's quiet periods belong in that account, not outside it.
+Match installed capacity and operating states to the work customers actually have, including the commitments that make it worth doing. That calculation has to cover the quiet periods too.

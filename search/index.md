@@ -11,7 +11,7 @@ Page 1 of 8
 - [A portable model needs a runtime](https://rawthoughts.in/blog/a-portable-model-needs-a-runtime/)
 - [AI 101](https://rawthoughts.in/blog/ai-101/)
 - [About RawThoughts](https://rawthoughts.in/about/)
-- [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/)
+- [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/)
 - [Advice at the decision boundary](https://rawthoughts.in/collections/systems/learning-from-a-recommendation/a-recommendation-is-not-a-mandate/)
 - [An agent joins the team](https://rawthoughts.in/weave/an-agent-joins-the-team/)
 - [An imagined objection, a better question](https://rawthoughts.in/collections/systems/rehearsal-and-evidence/before-asking-an-imagined-audience/)

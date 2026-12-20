@@ -50,19 +50,19 @@ A common comparison can describe the outcome, required inputs, limits and eviden
 
 ## A local cache needs an honest horizon
 
-Keeping selected documentation locally can reduce repeated retrieval and support offline work. It also creates a horizon: the cache cannot know about a change it has not received. The answer needs to make that boundary visible rather than calling itself current because it is available. A saved copy can identify the exact words used in an earlier decision; it cannot establish that the provider still follows them. Matching a file’s hash establishes that the bytes match, not that two differently described services mean the same thing.
+Keeping selected documentation locally saves repeated lookups and lets you work offline. Show which copy you used and when it was last refreshed. That tells you which wording you relied on. Check the provider’s current terms and behaviour before relying on it again. A file hash can confirm that the bytes match. Comparing what two services mean takes more work.
 
 **Caution**
 
 **A cache can disclose more than it should.** Public access is not automatically permission to redistribute a documentation corpus. Internal specifications stay with the audience and use they were written for. Search analytics can reveal the work a team is considering even when no secret is present in the indexed text.
 
-A selected, versioned subset can still be valuable. The developer can inspect the original passage beside the comparison, reuse it offline within its permitted audience and see when a material premise needs checking again. The cache earns its place by making that evidence easier to work with, rather than by presenting an unobserved provider as current.
+A selected, versioned subset can still be valuable. The developer can inspect the original passage beside the comparison, reuse it offline within its permitted audience and see when a material premise needs checking again.
 
 <a id="recommendation-should-stop-before-the-effect"></a>
 
 ## Recommendation should stop before the effect
 
-Producing an example request or a testing collection can cross from explanation towards execution. The assistant must still know whether the caller may disclose the inputs, use the credential and perform the effect. Discovery establishes none of those permissions. That connects this small integration problem to the larger questions behind [Scope](https://rawthoughts.in/scope/), which brings the context a task needs, and [Counsel](https://rawthoughts.in/counsel/), which judges where rules leave a choice. Relevant evidence can support a recommendation without widening the task or giving the recommender control of the action. Neither product is the API-discovery assistant this essay imagines; each has its own job.
+Producing an example request or a testing collection can cross from explanation towards execution. The assistant must still know whether the caller may disclose the inputs, use the credential and perform the effect. Discovery establishes none of those permissions. That connects this small integration problem to the larger questions behind [Scope](https://rawthoughts.in/scope/), which brings the context a task needs, and [Counsel](https://rawthoughts.in/counsel/), which judges where rules leave a choice. Relevant evidence can support a recommendation without widening the task or giving the recommender control of the action.
 
 <a id="a-better-integration-decision"></a>
 
@@ -70,4 +70,4 @@ Producing an example request or a testing collection can cross from explanation 
 
 The useful test is whether a comparison tied to its sources reduces wrong integrations, missed constraints or unnecessary investigation for a defined set of tasks. It needs a competent developer doing the same tasks by hand to compare against, and examples where the right answer is to recommend nothing. A large catalogue or a fluent generated explanation cannot settle that test.
 
-That gives the assistant a concrete ambition. For a serviceability task it might eliminate an address-search API, explain why a courier API needs an account-specific agreement and leave two suitable contracts for a developer to examine. The value lies in the wrong turn avoided and the constraint understood: the developer can now decide how to answer the application's question, rather than merely which endpoint resembles its words.
+That gives the assistant a concrete ambition. For a serviceability task it might eliminate an address-search API, explain why a courier API needs an account-specific agreement and leave two suitable contracts for a developer to examine. Now the developer knows which wrong turn to avoid and which constraint to check.

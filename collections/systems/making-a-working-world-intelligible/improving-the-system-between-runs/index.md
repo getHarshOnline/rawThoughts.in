@@ -41,7 +41,7 @@ The new model might follow the extra instruction differently, or spend its effor
 
 Natural-language procedures are more than wrappers around a model. They can specify an order of inspection, preserve a distinction, add a useful stopping condition or remove a distracting step. Editing them changes what the agent does, even though the only thing edited is text.
 
-[Microsoft's SkillOpt](https://github.com/microsoft/SkillOpt) explores this text-space approach with a frozen target model, trajectory-driven edits and validation-gated candidates. That is a useful mechanism to investigate, with no guarantee that a procedure will transfer to a different task or harness. A candidate can overfit the recurring mistake that inspired it, and an instruction that helps one class of case can damage another.
+[Microsoft's SkillOpt](https://github.com/microsoft/SkillOpt) explores this text-space approach with a frozen target model, trajectory-driven edits and validation-gated candidates. Try the procedure on a different task or harness. A candidate can overfit the recurring mistake that inspired it, and an instruction that helps one class of case can damage another.
 
 In the document example, “always reject a changed definition” could remove some false comparisons while incorrectly rejecting a harmless renamed field. The useful procedure must help the agent determine the consequence of the change, rather than teach it a reflex. So what the agent already did well, and hard cases like the renamed field, belong in the evaluation alongside the failure the change targets.
 
@@ -49,7 +49,7 @@ In the document example, “always reject a changed definition” could remove s
 
 ## The comparison has a world around it
 
-The model and procedure are not the only things that determine performance. Available documents, tools, task definitions, runtime settings and the evaluator all affect what a configuration can do. If the revised procedure receives a clearer document or a more forgiving evaluator, its apparent gain cannot be assigned to the procedure alone.
+Available documents, tools, task definitions, runtime settings and the evaluator all affect what a configuration can do. If the revised procedure receives a clearer document or a more forgiving evaluator, its apparent gain cannot be assigned to the procedure alone.
 
 So Pale's design starts an adaptive branch from a fixed account of the conditions that matter. The search for candidates may inspect a defined set of training cases and use feedback to decide where to look next. Validation helps choose among candidates; [a later held-out evaluation](https://causality.in/reckon/) (on Causality) asks whether the selected candidate still helps. Reusing that final evaluation repeatedly as search feedback changes its role: it is no longer an untouched comparison.
 
@@ -59,9 +59,9 @@ The operational cost matters too. A procedure that reduces mistakes by doubling 
 
 <a id="a-successor-rather-than-a-moving-target"></a>
 
-## A successor, rather than a moving target
+## Putting the change into use
 
-Once a candidate has earned adoption, it can become a distinct released configuration. Pale compiles that successor outside the live path, accepts the intended change and lets new sessions use it. Existing sessions keep the configuration under which their work began. A rollback then has an identifiable previous state, rather than an approximation of instructions that have since edited themselves.
+Once a candidate has earned adoption, it can become a distinct released configuration. Pale compiles that successor outside the live path, accepts the intended change and lets new sessions use it. Existing sessions keep the configuration under which their work began. If you roll back, you know exactly which instructions you’re restoring.
 
 That is also how later evidence stays useful. An improved result can be traced to the configuration that produced it; a new failure can be compared with the earlier one. Source material used for work still needs permission for its particular learning use, so a broadly useful procedure cannot quietly contain a client's private case.
 

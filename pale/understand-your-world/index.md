@@ -18,7 +18,7 @@ A new coding session begins with a familiar job: explain the project, point the 
 
 Start with either task using a local source build:
 
-- [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/). Review what Pale proposes for Codex or Claude Code, then install it alongside the instructions you already keep there.
+- [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/). Review what Pale proposes for Codex or Claude Code, then install it alongside the instructions you already keep there.
 - [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/). Find what applies to a project and compare a proposed edit before changing files.
 
 **Note**
@@ -89,7 +89,7 @@ PaleUniverse connects the picture of your world to the source that describes it,
 
 ## Build an integration
 
-To embed or extend Pale, read the [developer architecture](https://docs.rawthoughts.in/pale/architecture) or [choose an SDK](https://docs.rawthoughts.in/pale/sdks). For the first repository task, return to [adding coding instructions](https://rawthoughts.in/pale/materialize-repository-guidance/) with a repository you control.
+To embed or extend Pale, read the [developer architecture](https://docs.rawthoughts.in/pale/architecture) or [choose an SDK](https://docs.rawthoughts.in/pale/sdks). For the first repository task, return to [adding review instructions](https://rawthoughts.in/pale/materialize-repository-guidance/) with a repository you control.
 
 
 Reading path: [Pale](https://rawthoughts.in/pale/) > [Introduction to Pale](https://rawthoughts.in/pale/understand-your-world/)

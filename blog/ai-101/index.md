@@ -20,9 +20,9 @@ AI is a broad field concerned with making machines perform tasks associated with
 
 Suppose a process has a hundred rules. You can write routines that say, “If this condition holds, do that.” An expert system can represent knowledge through such rules and reason with them. But as the exceptions accumulate, maintaining all the combinations becomes a serious job. Can the system learn something from examples instead of requiring us to specify every distinction ourselves?
 
-That is the attraction of machine learning, and it did not suddenly replace rules in the 1990s: learning systems and rule-based systems have long, overlapping histories. Arthur Samuel was already publishing work on learning to play checkers in 1959.<sup><a id="fnref-note-686973746f7279"></a>[1](#fn-note-686973746f7279)</sup> They also coexist inside ordinary applications. A learned model may recognise the request; a written rule may decide whether the account is permitted to act on it.
+That is the attraction of machine learning. Learning systems and rule-based systems coexisted long before the 1990s. Arthur Samuel was already publishing work on learning to play checkers in 1959.<sup><a id="fnref-note-686973746f7279"></a>[1](#fn-note-686973746f7279)</sup> The two approaches coexist inside ordinary applications. A learned model may recognise the request and a written rule may decide whether the account is permitted to act on it.
 
-A decision tree gives us one way of learning a set of distinctions from data. A small tree can be easy to follow. Other models represent the problem differently, and the trade-offs depend on the task. Neural networks are a particularly flexible family. Their terminology borrows from brains, but they are mathematical systems, not miniature biological brains running inside a computer.
+A decision tree gives us one way of learning a set of distinctions from data. A small tree can be easy to follow. Other models represent the problem differently, and the trade-offs depend on the task. Neural networks are a particularly flexible family. They're mathematical systems that borrow some of their vocabulary from biology.
 
 <a id="start-with-a-curve-in-a-spreadsheet"></a>
 
@@ -40,7 +40,7 @@ Both curves fit the three invented observations exactly. The straight line is $2
 
 A neural network is also a function with adjustable parameters, usually called weights. Training changes those parameters to improve an objective on examples. Layers let the network build complex transformations, often over far more dimensions than we can draw on a sheet of paper. For classification, the result can define boundaries between categories. For other tasks it might predict a number or the probabilities of possible next tokens.
 
-This is what I mean by a function approximator. It gives us a useful starting point without pretending the entire subject is a spreadsheet trendline. The important question is how well the learned function behaves on the cases we actually need, including ones it has not seen before.
+That’s what I mean by a function approximator. How well does the learned function work on the cases we actually care about, including ones it has never seen?
 
 <a id="from-recognising-things-to-generating-them"></a>
 
@@ -54,7 +54,7 @@ Generative models learn patterns that let them produce new outputs: text, images
 
 The excitement after 2022 came partly from how accessible generation became. People could ask for a draft, a picture or a piece of code and receive something they could immediately inspect and use. A capability previously encountered through specialist software became an entrance to many kinds of work.
 
-That is real economic possibility. It also raises the next question: does the generated thing actually satisfy the task? Producing a plausible answer is not evidence that all the decisions required for the job were made correctly. The distinction is where much of the engineering begins.
+That is a real economic possibility. Now, did the system get all the decisions behind that very plausible answer right? Much of the engineering begins there.
 
 <a id="what-are-llms-and-gpts"></a>
 
@@ -64,9 +64,9 @@ A language model assigns probabilities to sequences of tokens. A token may repre
 
 An autoregressive language model generates by repeatedly selecting a next token from the distribution it computes for the preceding context. The choice becomes part of the context for the next step. A large language model applies this sort of language modelling at scale; different model families organise the computation differently.
 
-GPT expands to *Generative Pre-trained Transformer*. The Transformer architecture was introduced in 2017. Its attention mechanism lets representations draw on other positions in a sequence. GPT uses a decoder-style Transformer to predict continuations, rather than being the encoder side of the original encoder–decoder design.<sup><a id="fnref-note-7472616e73666f726d657273"></a>[2](#fn-note-7472616e73666f726d657273)</sup>
+GPT expands to *Generative Pre-trained Transformer*. The Transformer architecture was introduced in 2017. Its attention mechanism lets representations draw on other positions in a sequence. The original Transformer paired an encoder with a decoder. GPT uses a decoder-style Transformer to predict continuations.<sup><a id="fnref-note-7472616e73666f726d657273"></a>[2](#fn-note-7472616e73666f726d657273)</sup>
 
-Pre-training develops broad capability from a large body of data. Later training can adapt how a model responds to instructions or particular tasks. The architecture, pre-training and later adaptation all contribute; the letters in the name are not a recipe that makes any chat system reliable.
+Pre-training develops broad capability from a large body of data. Later training can adapt how a model responds to instructions or particular tasks. What you see in a chat owes something to the architecture, the pre-training and that later adaptation.
 
 <a id="and-diffusion-models"></a>
 
@@ -76,7 +76,7 @@ Diffusion takes another route to generation. During training, noise is added to 
 
 A generative adversarial network, or GAN, takes a third route: a contest between a generator and a discriminator. Predicting the next token, denoising and that contest are three ways of organising a generative problem.
 
-The broad attraction is familiar: learn enough structure from the data to make something new. Whether the new thing has the right fingers, the intended words or continuity with the previous video frame is a further question. A method for generating an image does not supply a guarantee about every detail in it.
+The attraction is familiar. Learn enough structure from the data to make something new. Now count the fingers, read the words or see what happens to the same face in the next frame.
 
 <a id="what-are-agents"></a>
 
@@ -84,7 +84,7 @@ The broad attraction is familiar: learn enough structure from the data to make s
 
 An AI application can call a model once and return the answer. It can also place the model inside a larger operation: inspect a request, choose a tool, examine what came back and decide what to do next. “Agent” is commonly used for systems in that latter territory, although people use the word at different levels of ambition.
 
-An agent is not another kind of neural network by definition. It is an arrangement of model calls, state, tools and control over what happens next. Some workflows prescribe the steps in advance. Others let a model choose among allowed actions. More freedom changes what the application has to check; it does not automatically make it more useful.
+An agent brings together model calls, state, tools and some control over what happens next. Some workflows prescribe the steps in advance. Others let a model choose among allowed actions. Each choice you hand over changes what the application has to check.
 
 Think of an operating system coordinating processes, memory and access to resources. An agent framework coordinates activities, their context and their access to tools. We still have to check what those activities produce and what happens when one fails.
 
@@ -94,7 +94,7 @@ Think of an operating system coordinating processes, memory and access to resour
 
 RAG stands for *retrieval-augmented generation*. The application retrieves information and provides it to the model as part of the material it can use when generating an answer.<sup><a id="fnref-note-726167"></a>[4](#fn-note-726167)</sup> The information might be a product manual, a policy or a record that was never included in the model's training.
 
-In the OS analogy, retrieval is a little like bringing information in through input/output, while the model's context is a kind of working space. Neither is a perfect equivalence. A context window is not a general-purpose memory store, and placing a document in it does not update the model's weights.
+In the OS analogy, retrieval is a little like input/output and the model's context window is its working space. Put a document there and the model can use it for this request. Its weights stay the same.
 
 Imagine asking which payment terms apply to a purchase. The application first needs the relevant agreement and version. It may retrieve passages, ask a model to interpret them, then check or present the answer. The retrieval can select the wrong agreement. The interpretation can be wrong even when the right passage arrives. Each step has a job, and each can fail in a different way.
 
@@ -108,7 +108,7 @@ It is the work of giving a model instructions, context and examples that help it
 
 “Give me the answer as a Markdown table with these three columns” is more specific than “make it readable”. A relevant example can clarify what belongs in a column. A request to identify missing information can be better than quietly encouraging the model to fill every gap.
 
-The effect depends on the model and the task. “Markdown” is not a magic word that activates a known table-making compartment. If a particular format matters, the application can validate it and handle a failure. A prompt is part of that arrangement, not a substitute for the checks.
+The effect depends on the model and the task. “Markdown” is not a magic word that activates a known table-making compartment. If a particular format matters, the application can validate it and handle a failure. The prompt asks for the format. The check tells you whether you got it.
 
 In 2024 I wondered whether prompt engineering as a separate profession might disappear as quickly as it had appeared. Predictions here are wobbly. The more durable problem is communicating the task clearly enough and checking whether the system did it.
 
@@ -122,7 +122,7 @@ An embedding maps an object, such as a token, passage or image, to such a vector
 
 The dimensions do not necessarily have convenient labels such as “nose”, “colour” and “trustworthiness”. Nor does every embedding have the same number of dimensions. The representation and the distance measure are part of a particular model and task.
 
-My nose and your nose might land near one another in a space useful for recognising noses. If horse poop lands nearby too, I would quite reasonably question whether we had learned the distinction we needed. There is no universal distance of `0.00001` at which a model decides those things are equivalent. The point is that closeness in a learned representation is not the same as a human judgement that two things should be treated alike.
+My nose and your nose might land near one another in a space useful for recognising noses. If horse poop lands nearby too, I would quite reasonably question whether we had learned the distinction we needed. There is no universal distance of `0.00001` at which a model decides those things are equivalent. We still have to decide which neighbours deserve the same treatment.
 
 The model operates on the representation it has. Our job includes testing whether that representation preserves what the use requires.
 
@@ -148,7 +148,7 @@ Explainability asks a different question: what account helps us understand the b
 
 Controllability concerns what we can deliberately influence: permitted actions, available information, selected versions, checks and interventions. Alignment addresses whether behaviour follows the goals and constraints it is intended to serve. These are related fields, each much larger than this paragraph. Seeing the work helps us investigate it; an explanation helps us judge it; a control gives that judgement somewhere to go.
 
-There is a useful technical distinction here. A neural network can compute a repeatable output under fixed inputs and execution conditions. Sampling can introduce variability, and changing context or tools can change the result. But even a perfectly repeatable answer can be wrong. Reliability is not solved merely by making the system say the same thing twice.
+A neural network can compute a repeatable output under fixed inputs and execution conditions. Sampling can introduce variability, and changing context or tools can change the result. You can also get the same wrong answer every time.
 
 <a id="fine-tuning-science-or-art"></a>
 
@@ -158,11 +158,11 @@ Pure art, obviously. Just kidding.
 
 Suppose a pre-trained model has useful general capability but struggles with the task's specialised language or expected responses. Fine-tuning continues training from that model using examples and objectives chosen for the adaptation.
 
-Full fine-tuning can update all trainable weights; parameter-efficient methods update a smaller set or add a limited adaptation. LoRA, for example, keeps the original weights fixed while learning low-rank updates.<sup><a id="fnref-note-6c6f7261"></a>[7](#fn-note-6c6f7261)</sup> Changing a prompt is not the same operation as changing weights.
+Full fine-tuning can update all trainable weights. Parameter-efficient methods update a smaller set or add a limited adaptation. LoRA, for example, keeps the original weights fixed while learning low-rank updates.<sup><a id="fnref-note-6c6f7261"></a>[7](#fn-note-6c6f7261)</sup> Editing a prompt leaves the weights alone.
 
 The practical judgement is in preparing representative examples, choosing what to optimise and deciding what counts as improvement. You try something, inspect the results, double down or change direction. A subject expert may notice that the answer uses the wrong definition even when a general quality score looks healthy.
 
-That feedback has to become something useful: a corrected example, a clearer source, a changed evaluation or a candidate training run. Not every correction should immediately retrain the model or replace the version serving customers; before one does, test the candidate against the failures that motivated it and the behaviour worth preserving. The art is in the judgement; the comparison still needs evidence.
+That feedback might give you a corrected example, a clearer source, a changed evaluation or a reason to try another training run. Before you replace the model serving customers, test the candidate on the failures that prompted the change and the behaviour you want to keep.
 
 <a id="the-piece-of-the-model-i-actually-need"></a>
 
@@ -196,7 +196,7 @@ This is why I kept returning to explanation and control. We need to know what ca
 
 When model weights and tools are available, more people can experiment, adapt and build. Hugging Face helped make that activity easier to find and share. The analogy to GitHub is useful: a place where work becomes accessible to others, rather than an isolated result behind one interface.
 
-But “open” needs care. Available weights, source code, training information and permitted uses are different dimensions. Mistral's original 7B release used Apache 2.0; other model releases use their own terms.<sup><a id="fnref-note-6f70656e2d6d6f64656c73"></a>[8](#fn-note-6f70656e2d6d6f64656c73)</sup> A downloadable file does not automatically make every model an open-source project in the same sense.
+When somebody says a model is “open”, what can you get? The weights? The source code? Information about the training? And what are you allowed to do with it? Mistral's original 7B release used Apache 2.0.<sup><a id="fnref-note-6f70656e2d6d6f64656c73"></a>[8](#fn-note-6f70656e2d6d6f64656c73)</sup> Check the terms for the release you intend to use.
 
 My economic reading in 2024 was that this was more than generosity. Compute, talent and data require capital and distribution. A company that reaches more users can gain more opportunities to improve its product and finance the next round. Open releases can be a way for other participants to weaken dependence on a dominant provider and build a different position in that market.
 
@@ -210,9 +210,9 @@ The stakes are larger than winning a benchmark. The question is who supplies the
 
 One route is to use a hosted model API. The provider operates the model; the application concentrates on the experience and the work around it. Another is to run a model whose weights are available, or develop one. That gives the team different control and different operating obligations. Applications can also combine these routes.
 
-In either case, someone still maintains the configuration, sources, access, checks and feedback. An orchestration framework can help organise that work. Merely placing a model inside an “agent” does not give it a learning process or prove that its actions are safe.
+In either case, someone still maintains the configuration, sources, access, checks and feedback. An orchestration framework can help organise that work. How the agent learns and which actions it can safely take still need working out.
 
-This brings the subject expert back into the picture. They may recognise the mistake immediately, while the engineering team has to work out which source, step or model behaviour produced it. The useful system lets those contributions meet. Better tokens and feedback matter because they carry relevant information; data quality does not make architecture, access control or careful evaluation disappear.
+This brings the subject expert back into the picture. They may recognise the mistake immediately, while the engineering team has to work out which source, step or model behaviour produced it. Better tokens and feedback give the team more to work with. They still have to design the system, control access and evaluate the result.
 
 <a id="our-attempt-with-yojn"></a>
 
@@ -220,17 +220,17 @@ This brings the subject expert back into the picture. They may recognise the mis
 
 At DAO Studio we built [YojnAI](https://daostudio.in/yojnai/) (on DAO Studio) around that problem: compose an application, inspect its intermediate work and let feedback inform a deliberate improvement. Agents combined models and tools; checked playbooks arranged their work; an application supplied the organisation's connections and context.
 
-The design associated traces and feedback with particular agents and versions. It paired model snapshots and improvement work with ways for a domain expert to inspect a step, explain what was wrong and compare a candidate change. That was our practical approach to making the application more decomposable. It did not extract a self-contained skill from arbitrary neural weights or solve the stronger research question above.
+In our design, traces and feedback belonged to particular agents and versions. We paired model snapshots with ways for a domain expert to inspect a step, explain what was wrong and compare a candidate change. We could take the application apart that way. How to lift one skill out of the model’s weights was still an open question.
 
 Callbacks and retained intermediate state mattered because the person needed to reach the work while it was happening, rather than receive only a final answer. If one part needed correction, the useful information from another part should remain available. The public [composition account](https://daostudio.in/yojnai/compose-inspect-and-improve/) (on DAO Studio) develops that mechanism, and [the review walkthrough](https://daostudio.in/yojnai/review-a-disputed-answer/) (on DAO Studio) follows a disputed result into an improvement decision.
 
 The aim was to explain enough of the operation to the person who knew the subject. They should not have to learn the mathematics of the model before pointing out that it had used the wrong payment term. Evaluation and version choice were intended to make that correction more useful than a complaint collected in a log.
 
-For the finance team funding the application, the related question was what the improvement bought. Consider the illustration of roughly $1.70 an hour of compute for a smaller adapted model rather than paying for a much larger one.
+For the finance team footing the bill, what did that improvement buy? Take my 2024 example. Suppose you could run a smaller, adapted model for roughly $1.70 an hour in compute. How would that compare with paying for a much larger one?
 
 **Note**
 
-**The conditions behind the cost.** That figure is a 2024 illustration. Request length, throughput, hardware, quality and operating work determine the actual comparison. Self-hosting also leaves real infrastructure and service costs; the absence of a per-token API bill does not make use free.
+**What goes into the bill?** Compare the hardware and service costs at the request length, throughput and quality you need. When you host the model yourself, include the work of running it.
 
 The intended shift was to spend more effectively on the people and evidence that improved the task, with a clearer view of what the compute was doing. [Where the application and its data actually run](https://daostudio.in/blog/follow-the-data/) (on DAO Studio) remains a separate part of that choice.
 
@@ -242,7 +242,7 @@ My expectation in June 2024 was that many constraints we were carefully engineer
 
 Retrieval, for example, helps an application select useful information within context and cost constraints. Larger context alone would not settle source quality or access, but it could change some of the trade-offs that made a particular retrieval arrangement attractive.
 
-Imagine a thousandfold efficiency improvement allowing a model a hundred times larger to use a tenth of the resources. Under a simple proportional model, the arithmetic is $100 / 1{,}000 = 0.1$. That calculation describes the possibility I had in mind; it is not a measured gain, a timetable or a guarantee that latency follows the same ratio.
+Imagine a thousandfold gain in efficiency. How much compute would a model a hundred times larger need? With simple proportional scaling, a tenth as much, $100 / 1{,}000 = 0.1$. How long you’d wait for an answer is another question.
 
 I expected some AI services eventually to feel free to the user, as search and social media often do, with other business models paying for them. Useful capability would become easier to obtain, while distinctive data about the problem could become more valuable. New policies and energy demands would follow the changing use.
 
@@ -254,7 +254,7 @@ My larger expectation was that progress on decomposability would eventually let 
    
    <a id="fn-note-686973746f7279"></a>
    
-   IBM's [account of its early game-playing research](https://www.ibm.com/history/early-games) describes Samuel's checkers work. Machine learning was already an established research term decades before the 1990s; rule-based and learned approaches are not consecutive, mutually exclusive eras. [↩](#fnref-note-686973746f7279)
+   IBM's [account of its early game-playing research](https://www.ibm.com/history/early-games) describes Samuel's checkers work. [↩](#fnref-note-686973746f7279)
 
 2. 
    
@@ -290,10 +290,10 @@ My larger expectation was that progress on decomposability would eventually let 
    
    <a id="fn-note-6c6f7261"></a>
    
-   Hu and colleagues, [*LoRA: Low-Rank Adaptation of Large Language Models*](https://arxiv.org/abs/2106.09685), 2021. Its smaller trainable updates are one adaptation method; fine-tuning as a category is not restricted to a model's final layers. [↩](#fnref-note-6c6f7261)
+   Hu and colleagues, [*LoRA: Low-Rank Adaptation of Large Language Models*](https://arxiv.org/abs/2106.09685), 2021. [↩](#fnref-note-6c6f7261)
 
 8. 
    
    <a id="fn-note-6f70656e2d6d6f64656c73"></a>
    
-   Mistral's [September 2023 release announcement](https://mistral.ai/news/announcing-mistral-7b/) identifies the original Mistral 7B licence as Apache 2.0. The statement concerns that release, not every model subsequently published by the company. [↩](#fnref-note-6f70656e2d6d6f64656c73)
+   Mistral's [September 2023 release announcement](https://mistral.ai/news/announcing-mistral-7b/) identifies the original Mistral 7B licence as Apache 2.0. [↩](#fnref-note-6f70656e2d6d6f64656c73)

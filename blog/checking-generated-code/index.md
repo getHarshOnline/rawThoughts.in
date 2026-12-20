@@ -44,7 +44,7 @@ The first assertion succeeds for the wrong reason: nothing in that check connect
 
 **Note**
 
-**What this check leaves open.** It does not check that the caller's list stayed unchanged or that a fresh list was allocated; those promises need observations of the call itself. Nor is it a termination argument or a proof about every execution of the function that produced it.
+**Check the call as well as the output.** Observe the call to see whether it leaves the input untouched and returns a fresh list. Termination and correctness across all executions require separate arguments.
 
 The constructed example shows a problem in the requirement before any tool is chosen. [Dafny's official guide](https://dafny.org/dafny/OnlineTutorial/guide) develops the same distinction through preconditions and postconditions: a nonnegative result alone does not sufficiently specify an absolute-value function. Verification establishes the written conditions, so those conditions have to capture the computation the caller actually needs.
 
@@ -62,9 +62,9 @@ A generated artifact can pass several checks without those checks answering the 
 | Formal verification | The declared properties hold within the selected semantics and proof assumptions | Whether those properties capture the actual requirement |
 | Operational qualification | The selected system met its criteria in the observed setting | Other configurations, environments and future conditions |
 
-These are not five grades on one confidence scale. They are different obligations. A compiler error cannot be dismissed because tests looked plausible; a proof cannot compensate for a requirement that permits the wrong result.
+Each check answers a different question. Even a promising set of tests leaves you with a compiler error to fix. A proof can satisfy a requirement that permits the wrong result.
 
-Even the word "verification" needs its object. LLVM's verifier checks that an LLVM module is well formed, including structural conditions beyond what its parser accepts.<sup><a id="fnref-note-6c6c766d"></a>[1](#fn-note-6c6c766d)</sup> That is valuable compiler infrastructure. It is not a proof that a user wanted this computation or that every memory access is safe.
+Even the word "verification" needs its object. LLVM's verifier checks that an LLVM module is well formed, including structural conditions beyond what its parser accepts.<sup><a id="fnref-note-6c6c766d"></a>[1](#fn-note-6c6c766d)</sup> Memory safety and the user’s intent each need their own checks.
 
 <a id="independence-is-a-control-boundary"></a>
 
@@ -86,7 +86,7 @@ This question already has a research setting. [Clover](https://theory.stanford.e
 
 Mathematical integers and fixed-width machine integers obey different arithmetic rules. A specification that ignores overflow may be adequate for comparisons but inadequate for an implementation that subtracts two values to compare them. The translation into machine code must preserve the behaviour the proof establishes.
 
-Likewise, proving a return-value property does not automatically establish termination, a memory bound, an acceptable runtime or harmless behaviour in surrounding code. A precondition may rule out inputs that a real caller still supplies. An external library or unchecked escape hatch may sit outside the verified fragment. Those boundaries are part of the result, not footnotes to remove after the badge turns green.
+Likewise, proving a return-value property does not automatically establish termination, a memory bound, an acceptable runtime or harmless behaviour in surrounding code. A precondition may rule out inputs that a real caller still supplies. An external library or unchecked escape hatch may sit outside the verified fragment.
 
 A small fragment of the language, one the checker explicitly supports, makes this approach testable. Its semantics can be stated, its failures inspected and its checks compared with ordinary development without executing unknown generated artifacts in an uncontrolled environment. Extending that fragment then becomes a concrete question about which new constructs the contract and checking system can faithfully handle.
 

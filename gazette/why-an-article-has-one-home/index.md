@@ -14,15 +14,15 @@ An article can answer more than one reader's question without becoming several c
 
 ## One placement, more than one way to arrive
 
-In Gazette's editorial model, an article has one structural placement. It can stand alone, belong directly to a collection or subcollection, or occupy a step in a journey within one of those collections. That choice says where its argument is developed, not every place where its argument might be useful.
+In Gazette's editorial model, an article has one structural placement. It can stand alone, belong directly to a collection or subcollection, or occupy a step in a journey within one of those collections.
 
-A collection gathers work around a shared question. Subcollections give a deeper inquiry room to develop without losing its relationship to the larger one. A journey within that inquiry makes an authored reading order explicit. Membership and order have different jobs: grouping related arguments does not, by itself, tell a reader which premise comes first.
+A collection gathers work around a shared question. A subcollection lets you pursue one part of that question in depth. When one argument supplies a premise for the next, the author can put them in reading order as a journey.
 
-The procurement journey might begin with the workload, move to the capacity promise and end with accepted output. If our cost article belongs to that journey, a serving discussion can still refer readers to it after explaining batching and latency. The reference creates another way to arrive, not a second membership. The serving discussion can explain why the detour matters and where to resume.
+The procurement journey might begin with the workload, move to the capacity promise and end with accepted output. If our cost article belongs to that journey, a serving discussion can still refer readers to it after explaining batching and latency. The link gives readers a second way in. The serving discussion can explain why the detour matters and where to resume. The article still belongs to the procurement journey.
 
-That is why a journey is not just a collection sorted by date. The order carries an editorial argument. A later article can supply a premise that the reader needs first; an older article can become the final comparison. When order is meaningful, it deserves an authored decision rather than a filename convention.
+A later article might supply the premise a reader needs first. An older one might make the best final comparison. The person arranging the journey can see that relationship even when the dates and filenames suggest a different order.
 
-An independent blog article has its place too. Not every useful thought needs a series, and one short page needs no collection built around it just for navigation. The structure should express the work's actual depth.
+A short article that stands on its own can go straight on the blog.
 
 There is an example in this publication. [Serving tokens is a service problem](https://rawthoughts.in/blog/serving-tokens-is-a-service-problem/) stands alone. [Useful compute](https://rawthoughts.in/collections/useful-compute/) refers to it because request arrivals and accepted outputs affect a compute purchase. The article about [runtime portability](https://rawthoughts.in/blog/a-portable-model-needs-a-runtime/) reaches it through a different question: what happens to live memory and scheduling when the backend changes? Neither reference makes the serving article a chapter of something else. Its argument stays at one address, and each surrounding question gives the reader a different reason for arriving.
 
@@ -51,7 +51,7 @@ rich-documents/
 
 Gazette brings the saved notebook and declared resource into the same article. A reader can study the complete calculation or change the selected subset without arriving at a competing version of the guide. The controls leave the saved result intact, and the table remains readable without them. A `notes.md` companion can similarly extend an article with a longer derivation under the same identity. These files do different jobs within one authored work; they add no articles or collection memberships.
 
-The pattern also works across publications. A personal essay can lead into a formal treatment of a question; a technical account can lead into its economic consequences. Each publication can frame the connection in its own voice, while the destination gives the other argument room to develop. A useful crossing tells the reader what they will find there, not merely that the two pages mention similar things.
+The same goes for a link between publications. A personal essay can lead into a formal treatment of the question. A technical account can lead into its economic consequences. Each publication can tell its readers, in its own voice, what they’ll find at the other end.
 
 <a id="the-structure-must-reach-every-reader"></a>
 

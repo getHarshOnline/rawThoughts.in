@@ -62,7 +62,7 @@ Waiting for a website to do the work of a relationship is the problem. “We hav
 
 Ads give you a more visible mechanism to buy that arrival. They can also make an agency's growth model easier to sell: spend this, measure that, iterate. My argument in 2023 was that ads were becoming more expensive and harder to crack. A black box controlled by a platform remains a black box controlled by a platform. You pay to take part in somebody else's system, under conditions you do not fully control.
 
-Consider an agency proudly presenting a 7% conversion rate from that black box. Are you kidding me? I don't blame them. It's friggin hard. The figure was a rhetorical example, not an industry benchmark or a universal target. Its denominator and the value of the conversion would matter enormously in a real engagement.
+Imagine an agency proudly presenting a 7% conversion rate from that black box. Are you kidding me? I don't blame them. It's friggin hard. But 7% of what? And what was each of those conversions worth to you?
 
 Organic growth is harder again, and harder to price as a service. You cannot just promise to buy a predictable amount of someone else's distribution. You have to make work that people choose to encounter, recognise and return to.
 

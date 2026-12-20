@@ -12,7 +12,7 @@ A request to create a ticket leaves the caller, and the connection fails before 
 
 A retry feels like the natural repair because it makes the interface move again. But a new request can create a second ticket while leaving the first unexplained. Before trying again, the caller needs to find out whether the provider created the first ticket, or keep that question open if it cannot find out.
 
-A log saying "timeout" tells us what happened to the connection, not what happened to the ticket. The same uncertainty appears in a payment, a deployment or a booking, though duplication has different consequences in each. Recovery therefore begins with the original request and the provider's state, rather than a fresh attempt whose apparent success could hide both effects.
+A log saying “timeout” describes the connection. The ticket could be sitting in the provider’s queue. A payment, deployment or booking can leave you with the same uncertainty and very different costs if you duplicate it. Start with the original request and check the provider’s state.
 
 <a id="an-identity-helps-only-if-the-provider-honours-it"></a>
 
@@ -20,7 +20,7 @@ A log saying "timeout" tells us what happened to the connection, not what happen
 
 A stable request identity can let a provider recognise repeated delivery of the same request, under a contract stating what is deduplicated, for how long and in which scope. When the outcome is ambiguous, a read-only lookup of that original request can turn the caller's uncertainty into a useful observation: it confirms the effect, shows it was not applied or leaves the case open for another kind of reconciliation.
 
-Suppose the caller records request `create-42` before sending it. The provider creates ticket `T-19`, but the reply is lost. Reading back `create-42` can reveal `T-19` if the provider supports that lookup. The useful next step is now to inspect that ticket, not to create `T-20`. If lookup is unavailable or inconclusive, the caller still has an unresolved request; a fresh identifier would conceal rather than settle it.
+Suppose the caller records request `create-42` before sending it. The provider creates ticket `T-19`, but the reply is lost. Reading back `create-42` can reveal `T-19` if the provider supports that lookup. Inspect that ticket. If the lookup is unavailable or inconclusive, keep the request open. Start again with a fresh identifier and you risk creating `T-20` as well.
 
 Give this fictional provider a more precise contract: it retains a create request's deduplication record for twenty-four hours, within the same account, and requires the same semantic body for a repeated key. Its ticket index is eventually updated. Under those terms, the caller can come back with one of three observations:
 
@@ -46,7 +46,7 @@ An unresolved effect needs an accountable place to remain open. Ending a session
 
 ## A recovery record is not accepted completion
 
-Confirming that the ticket exists resolves the question of whether the create effect happened. It does not establish that the ticket is correct or that the broader workflow has achieved its purpose. [Delivery and acceptance](https://rawthoughts.in/collections/practice/two-meanings-of-done/) remain separate after reconciliation.
+You’ve found the ticket. Is it correct? Did it do what the team needed? [Delivery and acceptance](https://rawthoughts.in/collections/practice/two-meanings-of-done/) remain separate after reconciliation.
 
 [Pale's design](https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/architecture/) gives an unknown effect a durable place in the work still owed. The same obligation exists in a manual process. A person following up an uncertain ticket needs to know which request to investigate and what observation would settle it. Reliable recovery preserves that unfinished question across the interruption.
 

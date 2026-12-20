@@ -51,7 +51,7 @@ Follow the library test with a representative training step that includes the da
 
 If parts of each model layer need frequent exchanges, placing them across a slow boundary can impose that boundary repeatedly. If the work can be grouped so that most frequent exchanges stay local, a different division may perform better. But changing the division can increase memory, alter scheduling or create other communication.
 
-That is why [parallelism moves the bottleneck](https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/). A topology is not good in isolation. It is good for the ways the workload uses it. A procurement comparison should connect those two descriptions before deriving a completion time from a device count.
+That is why [parallelism moves the bottleneck](https://rawthoughts.in/collections/useful-compute/making-the-cluster-useful/parallelism-moves-the-bottleneck/). Before estimating completion time from a device count, find out which paths the workload uses and how often it uses them.
 
 <a id="the-job-is-the-final-test"></a>
 

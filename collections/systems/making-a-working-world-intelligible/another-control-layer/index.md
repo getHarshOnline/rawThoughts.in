@@ -26,11 +26,11 @@ The useful comparison therefore holds the job fixed. Both routes must perform th
 
 ## The difficult remainder
 
-Consider an illustrative workflow that opens a ticket in an external service. The create request is accepted, but its reply is lost. A durable local checkpoint can show where the caller stopped. It cannot, on its own, tell whether the remote ticket exists. The application may offer a lookup keyed by the original request; another provider may need reconciliation against a different record. The recovery depends on the actual effect contract, not the presence of a retry button.
+Suppose an external service accepts a request to open a ticket and the reply gets lost. A durable checkpoint tells you where the caller stopped. Does the ticket exist? One provider might let you look it up by the original request. With another, you may need to reconcile against a different record. Find out which guarantee you have before you hit retry.
 
 There is also a business boundary. A person may be allowed to recommend the ticket but not disclose the underlying customer material to its destination. A generic tool connection does not finish that domain-specific work. The existing stack may already express the rule adequately. If it does, a new layer gains nothing by redescribing it. If the rule is scattered across callers and repeatedly reconstructed, a shared contract might remove a costly source of error.
 
-That is the narrow opportunity against which a standalone [Pale](https://rawthoughts.in/pale/) should be tested: continuity of responsibility across independently owned systems, especially where an action's result is uncertain. [Reconciling a lost response](https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/) is a harder test than showing another successful call. It asks whether a person can recover the justified next step without rebuilding the incident from scratch.
+Here’s how I’d test [Pale](https://rawthoughts.in/pale/) on its own. When a request crosses between systems with different owners and the result is uncertain, can the person responsible work out what to do next without rebuilding the incident from scratch? [Reconciling a lost response](https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/) makes a harder test than another successful call.
 
 <a id="a-comparison-a-buyer-could-use"></a>
 

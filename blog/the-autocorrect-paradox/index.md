@@ -40,7 +40,7 @@ Calling the result a fancy autocomplete can sound dismissive. I don't mean it th
 
 Here is the recurring part: making the system fit the task.
 
-Across a decade of projects, the relevant data, the training choices and the adaptation kept mattering. “Fine-tuning” names one particular form of that work, further training an existing model. It is not a catch-all for everything done to a model, and it is not the sole reason a system succeeds. But the distance between a generally impressive model and one that behaves usefully in a particular setting kept bringing me back to it.
+Across a decade of projects, the data, the training choices and the adaptation kept mattering. One particular part of that work kept drawing me back. How much of the gap between a generally impressive model and one that did my job well could I close by training it further? That’s fine-tuning.
 
 The model gets almost accurate enough. Almost consistent enough. Almost ready for the person who isn't prepared to spend their day fixing its output. Another improvement moves the boundary, and a new application immediately asks something harder of it.
 
@@ -80,7 +80,7 @@ Take a thought experiment: can you write an objective definition of morality tha
 
 Some failures belong to the model. Others reveal a gap in how we have specified the work. If the people responsible cannot say what should happen in a case, the model has not been given a clear decision merely because the request arrived in a polished prompt.
 
-That does not mean every process can be reduced to exhaustive rules, or that a clearer document eliminates hallucination. It means the business has to own its choices. Skip a few of the PowerPoints. Get to the one-pagers that say what we do, why we do it and where a person needs to decide. A win for the process and operations nerds, finally.
+The business has to own those choices. There’ll still be exceptions and the model can still hallucinate. Skip a few of the PowerPoints. Get to the one-pagers that say what we do, why we do it and where a person needs to decide. A win for the process and operations nerds, finally.
 
 <a id="separation-of-church-and-state"></a>
 
@@ -110,23 +110,23 @@ A local model would still face the same pressure as the other four: useful work 
 
 ## Better tools under the hood
 
-These pressures pointed towards engineering and productisation that could sustain the field. They also returned me to a deeper question: can we articulate the relationships a model has learned well enough to know what an intervention will change? A useful statistical association and a causal account are not interchangeable. Better tools should help us examine that difference rather than conceal it beneath a more fluent answer.
+These pressures brought me back to a deeper engineering question. A model can learn a useful statistical association. Can we tell enough about the relationships it has learnt to know what will change if we intervene? That’s what I’d like better tools to help us work out.
 
 Data quality, feedback and deliberate adaptation were where I expected much of the practical work to land. [From a model answer to a useful product](https://getharsh.in/blog/an-ai-product-is-more-than-a-model/) (on getHarsh) follows the related product decision: what complete job are we promising the person who uses it?
 
-The autocorrect paradox is not a reason to stop. It is a reason to notice what keeps returning. The demonstration gets better, the expectations move, and the work around the model still needs doing. Time has a weird sense of humour.
+And there’s my autocorrect paradox again. The demonstration gets better, the expectations move, and the work around the model still needs doing. Time has a weird sense of humour.
 
 1. 
    
    <a id="fn-note-616c65786e6574"></a>
    
-   Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, [*ImageNet Classification with Deep Convolutional Neural Networks*](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf), 2012. Its classification result is a milestone in this account, not the beginning of machine learning. [↩](#fnref-note-616c65786e6574)
+   Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, [*ImageNet Classification with Deep Convolutional Neural Networks*](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf), 2012. [↩](#fnref-note-616c65786e6574)
 
 2. 
    
    <a id="fn-note-67796d"></a>
    
-   Greg Brockman and colleagues, [*OpenAI Gym*](https://arxiv.org/abs/1606.01540), 2016, describes a common interface to reinforcement-learning benchmark environments. It is distinct from the later Transformer architecture. [↩](#fnref-note-67796d)
+   Greg Brockman and colleagues, [*OpenAI Gym*](https://arxiv.org/abs/1606.01540), 2016, describes a common interface to reinforcement-learning benchmark environments. [↩](#fnref-note-67796d)
 
 3. 
    
@@ -138,4 +138,4 @@ The autocorrect paradox is not a reason to stop. It is a reason to notice what k
    
    <a id="fn-note-61646170746174696f6e"></a>
    
-   Long Ouyang and colleagues, [*Training language models to follow instructions with human feedback*](https://arxiv.org/abs/2203.02155), 2022, describes supervised demonstrations and reinforcement learning from ranked outputs. Its results support the importance of adaptation; they do not establish that fine-tuning accounts for a fixed percentage of every AI product's success. [↩](#fnref-note-61646170746174696f6e)
+   Long Ouyang and colleagues, [*Training language models to follow instructions with human feedback*](https://arxiv.org/abs/2203.02155), 2022, describes supervised demonstrations and reinforcement learning from ranked outputs. [↩](#fnref-note-61646170746174696f6e)

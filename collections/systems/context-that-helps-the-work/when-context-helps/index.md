@@ -22,7 +22,7 @@ The record establishes that the note was offered, consumed and mentioned. A sepa
 
 Those alternatives matter to learning. A model trained to predict what the current system retrieves can reproduce that system's habits, including its mistakes. A model trained on mentions can reward sources that are easy to quote. A model trained on consumption can favour attractive opening material over the quiet qualification that prevents an error. Each target is learnable; none is automatically the target we wanted.
 
-The record therefore needs the eligible alternatives and the information available when the choice was made, alongside the later use and outcome. An unselected item remains an unobserved alternative, not a failed source. The timing also matters: a feature known only after the task ended cannot explain a choice that must be made before it begins.
+Record the eligible alternatives and what was known at the time of the choice. Add use and outcome later. If the agent passed over a source, we still don’t know how it would have performed. And a feature we learnt about only after the task ended would have been unavailable when we needed to choose.
 
 For this task, a compact learning record would retain these separate observations:
 
@@ -46,11 +46,11 @@ The elementary obstacle survives that difference. In an inverse-propensity calcu
 
 ## A comparison small enough to understand
 
-One candidate need not be a neural model. A simple baseline can score an eligible item by recency times the logarithm of one plus its previous retrieval count. That rule gives a never-retrieved item zero even when it is fresh: a concrete cold-start behaviour to compare, rather than a vague claim that popular material is helpful. The recency function and the candidate-time counts, which are each item's retrieval count as it stood when the candidates were chosen, must be fixed for the experiment.
+Start with a simple rule. Multiply an eligible item’s recency by the logarithm of one plus its previous retrieval count. An item nobody has retrieved scores zero, however fresh it is. That gives us a specific cold-start problem to test. Fix the recency function and use each item’s retrieval count as it stood when the candidates were chosen.
 
-Scope's initial design, a scorer called A-MAC-lite, instead combines four parts: a starting weight for the kind of content, how recently the item was accessed, a novelty boost that declines as the item is retrieved again, and a multiplier from accepted reports that the item was used. That makes its preference inspectable, but does not turn the ranking into a probability of truth or usefulness. Four reports of use are not evidence that an item caused four successes. Neither access recency nor the score can restore an expired source to eligibility.
+Scope's initial design, a scorer called A-MAC-lite, instead combines four parts: a starting weight for the kind of content, how recently the item was accessed, a novelty boost that declines as the item is retrieved again, and a multiplier from accepted reports that the item was used. You can see why an item ranked highly. Four reports of use could push it up the list even if it never helped. Estimating how likely it is to be true or useful takes other evidence. An expired source stays ineligible whatever its score or last access time.
 
-A moving-average candidate goes further: it updates an item's utility from the credit a declared rule assigns and a declared outcome feature. It would make a preference based on reported use and an outcome-attribution rule compete on the same tasks. A mention, a controlled ablation (a rerun with the item removed) and an outcome the owner observed are different grounds for crediting an item; none should quietly replace the others. The task outcome remains a vector of observations. Reducing it to one feature is a particular experiment's choice, not a declaration that every successful task is worth one. A scorer that learns the wrong reduction can become very good at choosing context for the wrong objective.
+A moving-average candidate goes further: it updates an item's utility from the credit a declared rule assigns and a declared outcome feature. It would make a preference based on reported use and an outcome-attribution rule compete on the same tasks. A mention, a controlled ablation (a rerun with the item removed) and an outcome the owner observed are different grounds for crediting an item; none should quietly replace the others. The task outcome remains a vector of observations. Choosing one feature for an experiment means deciding which differences between outcomes the scorer will ignore. A scorer that learns the wrong reduction can become very good at choosing context for the wrong objective.
 
 A first experiment could hold the required product rule fixed and compare the optional context on a fixed set of tasks whose owners permit the experiment. One arm uses a simple recency-and-frequency score; another uses the proposed richer scorer. Both receive the same source population, task conditions and context budget. The required rule is not sacrificed to create an impressive token saving.
 
@@ -64,13 +64,13 @@ It also needs new situations. A scorer can learn one operator's language or reco
 
 ## A memory that becomes more useful
 
-More elaborate ranking, credit assignment or history models become interesting when a simpler method leaves a specific failure unexplained. Perhaps the value of a source depends on the preceding context, or a short sequence reveals that a recurring answer has stopped helping. That is a reason to test a richer representation, not an automatic promotion from a good replay to a self-changing memory.
+More elaborate ranking, credit assignment or history models become interesting when a simpler method leaves a specific failure unexplained. Perhaps the value of a source depends on the preceding context, or a short sequence reveals that a recurring answer has stopped helping. Test that possibility before letting a good replay change how the system learns from live work.
 
 [Reckon’s completed selective-memory comparisons](https://causality.in/collections/evidence-and-evaluation/from-observation-to-evaluation/what-did-selective-memory-buy/) (on Causality) make the cost of choosing visible. In one workload, a policy that measured how removing each record changed the outcome improved on learned utility and still lost to keeping no memory; in another, it matched the simpler first-in-first-out policy’s wins after paying for thousands of extra replays. The work spent deciding what to remember belongs in the comparison too.
 
 Those results give Scope questions to test on its own tasks. Scope's part is to propose a retrieval change, and an evaluation and its owner’s decision come before any release of it. Ordinary strict retrieval, the mode that uses no model, need not wait for an evaluation service to be online.
 
-The resulting memory would preserve a productive distinction: a source can be frequently useful without being true in every setting, and rarely used while remaining indispensable for a particular decision. [Eligibility](https://rawthoughts.in/collections/systems/context-that-helps-the-work/finding-the-right-context-for-the-work/) determines what may enter the comparison. Evidence from the work determines what the comparison can teach. The gain is not a larger history of reading; it is a shorter, better-grounded route through the next task.
+A source can be frequently useful without being true in every setting, or rarely used and indispensable for one decision. [Eligibility](https://rawthoughts.in/collections/systems/context-that-helps-the-work/finding-the-right-context-for-the-work/) determines what may enter the comparison. Evidence from the work tells us whether the next task got any easier and the answer any better grounded.
 
 
 ## Article notes

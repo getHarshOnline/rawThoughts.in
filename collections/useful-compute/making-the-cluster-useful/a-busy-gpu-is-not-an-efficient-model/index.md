@@ -18,7 +18,7 @@ A utilisation dashboard becomes useful when it lets us decide where to intervene
 
 A device-activity measure can tell us that work was running. It does not by itself tell us whether the work was useful, whether the arithmetic units were near their relevant limit or whether the completed result was acceptable. For training, a bottleneck may sit in the input pipeline, memory traffic, communication or kernel execution. An active device might be doing extra computation to reduce memory use. That can be a sensible trade even though more of its work does not directly advance the model's required forward and backward passes.
 
-The [PaLM paper's training-efficiency discussion](https://arxiv.org/html/2204.02311v5) makes this distinction explicit. Model FLOPs utilisation, or MFU, relates achieved token throughput to a theoretical rate based on the model's required operations and the system's peak. Hardware FLOPs utilisation also counts implementation work such as recomputation. PaLM reported 46.2% MFU and 57.8% hardware FLOPs utilisation for its 540B run. The two values describe different quantities, not conflicting measurements of the same one.
+The [PaLM paper's training-efficiency discussion](https://arxiv.org/html/2204.02311v5) makes this distinction explicit. Model FLOPs utilisation, or MFU, relates achieved token throughput to a theoretical rate based on the model's required operations and the system's peak. Hardware FLOPs utilisation also counts implementation work such as recomputation. PaLM reported 46.2% MFU and 57.8% hardware FLOPs utilisation for its 540B run.
 
 With P denoting the selected system's peak FLOPs per second, F the defined model FLOPs per token and r the achieved tokens per second, the accounting can be written as:
 
@@ -29,7 +29,7 @@ $$
 
 Here the second expression adds implementation work per token, such as recomputation. It explains why a memory-saving implementation can raise hardware activity without producing a corresponding rise in the model's useful progress. The selected definitions of F and P remain part of the comparison.
 
-Take an invented workload: the system peaks at 100 trillion FLOPs per second at the selected precision, the model requires one billion FLOPs per token, and the run achieves 40,000 tokens per second. Its model work is 40 trillion FLOPs per second, giving 40% MFU. If the implementation repeats another half-billion FLOPs per token to save memory, its accounted work rises to 60 trillion FLOPs per second and HFU to 60%. The run still advances at 40,000 tokens per second. The extra activity bought a memory trade, not 20 percentage points of extra model progress.
+Take an invented workload: the system peaks at 100 trillion FLOPs per second at the selected precision, the model requires one billion FLOPs per token, and the run achieves 40,000 tokens per second. Its model work is 40 trillion FLOPs per second, giving 40% MFU. If the implementation repeats another half-billion FLOPs per token to save memory, its accounted work rises to 60 trillion FLOPs per second and HFU to 60%. The run still advances at 40,000 tokens per second. Those extra 20 percentage points bought a memory saving.
 
 <a id="the-denominator-has-to-match-the-experiment"></a>
 

@@ -23,7 +23,7 @@ s_i(t+1)=a_i\sum_j w_{ij}s_j(t)+(1-a_i)s_i(0),
 \qquad \sum_j w_{ij}=1.
 $$
 
-Here $s_i$ is agent $i$'s numerical stance, $a_i$ is its susceptibility to the weighted opinions it receives, and each row of influence weights sums to one. The weights answer “whose stance enters this agent's update?”, not merely “who has many connections?”.
+Here $s_i$ is agent $i$'s numerical stance, $a_i$ is its susceptibility to the weighted opinions it receives, and each row of influence weights sums to one. Two agents can have just as many connections and give very different weight to the same neighbour’s stance.
 
 Consider a toy system with two initial positions, −0.6 and +0.6. Each gives equal weight to itself and the other, and each has susceptibility 0.25. Their social average is zero. After one update, the positions are −0.45 and +0.45: three quarters of each starting position remains. Under these symmetric rules the social average stays zero, so those positions also persist on subsequent updates. The disagreement stays because each position keeps its anchor.
 

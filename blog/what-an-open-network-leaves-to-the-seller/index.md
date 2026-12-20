@@ -60,11 +60,11 @@ When a buyer wants to know where produce came from, more disclosure is not alway
 
 <a id="community-is-a-relationship-not-a-free-distribution-channel"></a>
 
-## Community is a relationship, not a free distribution channel
+## The work of keeping farmers involved
 
-A useful farmer community can create trust and recurring participation. Maintaining it requires expertise, moderation and often on-ground help. A business may pay to reach that audience, but the audience exists because people receive value, not because a slide calls it a funnel. Moving that model into an open network changes the relationships. The participants may not share one audience, one data controller or one promotional interface. What works for a platform with its own community is a hypothesis to test elsewhere, not a blueprint that transfers intact.
+A useful farmer community can create trust and recurring participation. Maintaining it requires expertise, moderation and often on-ground help. A business may pay to reach that audience, but the audience exists because people receive value, not because a slide calls it a funnel. Moving that model into an open network changes the relationships. The participants may not share one audience, one data controller or one promotional interface.
 
-[Krishify](https://krishify.com/) gives a concrete comparison. Its public offering brings crop- and geography-focused communities, advisory and farmer meetings together with business services such as lead generation and marketing. The mechanism is a continuing relationship around a farmer’s work, with commercial opportunities built around that relationship. A participant connecting to ONDC does not automatically acquire such an audience or the trust that sustains it. The comparison suggests something to build and test, rather than an audience to count as already won.
+[Krishify](https://krishify.com/) gives a concrete comparison. Its public offering brings crop- and geography-focused communities, advisory and farmer meetings together with business services such as lead generation and marketing. The mechanism is a continuing relationship around a farmer’s work, with commercial opportunities built around that relationship. A participant connecting to ONDC does not automatically acquire such an audience or the trust that sustains it. What would bring farmers back to the same seller on an open network?
 
 <a id="where-specialist-help-could-earn-its-place"></a>
 

@@ -22,7 +22,7 @@ Repeated runs can expose fragility. An objection that appears only once may dese
 
 ## Sensitivity to a changed premise
 
-Sensitivity analysis asks a different question from another random run. What happens if appointment booking is optional rather than mandatory? What happens if the scenario makes walk-in capacity explicit? Those changes alter a meaningful premise. The [interaction rules](https://rawthoughts.in/collections/systems/rehearsal-and-evidence/how-opinions-move/) are also premises: changing who hears whom or how strongly an agent retains its starting view changes the mechanism, not just the seed.
+Sensitivity analysis asks a different question from another random run. What happens if appointment booking is optional rather than mandatory? What happens if the scenario makes walk-in capacity explicit? Those changes alter a meaningful premise. The [interaction rules](https://rawthoughts.in/collections/systems/rehearsal-and-evidence/how-opinions-move/) are premises too. Change who hears whom, or how firmly an agent holds its starting view, and you change the mechanism itself.
 
 A comparison needs both sets of conditions and the observations each produced. In [RawFish](https://rawthoughts.in/rawfish/)’s planned workbench, changing the random seeds would keep the original run available, and its Findings view would show which settings changed and what each run produced. Comparing changes to the scenario itself and running a full sensitivity analysis each need their own experiments. These are separate tasks for the rebuild.
 
@@ -42,7 +42,7 @@ For a concrete policy contrast, decide in advance what counts as the objection: 
 
 The rerun design also needs an honest budget. Take three declared numerical factors for this hypothetical library: the share of visitors with unpredictable schedules, initial trust and susceptibility to other stances. One baseline and a low and high setting for each factor cost $1+2(3)=7$ configurations in a one-at-a-time comparison. Repeating each at twenty ensemble positions would cost 140 scenario runs. That is no longer a twenty-run report, and it still does not estimate interactions among the factors.
 
-A Morris screening design with ten trajectories across three factors would instead require $10(3+1)=40$ configuration evaluations before any ensemble repetition. It can motivate a closer look at effects that vary across the sampled paths; it is not a small-budget substitute for every global sensitivity question. More comprehensive variance-decomposition designs cost much more again. With a cap of sixteen runs, a team can conduct a declared small contrast or an incomplete screen, but should report the unexamined combinations rather than decorate the result as comprehensive sensitivity.
+A Morris screen with ten trajectories across three factors would take $10(3+1)=40$ configuration evaluations before any ensemble repetition. It helps identify effects that vary across the sampled paths. A fuller decomposition of variance costs much more again. With sixteen runs you can make a small, defined comparison or start a screen. Say which combinations you left unexamined.
 
 **Tip**
 
@@ -52,7 +52,7 @@ A Morris screening design with ten trajectories across three factors would inste
 
 ## Calibration needs a separate bridge
 
-To make a claim about actual visitors, a simulator would need a defined empirical target and suitable evidence. What response is being predicted? For which group, place and period? Which observations are used to fit the system, and which are held out to test it? The evaluation would have to address error on that target, not only coherence within the simulation. A method that fits one audience may fail on another. Changes to the model, data or generation procedure can invalidate an earlier result. Calibration is therefore a limited claim with a method and coverage, not a permanent property acquired by calling a tool statistical. Without that empirical bridge, generated runs formulate and compare hypotheses about visitors; they do not estimate how many visitors hold a view.
+To make a claim about actual visitors, a simulator would need a defined empirical target and suitable evidence. What response is being predicted? For which group, place and period? Which observations are used to fit the system, and which are held out to test it? The evaluation would have to address error on that target, not only coherence within the simulation. A method that fits one audience may fail on another. Changes to the model, data or generation procedure can invalidate an earlier result. Until we have that comparison, a run can suggest what to ask visitors. To estimate how many share a view, we need evidence from the visitors themselves.
 
 <a id="back-to-the-library"></a>
 

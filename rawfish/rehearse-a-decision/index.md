@@ -14,7 +14,7 @@ A team is preparing a return-to-office policy. Asking whether staff will like it
 
 **Note**
 
-**Using the reference prototype?** Its [Creator walkthrough](https://rawthoughts.in/rawfish/use-the-local-prototype/) generates a report without running an agent conversation. Treat that report as a model's response to your material, not a record of simulated exchanges.
+**Using the reference prototype?** Its [Creator walkthrough](https://rawthoughts.in/rawfish/use-the-local-prototype/) generates a model’s report on your material without running an agent conversation.
 
 <a id="give-the-rehearsal-something-to-question"></a>
 
@@ -52,7 +52,7 @@ The **Build** step turns the scenario into a graph of groups, institutions and c
 
 In **Cohorts**, describe how the groups take part: their activity, response delay, active hours, sentiment and influence. Policy lanes also account for how strongly people hold their initial views, how others influence them, when they compromise and how trust decays. Creator uses the smaller set its own model needs.
 
-Read each control's value, where it came from and its uncertainty. A default is a starting assumption, not a measurement of the people affected. Lock a value while changing another, or follow the source behind it. This matters when interpreting a reaction: did it emerge from an exchange, or did the setup largely decide it?
+For each control, check the value, its source and its uncertainty. Treat a default as a starting assumption. Hold it fixed while you vary another control. How much of the reaction came from the exchange and how much had you already decided in the setup?
 
 <a id="follow-the-exchange-into-the-report"></a>
 
@@ -76,7 +76,7 @@ To test the rollout dates, change just the dates and use the same sequence of ra
 
 ## Take the question back to the real setting
 
-The rehearsal might expose an exception the policy never addressed or a responsibility that two groups understood differently. The team can revise the proposal, ask affected people about the problem or try a reversible operational change. Generated personas are not a sample of employees; their reactions help identify what to investigate. That is also how a lane earns weight over time: observed outcomes, compared with what its rehearsals proposed, calibrate it.
+A generated reaction might expose an exception the policy overlooked or suggest that two groups read a responsibility differently. Ask the employees concerned. Their answers can guide a revision or a reversible trial. Compare what happens with what the rehearsal suggested to calibrate that lane over time.
 
 In a notebook, a team could put a rehearsal beside a calculation of what making the change would cost. Either can come first. The rebuild is designed to run on its own, inside an application that owns the work, or as a service another tool calls. That design gives the swarm of simulated agents, the comparison of alternatives and each lane their own callable interfaces, with components a chat or an application could use to show a run, cohort, claim or comparison beside the work it concerns.
 

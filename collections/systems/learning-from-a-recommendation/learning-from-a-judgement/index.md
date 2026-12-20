@@ -30,7 +30,7 @@ Suppose the model gives its recommended destination 0.8 confidence on ten compar
 
 The comparison must also define success. “The recommended team investigated” differs from “the issue was resolved,” and both differ from “this destination was supported by the evidence available at the time.” The first two can be influenced by staffing, access and downstream action. A routing model should not receive all the credit for a capable team or all the blame for a missing permission. Otherwise it can learn to favour teams that close cases easily rather than teams whose responsibility matches the issue.
 
-Self-reported confidence is useful here as a claim to check. It is not an independent reward. Agreement among model-generated judges can share the same blind spot, so the training loop needs anchors that do not improve their own score by agreeing with themselves.
+Treat a model’s confidence as a prediction to check against an independent outcome. Several model judges can agree because they share a blind spot. What would tell them they were all wrong?
 
 <a id="a-successor-must-face-cases-it-did-not-learn"></a>
 

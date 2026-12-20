@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 An agent returns to a task about a project and finds a compelling passage. It is the right subject, uses the right words and answers the question neatly. It is also from last year's arrangement, or from another organisation with a similar problem.
 
-The puzzle is finding context that belongs to this work, not merely text that resembles it. A historical account and a current action can need different records about the same project.
+Which context belongs to this work? A historical account and a current action can need different records about the same project.
 
 Among [the products](https://rawthoughts.in/products/), [Scope](https://rawthoughts.in/scope/) is the cache for that task-specific account. It sits on Pale, Weave or both and, like any cache, is optional and never the source of truth. It checks which records the task may use, keeps the facts needed to interpret them, and then ranks the useful detail. The result can be smaller than a broad search while carrying more of what matters. That includes the context around the people doing the work: which relationship a person is acting within, how a decision is made and which communication style fits the recipient. Finding a source and understanding its setting are complementary parts of useful memory.
 
@@ -37,7 +37,7 @@ For a revision of [Breath of Cosmos](https://getharsh.in/blog/breath-of-cosmos/)
 
 ## Someone helping two organisations does not merge their records
 
-Imagine someone helping two organisations with similar problems. The same operator and similar vocabulary can make their records look close in a semantic search. That does not make one organisation's private account an available example for the other. The request needs the relationship and purpose under which it is made, not just a query string. The source needs its own permitted uses. A system should not infer either from a familiar project name or the fact that the operator can technically open both files. The distinction also applies within one context. Information available for internal diagnosis may still be forbidden in a public explanation. A summary can carry the same restricted meaning in fewer words; compression does not clear the boundary.
+Imagine helping two organisations with similar problems. A semantic search might put their records side by side. To decide which passages you can use, the system needs to know whom you’re helping, for what purpose and what each source permits. You might be able to open both files and still be forbidden to share one organisation’s example with the other. Even within one organisation, material you can use for an internal diagnosis may be off limits in a public explanation. A summary can disclose the same thing in fewer words.
 
 <a id="keep-what-the-task-needs-before-ranking-the-rest"></a>
 

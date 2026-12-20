@@ -48,7 +48,7 @@ An audience workbench needs those choices visible before the conversation runs: 
 
 The [mechanics of influence](https://rawthoughts.in/collections/systems/rehearsal-and-evidence/how-opinions-move/) can help examine how the scenario's choice of who sees what changes the imagined conversation. They cannot discover who really sees what from a plausible story. For the creator, the result should sharpen the question about what quiet readers valued. For the rollout, it should identify where the instruction changes between announcement and use.
 
-A synthetic critic is not a real person's opinion, and an invented employee response is not workplace evidence. The rehearsal is useful when it makes a missing observation or a revisable design visible. The reader who never replies, and the team that never adopts the change, then have a place in the decision without being assigned voices the operator has never heard.
+A rehearsal can show us where to look for missing evidence or what to change in a design. To learn what readers or employees actually think, we have to ask them. The reader who never replies and the team still using the old form both belong in the decision.
 
 
 Reading path: [Systems](https://rawthoughts.in/collections/systems/) > [Rehearsal and evidence](https://rawthoughts.in/collections/systems/rehearsal-and-evidence/) > [The audience that does not reply](https://rawthoughts.in/collections/systems/rehearsal-and-evidence/the-audience-that-does-not-reply/)

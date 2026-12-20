@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 An equipment purchase can be approved and partly delivered while the person waiting for it still cannot do their work. A short summary saying "approved and delivered" is tempting because it gives the workflow a clean ending. It also loses the position from which somebody needs to resume.
 
-[Pale](https://rawthoughts.in/pale/) preserves that position across applications. The conversation explains the need, an approval establishes a permitted purchase, and the supplier records what arrived. Context makes those records usable together. The hard part is giving the person one account they can follow while each claim stays answerable to the source that actually establishes it.
+The design of [Pale](https://rawthoughts.in/pale/) starts with a question. What would it take to recover that position across applications? The conversation explains the need, an approval establishes a permitted purchase, and the supplier records what arrived. Context makes those records usable together. The hard part is giving the person one account they can follow while each claim stays answerable to the source that actually establishes it.
 
 <a id="a-copy-is-not-the-authority"></a>
 
@@ -64,7 +64,7 @@ A journal can record what was requested and observed. The connected history can 
 
 **Note**
 
-**Even a recorded consequence path is not, by itself, a scientific identification of causation.** It can show that a request accepted by Pale led through a particular execution path to an observed result. Establishing what would have happened without the request is a different question.
+**What would have happened without the request?** Pale’s record can trace an accepted request through execution to an observed result. Establishing causation also takes evidence about what would have happened in its absence.
 
 <a id="acknowledgement-closes-only-delivery"></a>
 
@@ -78,9 +78,9 @@ This is more useful than a single “last synced” time. A recent timestamp can
 
 ## Continuity after an interruption
 
-After a crash, replaying the committed references can rebuild the view of the work. That replay must not repeat the purchase, infer fresh approval from the old conversation or replace the supplier's current record with an earlier cached copy. The journal preserves continuity; the application that owns each record supplies its own current state. A missing or contradictory result opens reconciliation rather than becoming permission to try the action again. [An uncertain effect](https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/) needs independent inspection, not a more confident summary.
+After a crash, Pale’s proposed journal lets the buyer reconstruct the work from the references it saved. What arrived? Check the supplier’s current record. If it’s missing or contradicts the earlier copy, [leave the discrepancy open](https://rawthoughts.in/collections/practice/unknown-effects-and-interrupted-work/) until it can be resolved. A missing record alone cannot justify a second order. Replaying the journal must never repeat the purchase or renew the approval.
 
-When you return to the purchasing workflow, you should be able to find the comparison, distinguish its receipt from its acceptance and see which supplier observation is still owed. Continuity means recovering that position in the work, with each fact still answerable to its owner. The record becomes useful because it explains what to inspect next, rather than making a summary look complete.
+You should be able to find the comparison, distinguish its receipt from its acceptance and see what the supplier still needs to confirm. Can the person waiting for the equipment get on with their work? The delivery record can tell you what arrived. Ask the person what they still need.
 
 
 Reading path: [Systems](https://rawthoughts.in/collections/systems/) > [Making a working world intelligible](https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/) > [Records, context and decisions](https://rawthoughts.in/collections/systems/making-a-working-world-intelligible/records-and-context/)

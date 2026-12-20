@@ -30,13 +30,13 @@ That is the catch-22: machine learning is already a forest of abstractions. We d
 
 ## Showing the machinery helps
 
-Training a model combines mathematical methods with a great deal of experimental judgement: choosing data, testing assumptions and adjusting a system when the first attempt fails. Calling that judgement an art expresses the experience of doing it. It does not put the result beyond scientific investigation.
+Choosing the data, testing assumptions and adjusting a model when the first attempt fails take a great deal of experimental judgement. That’s the part of training a model I’d call an art. We can still put the result to a scientific test.
 
 Visual explanations can give us a way in. What pattern activates a feature? Which part of an image contributed to a classification? What changes when a layer is removed? Work such as Zeiler and Fergus's visualisation of convolutional networks made some of those questions concrete.<sup><a id="fnref-note-76697375616c69736174696f6e"></a>[1](#fn-note-76697375616c69736174696f6e)</sup> Other methods, such as LIME, approximate a model's behaviour around a particular prediction to provide a more interpretable local account.<sup><a id="fnref-note-6c696d65"></a>[2](#fn-note-6c696d65)</sup>
 
 Andrej Karpathy's explanations and the TensorFlow Playground were accessible entrances to this world. A reader could follow a sequence through a network, or change a small network and watch its learned boundary move.<sup><a id="fnref-note-7465616368696e67"></a>[3](#fn-note-7465616368696e67)</sup> That matters to communication: an abstraction becomes something we can examine together, rather than another word one side is expected to accept.
 
-None of these turns every learned system into a fully explained one. A local approximation is local. A picture of a feature is not a complete account of why a decision is appropriate for this person. But these are ways of replacing “trust the maths” with something another person can inspect and question.
+A picture might show which feature mattered to the classifier. Was that a good reason to make this decision about this person? We can at least look at the picture together and question it. Try doing that with “trust the maths”.
 
 There is also a distinction between a system performing well on a task and our having a satisfactory explanation of it. We can measure a useful result without yet understanding every internal mechanism. We can also understand an algorithm and still deploy it in the wrong situation. “It cannot explain itself, therefore it cannot work” misses the first point. “It works on our test, therefore you should accept it” misses the second.
 
@@ -68,16 +68,16 @@ That is why I began with the flat-Earth conversation. Scientific evidence does n
    
    <a id="fn-note-76697375616c69736174696f6e"></a>
    
-   Matthew Zeiler and Rob Fergus, [*Visualizing and Understanding Convolutional Networks*](https://arxiv.org/abs/1311.2901), 2013. The paper investigates intermediate features and the contribution of layers to a classifier. It is one example from the interpretability work that predates this essay, rather than a claim that visualisation began with one researcher. [↩](#fnref-note-76697375616c69736174696f6e)
+   Matthew Zeiler and Rob Fergus, [*Visualizing and Understanding Convolutional Networks*](https://arxiv.org/abs/1311.2901), 2013. The paper investigates intermediate features and the contribution of layers to a classifier. [↩](#fnref-note-76697375616c69736174696f6e)
 
 2. 
    
    <a id="fn-note-6c696d65"></a>
    
-   Marco Tulio Ribeiro, Sameer Singh and Carlos Guestrin, [*“Why Should I Trust You?”: Explaining the Predictions of Any Classifier*](https://arxiv.org/abs/1602.04938), 2016. Its explanations approximate behaviour near a selected prediction; they do not supply a universal account of the model or a decision's social legitimacy. [↩](#fnref-note-6c696d65)
+   Marco Tulio Ribeiro, Sameer Singh and Carlos Guestrin, [*“Why Should I Trust You?”: Explaining the Predictions of Any Classifier*](https://arxiv.org/abs/1602.04938), 2016. [↩](#fnref-note-6c696d65)
 
 3. 
    
    <a id="fn-note-7465616368696e67"></a>
    
-   Andrej Karpathy, [*The Unreasonable Effectiveness of Recurrent Neural Networks*](https://karpathy.github.io/2015/05/21/rnn-effectiveness/), 2015; Daniel Smilkov and Shan Carter's [TensorFlow Playground](https://playground.tensorflow.org/), which credits Karpathy's ConvNetJS demonstration and Chris Olah's writing among its predecessors. These are examples of visual teaching, not the first or only work on interpretability. [↩](#fnref-note-7465616368696e67)
+   Andrej Karpathy, [*The Unreasonable Effectiveness of Recurrent Neural Networks*](https://karpathy.github.io/2015/05/21/rnn-effectiveness/), 2015; Daniel Smilkov and Shan Carter's [TensorFlow Playground](https://playground.tensorflow.org/), which credits Karpathy's ConvNetJS demonstration and Chris Olah's writing among its predecessors. [↩](#fnref-note-7465616368696e67)

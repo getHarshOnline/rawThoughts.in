@@ -10,7 +10,7 @@ Author: Harsh Joshi
 
 A model does not fit on one device. Adding another seems obvious, until we ask what the two devices should share: a copy of the model, its state, parts of a layer or successive stages of the computation.
 
-Each arrangement makes a different resource available. It also creates a different conversation between devices. More memory can make the experiment possible while the new exchanges make it slow; a faster division can make recovery harder. Parallelism is interesting because it changes the shape of the work, not merely the number of machines doing it.
+Each arrangement makes a different resource available. It also creates a different conversation between devices. More memory can make the experiment possible while the new exchanges make it slow; a faster division can make recovery harder.
 
 <a id="copies-state-and-model-size"></a>
 
@@ -30,7 +30,7 @@ Tensor parallelism divides work within model layers. The resulting pieces need t
 
 Pipeline parallelism divides the model into stages. Data passes through those stages, and a schedule keeps different portions of the batch moving. Stage imbalance and the periods spent filling and draining the pipeline can leave devices waiting. A model that fits across stages can still use the devices poorly.
 
-Even a forward-only toy pipeline shows the scheduling cost. With four equal stages, eight microbatches and one time unit per stage, the last microbatch exits after 8 + 4 - 1 = 11 units. Useful work occupies 32 of the 44 available stage-time slots, about 73%. This is not a training schedule, which must also place backward work and manage stored activations. It isolates the fill-and-drain loss: equal stages and perfect communication do not remove it, and an imbalanced stage makes the toy assumption less favourable.
+Even a forward-only toy pipeline shows the scheduling cost. With four equal stages, eight microbatches and one time unit per stage, the last microbatch exits after 8 + 4 - 1 = 11 units. Useful work occupies 32 of the 44 available stage-time slots, about 73%. Even with equal stages and perfect communication, filling and draining the pipeline costs time. Imbalance can cost more.
 
 The occupancy is visible in the schedule. Each number identifies a microbatch; a dot is an idle stage-time slot.
 
@@ -41,7 +41,7 @@ The occupancy is visible in the schedule. Each number identifies a microbatch; a
 | Stage 3 | · | · | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | · |
 | Stage 4 | · | · | · | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 
-The twelve dots are not slow kernels. They come from the order in which work becomes available and leaves the pipeline. With m microbatches and the same four-stage assumptions, the occupied fraction is $m/(m+3)$. Sixteen microbatches would give 16/19, about 84%, but sending more pieces through this forward-only sketch does not settle the activation storage, backward schedule or batch-size consequences of real training. It reveals which loss the schedule creates before those other costs enter.
+The twelve dots mark slots left idle as work enters and leaves the pipeline. With m microbatches and the same four-stage assumptions, the occupied fraction is $m/(m+3)$. Sixteen microbatches would give 16/19, about 84%. A full training schedule also has to fit the backward pass, store activations and account for how splitting the work affects batch size.
 
 The [Megatron-LM large-scale training study](https://arxiv.org/abs/2104.04473) examines combinations of data, tensor and pipeline parallelism rather than treating them as interchangeable. Its reported system shows that a deliberate combination can scale on the topology and workload its authors used.
 
@@ -66,7 +66,7 @@ Test the suspected constraint by holding the model, data and acceptance conditio
 
 ## From fast steps to learning
 
-Changing batch sizes and schedules can change how training progresses. A comparison based only on step time can reward a configuration that needs more steps or reaches a different quality result. The relevant endpoint is the agreed experiment, not the fastest isolated loop. There are two legitimate measurements here. A controlled systems comparison can hold a workload fixed and measure execution. An end-to-end training comparison can ask how long each configuration takes to reach a quality condition. Each answers its own question, and neither should borrow the other's conclusion without the missing evidence.
+Changing batch sizes and schedules can change how training progresses. A comparison based only on step time can reward a configuration that needs more steps or reaches a different quality result. A controlled systems comparison can hold a workload fixed and measure execution. An end-to-end training comparison can ask how long each configuration takes to reach a quality condition.
 
 <a id="recovery-is-part-of-the-design"></a>
 

@@ -28,7 +28,7 @@ Power, equipment and space keep the campus running; their suppliers are paid und
 
 Contracts determine who bears interruption, replacement and maintenance obligations, and how long a claim lasts. Equipment depreciation also affects what the participant retains from a payment. The customer relationship has its own acceptance conditions, payment terms and remedies, and depends on continuing demand.
 
-A necessary input is not a share of the profit. Costs, risks and timing change each contractual claim; “this is needed” does not establish “this participant captures the value.”
+Even the supplier the campus can’t run without may keep very little once those costs and risks fall due.
 
 <a id="the-contract-changes-the-exposure"></a>
 
@@ -46,7 +46,7 @@ This is the weakness in treating a sector label as a causal explanation. The lab
 
 An input that is scarce during a construction rush can become abundant after supply expands. The company selling it may benefit from the bottleneck without retaining the same advantage once the bottleneck eases. Conversely, an expensive early investment can be commercially disappointing while creating a capability that proves valuable later. The original investor and the later user need not be the same beneficiary. These possibilities make a boom difficult to summarise with one valuation. Financing, construction, operation and later reuse happen at different times. Their gains and losses can be distributed among different people.
 
-The IEA's April 2026 analysis describes constraints in chips, grid connections and energy equipment within its discussion of AI's energy demand.<sup><a id="fnref-note-696561"></a>[1](#fn-note-696561)</sup> Those are real supply constraints, and they do not promise that every business beside them earns an exceptional return.
+The IEA's April 2026 analysis describes constraints in chips, grid connections and energy equipment within its discussion of AI's energy demand.<sup><a id="fnref-note-696561"></a>[1](#fn-note-696561)</sup> Which supplier can turn one of those constraints into an exceptional return?
 
 The distinction follows the story into an investment product too. A company can supply an essential component while earning most of its revenue elsewhere; two funds can carry the same supplier under different labels. [Following the holdings back to the business](https://rawthoughts.in/collections/ideas/india-ai/following-the-exposure/) takes that up as its own question, because a convincing campus can still be an unconvincing security.
 
@@ -56,7 +56,7 @@ The distinction follows the story into an investment product too. A company can 
 
 The map can also make revision less arbitrary. In the fixed-price supplier example, suppose the thesis depends on demand filling the contracted capacity and input costs remaining within a stated range. Before the next observation, specify what would count against each link: repeated empty bookings would challenge demand, while an input-price rise with no contractual pass-through would challenge the retained margin. A rise in the security's price would establish neither condition.
 
-Those observations can lead to different revisions. Evidence of durable demand might preserve the workload thesis while weaker margin retention changes which participant is a convincing proxy for it. A new contract could alter that conclusion again. An unknown business mix should widen the uncertainty rather than be filled with a favourable estimate. This is a research discipline for the argument, not an automatic instruction to trade.
+Those observations can lead to different revisions. Evidence of durable demand might preserve the workload thesis while weaker margin retention changes which participant is a convincing proxy for it. A new contract could alter that conclusion again. If we know little about the business mix, the range of plausible outcomes widens.
 
 The loop is therefore thesis, observable condition, comparison and revision. Deciding in advance which condition would change which conclusion makes it harder to explain every later event as confirmation. It also preserves the useful part of a thesis when one link fails: the computing service can be real while the proposed claim on its value was wrong.
 
@@ -72,7 +72,7 @@ This is why the national infrastructure story eventually led me to the questions
 
 ## From an asset map to a transmission map
 
-The useful object is not a shopping list of companies. It is a transmission map: this workload requires this input; this participant supplies it; this relationship determines the payment; this cost or risk remains with that participant; and this group eventually receives the gain.
+Start with the workload. What input does it need? Who supplies it, on what payment terms and at what cost or risk? Follow those relationships to the people who eventually receive the gain.
 
 Such a map also makes disagreement productive. One person can accept the growth of a workload while doubting a supplier's ability to retain its margin. Another can believe that a campus will operate successfully while questioning how widely its benefits will spread. Each is questioning a different link, not necessarily the existence of AI, and the map shows which one.
 

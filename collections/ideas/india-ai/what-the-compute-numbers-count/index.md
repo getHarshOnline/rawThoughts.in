@@ -28,7 +28,7 @@ The question is consequential for a buyer or programme operator. If an allocatio
 
 The [compute portal's allocation register](https://compute.indiaai.gov.in/endusers), observed on 3 and 24 September, provided columns for applicants, providers, allocated equipment, project duration, allocation dates and start-by dates. With project rows, those fields would identify who received an award and when use was expected to begin. The observed columns did not report consumed hours, expiry, queueing, service reliability, completion or attributable output for the same projects.
 
-The seven user-category counters summed to 301 on 3 September and 304 on 24 September: two more Startups & MSMEs and one more Early-stage startup. Those are counts of users by category; a series of consumed hours, or a reconciliation of the 237 projects, would need other records. Individual projects cannot be matched either: the two September copies of the register kept the column headings but not the project rows, which the page loads in a separate request, and those dated responses are missing. The saved calculation below compares the counters, the allocation fields and the two August reports.
+The seven user-category counters summed to 301 on 3 September and 304 on 24 September, with two more Startups & MSMEs and one more Early-stage startup. How do those users map to the 237 projects? The portal loads the project rows in a separate request. Both September copies preserve the headings alone, so the match remains open. The saved calculation below compares the counters, the allocation fields and the two August reports.
 
 The client script used a `startusedate` field to populate the start-by column. A field name alone cannot establish that a workload actually started. The public presentation has to tell us which event is being recorded.
 
@@ -52,7 +52,7 @@ A useful next table would follow the same supported project cohort from approved
 
 That table could change the conclusion in either direction. Reliable conversion within the promised windows would show that the administrative counts are a useful leading account of delivery. Large non-starts or repeated interruption would reveal where the bridge is failing. Without it, the figures establish support and access more clearly than the rate at which that support becomes completed work.
 
-[The physical chain](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/) explains what makes usable compute possible. The reporting chain has to connect that possibility to an actual workload. Neither a national GPU count nor a suspicious reading of a headline can finish the investigation on its own.
+[The physical chain](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/) explains what makes usable compute possible. The reporting chain has to connect that possibility to an actual workload.
 
 
 ## Article notes

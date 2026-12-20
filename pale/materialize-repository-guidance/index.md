@@ -1,16 +1,16 @@
-Title: Add coding instructions to a repository
+Title: Add review instructions to a repository
 
 [Read HTML](https://rawthoughts.in/pale/materialize-repository-guidance/)
 
 Rights holder: RawThoughts Enterprises Private Limited
 
-<a id="add-coding-instructions-to-a-repository"></a>
+<a id="add-review-instructions-to-a-repository"></a>
 
-# Add coding instructions to a repository
+# Add review instructions to a repository
 
-Pale supports two coding hosts today, Claude Code and Codex. Give either a shared way to review changes and check its work. Pale adds links to that guidance in the repository’s `AGENTS.md` and keeps the project instructions you already wrote there, including your build commands and conventions. Both hosts use this one entry file, with separate skills and references for each.
+Give Claude Code and Codex the same way to review a change. The starter also tells the agent how to make and test the change. Pale adds links to the review instructions in your repository’s `AGENTS.md` alongside your own build commands and conventions. The two hosts share that entry file and each has its own skills and references.
 
-This setup installs guidance for your coding host. It does not start Pale’s resident service; your host reads and uses the installed instructions in its own session.
+You can try the whole example without starting a resident service. Once Pale writes the files, use a small task in a fresh session to check which instructions the agent follows.
 
 <a id="start-with-a-guidance-workspace"></a>
 
@@ -123,7 +123,7 @@ Pale removes the selected host’s generated files and its contribution to `AGEN
 Change `PALE_HOST` to the other value in the table. If you are adding Claude Code, first set its **Project instructions** as described in **Choose your coding host**. Then start again at **Review the changes**: read that host’s proposed files, apply its plan and try a small task in that host. Pale remembers a separate plan for each host; removing one host’s guidance leaves the other’s in place. The [command-line reference](https://docs.rawthoughts.in/pale/interfaces/cli#review-and-install-package-guidance-before-activation) covers automation and recovery.
 
 
-Reading path: [Pale](https://rawthoughts.in/pale/) > [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/)
+Reading path: [Pale](https://rawthoughts.in/pale/) > [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/)
 
 
 Source code for [Pale](https://github.com/getHarshOnline/pale) is credited to [Harsh Joshi](https://getharsh.in/about/).

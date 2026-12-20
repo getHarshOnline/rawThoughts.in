@@ -43,7 +43,7 @@ The cockpit gives that work six places:
 | Simulate | Execution of the configured rehearsal | Records a deterministic completion marker for Creator; it does not run an agent conversation |
 | Findings | The report, questions about it and supporting records | Makes a separate model call to generate a report, with Read, Ask and Analysis views |
 
-Build's graph describes the run and its configured groups. It is not a world or influence network inferred from the announcement. The initial Creator cohorts, **Long-time fans**, **Gen-Z skeptics** and **Casual viewers**, are authored archetypes rather than measured audience groups. Their names invite different questions about the clips, archive and future explainers.
+Build’s graph shows the run and the groups you configured. Creator starts with three invented archetypes, **Long-time fans**, **Gen-Z skeptics** and **Casual viewers**. They give you different questions to ask about the clips, archive and future explainers. The graph records those choices without inferring an influence network from the announcement.
 
 The prototype also has Internal policy and Public policy lanes, with different scenario fields, report questions and a different runner. Creator's completion behaviour does not describe those runners. The [planned workflow](https://rawthoughts.in/rawfish/rehearse-a-decision/#choose-the-decision-context) explains the distinct decisions each lane is intended to serve.
 
@@ -55,7 +55,7 @@ Suppose the creator changes the Long-time fans' **Sentiment bias** from `0` to `
 
 **Note**
 
-**A saved setting is not an executed experiment.** Creator saves the changed setting in configuration and completion metadata, but its report prompt does not use that setting. Changing the sentiment value is therefore not a test of audience sentiment.
+**The sentiment setting stays out of the prompt.** Creator saves the changed value in configuration and completion metadata. The report prompt omits it, so a difference in the reports tells you nothing about the effect of that setting.
 
 Changing the random seeds records the old and new settings in the run’s history and prepares that same run again. The rebuild is designed to keep a separate run for the new settings. In the prototype, the history lets you compare the settings; comparing results takes two separate runs and reports.
 
@@ -81,7 +81,7 @@ The prototype's Analysis view compares the latest settings with their parent sna
 
 A different announcement asks a different question. Replace “new explainers stop” with “one new long-form explainer will remain each month; daily clips replace the other weekly editions.” In the prototype, this requires a separate scenario and report, with the provider, cohorts and other settings kept aligned. The original draft, stress question and both run identifiers give the comparison a basis.
 
-Read the reports side by side. Does the monthly explanation change the proposed concern about abandonment? Does ambiguity about the archive remain? This is a manual comparison of separate scenarios, not an automatic paired experiment. Wording can vary between model calls, and a missing or invalid report leaves the comparison incomplete. Neither result estimates how many real viewers share a concern.
+Compare the two scenarios by hand, side by side. Does the monthly explanation change the proposed concern about abandonment? Does ambiguity about the archive remain? Wording can vary between model calls, and a missing or invalid report leaves the comparison incomplete. To learn how many viewers share a concern, you’ll need to hear from viewers.
 
 The useful next step is a question the creator can take to viewers, or a clearer announcement they can try. RawFish's [rebuild](https://rawthoughts.in/rawfish/rehearse-a-decision/) is designed to connect simulated events to findings and keep separate variants. The reference prototype shows why those connections matter, before a polished report makes them easy to overlook.
 

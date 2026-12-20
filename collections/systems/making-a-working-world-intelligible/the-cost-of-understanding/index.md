@@ -12,7 +12,7 @@ Returning to a project can cost more than doing its next task. The relevant conv
 
 The bet behind [Pale](https://rawthoughts.in/pale/) is that some of this work can be done once, represented explicitly and reused. A declared world would name the relationships and capabilities through which work proceeds; a connected history would preserve what happened and the grounds used. The question is whether that structure makes understanding cheaper without making the answer less faithful.
 
-There is a concrete starting point in the work behind this system. On 14 August 2026, one reconstruction task took about 1.63 million tokens and 69 minutes in Codex's counters: reading conversations, source files and configuration, comparing the applications involved and developing an architectural account. Those are one task's counters, not a bill, and no matched run has been scored against them. They show the scale of the reconstruction that declared structure would have to reduce.
+On 14 August 2026, the counters in Codex showed about 1.63 million tokens and 69 minutes for one reconstruction. Codex read conversations, source files and configuration, compared the applications involved and pieced together the architecture. How much of that work could we have saved? We still need a matched run to find out.
 
 <a id="repeated-excavation-has-a-shape"></a>
 
@@ -61,7 +61,7 @@ The real comparison is stricter than this arithmetic. Both routes have to answer
 
 The purchase example makes a useful test. Can both routes identify the incomplete delivery, distinguish it from the accepted comparison and recover the changed budget? Can they find the relevant originals? What happens when the supplier corrects its record, when an authority changes or when a necessary source is absent? The structure earns its place through those cases as well as the ordinary answer.
 
-This also makes room for a simpler competitor. A carefully maintained index and ordinary versioned links might solve the task adequately. The compiled world should be compared with that route, not only with a deliberately chaotic folder. A sophisticated structure is interesting if the typed relationships add a measurable advantage on the difficult cases, rather than merely making the easy ones look organised.
+A carefully maintained index and ordinary versioned links might be enough. Put the compiled world up against that. On the difficult cases, how much do the typed relationships buy us?
 
 <a id="what-a-compiled-world-holds-still-and-what-keeps-moving"></a>
 
@@ -69,7 +69,7 @@ This also makes room for a simpler competitor. A carefully maintained index and 
 
 A compiled world is fixed as one version, so a session has a definite configuration. Around that version the supplier's state keeps moving, a declaration can turn out wrong and a source can change. How a stable configuration meets that moving evidence is part of the system's design. [A changed premise](https://rawthoughts.in/collections/systems/context-that-helps-the-work/when-context-changes/) must become visible at the point where the work relies on it.
 
-This is why the bet matters beyond speed. Useful structure should reduce rediscovery and reveal contradictions: the delivery is partial, the budget moved, nobody accepted the next task. It can make the remaining uncertainty smaller and more actionable without claiming to have eliminated it.
+Suppose the next person can see at a glance that the delivery is partial, the budget has changed and nobody has accepted the next task. Beyond saving time, the structure can show us where the accounts disagree and what we still need to ask.
 
 The purchase is one recurring shape inside a larger world. The same person may also work across several companies, research projects and household responsibilities. Reusable structure can connect those pursuits while keeping their different relationships legible. The desired experience is being able to return anywhere in that world and continue from its present position, rather than reconstructing a new miniature world for every session.
 

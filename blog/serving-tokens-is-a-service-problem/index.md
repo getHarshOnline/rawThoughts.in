@@ -25,7 +25,7 @@ Imagine a deliberately simple service with one worker. Every request takes exact
 
 For the burst, completion times are 0.1, 0.2, …, 2.0 seconds, whose average is 1.05 seconds. In the spaced case each request arrives just as the worker becomes free. Throughput is ten requests per second in both cases; the 10.5-fold difference in mean response time lives in the queue.
 
-A real inference engine is more complicated, but this example isolates an important point. The arrival process and the queue belong in the performance claim. A throughput figure cannot recover them after they have been discarded.
+Keep the arrival pattern and the queue in the performance figures. Once you discard them, you can’t infer either from throughput alone.
 
 Rejecting some requests can protect the latency of the rest. That can be a deliberate overload response, but it changes how much attempted demand the service fulfils. A chart of successful requests alone hides the trade.
 

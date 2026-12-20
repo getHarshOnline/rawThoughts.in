@@ -22,15 +22,15 @@ Households pay rent, buy insurance, service loans and decide whether another app
 
 My proposed buyer test joined a stoppage ratio for systematic investment plans (SIPs) of at least 75 percent for three months with weakening net member additions at the Employees’ Provident Fund Organisation (EPFO) in Maharashtra, Karnataka and Tamil Nadu. It was a trigger to investigate household income and demand. The SIP figure divides completed or terminated registrations by new registrations in the same month, so it tracks that month's flows and does not follow one group of investors over time; EPFO net additions include exits and returning subscribers. A reconciliation can move the first series without a change in household distress. [The household argument](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/bubble-or-bridge/) keeps the historical numbers and their denominators together.
 
-The physical test is different. Watch tenders become awards and awards become commissioned supply. CEA's projected 82.37 GWh of system storage in 2026–27 and 411.4 GWh in 2031–32 describe a requirement, not a completed conveyor. The June 2025 announcement of support for another 30 GWh of batteries mattered because it could help finance that conversion. By July 2026 that tranche had letters of award for 22.43 GWh and financial closure for 5 GWh.<sup><a id="fnref-note-7667662d32303236"></a>[1](#fn-note-7667662d32303236)</sup> The applicable transmission-waiver category, connection and operating arrangement still decide whether an individual project benefits. [The operating requirements](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/) follow those distinctions.
+The physical test is different. Watch tenders become awards and awards become commissioned supply. CEA projected a system storage requirement of 82.37 GWh in 2026–27 and 411.4 GWh in 2031–32. The June 2025 announcement of support for another 30 GWh of batteries mattered because it could help finance that conversion. By July 2026 that tranche had letters of award for 22.43 GWh and financial closure for 5 GWh.<sup><a id="fnref-note-7667662d32303236"></a>[1](#fn-note-7667662d32303236)</sup> The applicable transmission-waiver category, connection and operating arrangement still decide whether an individual project benefits. [The operating requirements](https://rawthoughts.in/collections/ideas/india-ai/testing-indias-ai-crossing/from-posters-to-throughput/) follow those distinctions.
 
-The third test is inside the data centre. My proposed floor was 1.5 GW of operational IT load in India by 2027. It was a way to challenge an assumed pace of adoption, not an official target. The government reported 1.57 GW of installed data-centre power capacity for August 2026.<sup><a id="fnref-note-64632d32303236"></a>[2](#fn-note-64632d32303236)</sup> That is installed power; the 1.5 GW floor counts one thing, operational IT load in 2027. Campus power, announced capacity and an operator's development pipeline are each a different measure, and they must not be pooled into the floor's progress line. An operator's projected capacity is not the national total, and a revised forecast for another fiscal year or market segment cannot silently replace the denominator.
+The third test is inside the data centre. To see how fast India was adopting the technology, I proposed a floor of 1.5 GW of operational IT load by 2027. The government’s figure of 1.57 GW for August 2026 looks as if we’ve already crossed it.<sup><a id="fnref-note-64632d32303236"></a>[2](#fn-note-64632d32303236)</sup> It measures installed power capacity. My test needs India’s operational IT load in 2027. Keep campus power, announcements and individual operators’ pipelines separate, and hold the year and market definition fixed.
 
 <a id="scarcity-elsewhere-creates-an-opportunity-not-a-destination"></a>
 
-## Scarcity elsewhere creates an opportunity, not a destination
+## Where does the work go when a grid runs out of room?
 
-The opportunity is easier to see where other grids are saying no, or at least not yet. PJM's 2025 planning forecast incorporated substantial new data-centre demand.<sup><a id="fnref-note-706a6d"></a>[3](#fn-note-706a6d)</sup> PJM's January 2026 forecast counted large loads only once they had firm commitments, which lowered the near-term peak. It projected 3.6 percent annual growth over ten years.<sup><a id="fnref-note-706a6d2d32303236"></a>[4](#fn-note-706a6d2d32303236)</sup> The practical consequence is a need for generation, transmission and credible information about which proposed loads will materialise. It does not mean every inquiry will become a connected campus.
+The opportunity is easier to see where other grids are saying no, or at least not yet. PJM's 2025 planning forecast incorporated substantial new data-centre demand.<sup><a id="fnref-note-706a6d"></a>[3](#fn-note-706a6d)</sup> PJM's January 2026 forecast counted large loads only once they had firm commitments, which lowered the near-term peak. It projected 3.6 percent annual growth over ten years.<sup><a id="fnref-note-706a6d2d32303236"></a>[4](#fn-note-706a6d2d32303236)</sup> The practical consequence is a need for generation, transmission and credible information about which proposed loads will materialise.
 
 Ireland's 2025 consultation tied new large-user connections to security of supply and network constraints.<sup><a id="fnref-note-6372752d636f6e73756c746174696f6e"></a>[5](#fn-note-6372752d636f6e73756c746174696f6e)</sup> Its December decision added specific requirements including additional renewable supply and assessment of the application's location on the network.<sup><a id="fnref-note-6372752d6465636973696f6e"></a>[6](#fn-note-6372752d6465636973696f6e)</sup> Singapore's Green Data Centre Roadmap aimed to unlock at least 300 MW of additional capacity, with more through green energy.<sup><a id="fnref-note-73696e6761706f72652d726f61646d6170"></a>[7](#fn-note-73696e6761706f72652d726f61646d6170)</sup> Scarcity did not vanish; it became a condition attached to expansion.
 
@@ -61,7 +61,7 @@ A better product could narrow the mismatch. Until then, measuring the mismatch i
 
 ## A holdings percentage is not a revenue percentage
 
-Consider a fully invested fund with four holdings. The businesses and weights are invented, and they are not recommendations. The last column is the share of each business’s revenue assumed to come from the stated relationship.
+Imagine a fully invested fund. I’ve made up all four businesses, their weights and the share of each one’s revenue that comes from the relationship in the table.
 
 | Holding | Weight in fund | Relevant operating relationship | Relevant revenue share |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Consider a fully invested fund with four holdings. The businesses and weights ar
 | Network provider | 20% | Sells a declared class of computing-site connections | 40% |
 | Office-property owner | 25% | Owns nearby offices, with no established campus-computing claim | No exposure assigned |
 
-The first three holdings constitute 75 percent of the fund. That is a broad holdings classification, not 75 percent exposure to AI revenue. If $w_i$ is a holding's fund weight and $r_i$ the share of its revenue from the stated relationship, looking through the holdings to their revenue gives a descriptive proxy for that exposure:
+The first three holdings constitute 75 percent of the fund. How much of the fund’s exposure can we trace to that work? One estimate weights each company’s relevant revenue share $r_i$ by its share of the fund $w_i$.
 
 $$
 L=\sum_i w_i r_i
@@ -78,9 +78,9 @@ L=\sum_i w_i r_i
 =0.165.
 $$
 
-The result is 16.5 percent under the chosen classifications. It is not an estimate of the fund's return sensitivity: revenue mix, margins, debt, valuation and the timing of each contract can produce different sensitivities. The office holding adds nothing here because no exposure was assigned to it, and that classification can change if its business does.
+On those assumptions the figure comes to 16.5 percent. How the fund’s returns respond depends on the revenue mix, margins, debt, valuation and timing of each contract. I’ve left the office holding unassigned, so it contributes nothing to this calculation. The only connection we know of is its address.
 
-Sitting near an AI asset does not make the office holding one. Where the evidence is missing, the exposure can stay unassigned. If the businesses do not disclose a useful revenue breakdown, the honest map may have ranges or unknowns rather than an invented precise percentage. The infrastructure thesis can survive while its proposed investment proxy becomes much less convincing.
+If the business changes, so can that classification. When a company discloses too little about its revenue mix, give a range or leave the exposure unassigned. The infrastructure thesis can survive while its proposed investment proxy becomes much less convincing.
 
 <a id="two-wrappers-can-hold-one-business"></a>
 
@@ -94,7 +94,7 @@ Different securities can also depend on the same underlying event. Two suppliers
 
 ## Three gates, three different revisions
 
-A portfolio is a hypothesis with a stopwatch. The useful part of the original rules is that different failures change different links; they do not all justify the same reflex.
+A portfolio is a hypothesis with a stopwatch. Which part of the argument would you revise if it fell behind?
 
 | Proposed gate | Observation to investigate | Revision to the argument |
 | --- | --- | --- |
@@ -118,9 +118,9 @@ A fund can rebalance, a company can change its business mix, and a relevant cont
 
 The original method called for a scheduled review each September and after material methodology or holdings changes. Pull the current factsheets, classify the holdings against the intended economic activity, preserve the classification reasons and recompute the look-through. Review overlap at the same time. Where disclosures do not support a narrower estimate, keep the range or the unassigned share, as with the office holding above.
 
-There are two different calculations to keep apart. The share of fund holdings classified into target industries measures broad thesis capture. Weighting those holdings again by their relevant revenue fractions, as in the 16.5 percent example, gives a narrower descriptive proxy. As I said above, neither measures return sensitivity, and the second is only as good as the revenue classifications.
+The two calculations answer different questions. How much of the fund sits in those industries? How much exposure remains when you weight each holding by the share of revenue tied to that work? In the example above, that takes us from 75 percent to 16.5 percent.
 
-Cash-flow planning sits beside this method. A long investment horizon does not prevent a household from needing money before a project matures. A separate liquidity reserve can prevent a temporary funding need from forcing a sale, but its size and instrument belong to that household's circumstances. A projection with regular contributions and occasional withdrawals is a scenario, not a promised compounding path. Calendar discipline cannot manufacture income when the payslip stops.
+Cash-flow planning sits beside this method. A long investment horizon does not prevent a household from needing money before a project matures. A separate liquidity reserve can prevent a temporary funding need from forcing a sale, but its size and instrument belong to that household's circumstances. Project regular contributions and occasional withdrawals, then try the same calculation when the payslip stops.
 
 Tax and payout labels need the same care. A distribution can contain different components; a historical exemption can have conditions or later amendments. Calling an instrument ballast describes a proposed role, not guaranteed liquidity, price stability or tax treatment. Those details must be checked for the actual claim and date rather than inherited from an old portfolio table.
 

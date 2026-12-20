@@ -44,7 +44,7 @@ The local recipe runs Ollama on the host and the application and Neo4j in contai
 
 The recipe therefore keeps separate addresses for the host probes, the Docker application and Graphiti's client. When changing provider or model, update every caller that should use the new service. Otherwise, a request can continue reaching the old local model while another uses the replacement. Check the connection from the application as well as from the host.
 
-When a report fails, follow the error to that call. A model timeout needs a different remedy from an unavailable graph store. Report validation can also reject the text returned by a working model. Identify the failed step before retrying the rehearsal, so that the retry does not merely repeat work that already succeeded.
+Find the failed step before retrying so you can avoid repeating work that already succeeded.
 
 <a id="what-readiness-does-not-settle"></a>
 

@@ -54,7 +54,7 @@ The distinction also changes a supplier's incentives. A provider can reduce the 
 
 A useful checkpoint protects only the progress it actually retains. An interruption can add work since the checkpoint, restore time, transfer and a wait for replacement capacity.
 
-Some failures also occur without an outage. An experiment can finish and teach the team that the chosen configuration does not work. That attempt belongs to the economics of the campaign, even when it is not a usable final model. Dividing the campaign's spend by only the successful run's work removes the cost of learning how to get there. Conversely, calling every unsuccessful experiment wasted expenditure misses the value of the information it produced. The accounting question and the scientific value are related but not identical.
+An experiment can finish without an outage and teach the team that the configuration won’t work. That lesson can be valuable even when the model is unusable. If you cost only the successful run, you lose sight of what you spent learning how to get there.
 
 The result is a fuller job-cost picture: useful outputs, unsuccessful attempts, supporting resources and paid idle time over the period that produced them.
 
@@ -64,7 +64,7 @@ The result is a fuller job-cost picture: useful outputs, unsuccessful attempts, 
 
 A customer may want to reduce the hours required for a result. A supplier may want to increase the fraction of installed hours that are sold. Both can improve their economics, but they describe different uses of the same machine. An occupied fleet can carry inefficient workloads. An efficient customer run can take place in a mostly empty fleet. Model efficiency and fleet occupancy therefore cannot substitute for one another.
 
-[Installed capacity between jobs](https://rawthoughts.in/blog/the-cost-of-an-idle-fleet/) remains a cost to the supplier even when no customer is using it. The buyer's question stays with the finished job: what arrangement produces the result at a credible total cost, within the time that makes it useful? Once that is the object of the purchase, the hourly price becomes one term in an economic argument rather than the argument itself.
+[Installed capacity between jobs](https://rawthoughts.in/blog/the-cost-of-an-idle-fleet/) remains a cost to the supplier even when no customer is using it. The buyer's question stays with the finished job: what arrangement produces the result at a credible total cost, within the time that makes it useful?
 
 1. 
    
